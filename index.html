@@ -156,7 +156,7 @@ header b{cursor:pointer;-webkit-user-select:none;user-select:none}
 /* desktop: wrapper is transparent so the tiles keep their grid; toggle buttons are mobile-only */
 .stx{display:contents}.stg,.ecb{display:none}
 @media(max-width:760px){
-.dx{display:none!important}
+.dx{position:sticky;right:0;background:#fff;padding:4px 6px!important;text-align:right}.dx button.d{padding:6px 9px;font-size:15px;line-height:1;min-height:32px}
 .stats{grid-template-columns:1fr}.stx{display:none}.stats.open .stx{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .stg{display:block;margin:8px 0 0;padding:6px 12px;font-size:12.5px;background:transparent;color:#f3d98b;border:1px solid #6b5428}
 .ef{display:none}
@@ -409,7 +409,7 @@ function entry(a){const vl=vous();if(vou==null)vou=maxVou()+1; /* every time Aut
 </div>
  ${qb}
  <div class="card"><div class="bar"><b>Voucher</b><button onclick="nv(-1)">◀</button><b>${vou}</b><button onclick="nv(1)">▶</button><button onclick="vou=maxVou()+1;render()">+ New</button><span>${vt.length?vt.length+' tags':'Nil'}</span></div>
- <table><tr><th>Tag</th><th>Item</th><th>Gr</th><th>Net</th><th>Stamp</th><th>Size</th><th>F+W</th><th class="dx"></th></tr>${vt.map(t=>`<tr class="r" onclick="ed('${t.tagNo}')"><td>${t.tagNo}</td><td>${t.item}</td><td>${t.gw}</td><td>${t.nw}</td><td>${t.stamp||''}</td><td>${t.size||''}</td><td>${fwOf(t)?fwOf(t).toFixed(3):''}</td><td class="dx"><button class="d" onclick="event.stopPropagation();del('${t.tagNo}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">No tags in this voucher yet — fill the boxes, enter Gross wt and press Enter.</td></tr>'}${vt.length?`<tr class="tot"><td colspan="2"><b>Total · ${vt.length} tag${vt.length>1?'s':''}</b></td><td><b>${vt.reduce((x,t)=>x+n(t.gw),0).toFixed(3)}</b></td><td><b>${vt.reduce((x,t)=>x+n(t.nw),0).toFixed(3)}</b></td><td></td><td></td><td><b>${vt.reduce((x,t)=>x+fwOf(t),0).toFixed(3)}</b></td><td class="dx"></td></tr>`:''}</table></div>
+ <table><tr><th>Tag</th><th>Item</th><th>Gr</th><th>Net</th><th>Stamp</th><th>Size</th><th>F+W</th><th class="dx"></th></tr>${vt.map(t=>`<tr class="r" onclick="ed('${t.tagNo}')"><td>${t.tagNo}</td><td>${t.item}</td><td>${t.gw}</td><td>${t.nw}</td><td>${t.stamp||''}</td><td>${t.size||''}</td><td>${fwOf(t)?fwOf(t).toFixed(3):''}</td><td class="dx"><button class="d" title="Delete tag" aria-label="Delete tag ${t.tagNo}" onclick="event.stopPropagation();del('${t.tagNo}')">🗑</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">No tags in this voucher yet — fill the boxes, enter Gross wt and press Enter.</td></tr>'}${vt.length?`<tr class="tot"><td colspan="2"><b>Total · ${vt.length} tag${vt.length>1?'s':''}</b></td><td><b>${vt.reduce((x,t)=>x+n(t.gw),0).toFixed(3)}</b></td><td><b>${vt.reduce((x,t)=>x+n(t.nw),0).toFixed(3)}</b></td><td></td><td></td><td><b>${vt.reduce((x,t)=>x+fwOf(t),0).toFixed(3)}</b></td><td class="dx"></td></tr>`:''}</table></div>
  <div class="bar"><button onclick="go('home')">Cancel</button></div>`;
  if(FG){const g=$('#'+FG);FG=false;if(g)g.focus()}else if(af){const e=a.querySelector('[data-f="'+af+'"]');if(e&&e.focus&&e.tagName!='SELECT'){e.focus();try{if(e.setSelectionRange&&e.type!='number')e.setSelectionRange(e.value.length,e.value.length)}catch(x){}}}}
 window.sv=(f,v,q)=>{if(f=='gw'||f=='less'){v=String(v).replace(/[^0-9.]/g,'').replace(/^(\d*\.\d*)\./,'$1');v=v.replace(/(\.\d{3})\d+/,'$1')}F[f]=v;if(f=='cat'){F.item=F.stamp=F.design=''}if(f=='item'){const it=S.items[k(v)];if(it)F.design='';preset()}if(f=='stamp')preset();
