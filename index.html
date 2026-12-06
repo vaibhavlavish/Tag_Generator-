@@ -7,17 +7,17 @@
 *{box-sizing:border-box}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
 header{background:linear-gradient(135deg,#2a2118,#40301c);color:#f3d98b;padding:12px 20px;display:flex;gap:10px;align-items:center;border-bottom:2px solid var(--gold2);box-shadow:0 2px 10px rgba(0,0,0,.25)}
 header b{font:600 19px Georgia,serif;flex:1;letter-spacing:.02em}header b::before{content:"◆";color:var(--gold2);margin-right:9px;font-size:13px;vertical-align:2px}
-header button{background:rgba(243,217,139,.12);color:#f3d98b;border-color:rgba(243,217,139,.45)}header button:hover{background:rgba(243,217,139,.25)}
+header button{background:rgba(243,217,139,.12);color:#f3d98b;border-color:rgba(243,217,139,.45)}
 button{font:inherit;font-weight:500;padding:8px 14px;border:1px solid #d3bd8a;background:#fff;color:var(--ink);border-radius:8px;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s}
-button:hover{border-color:var(--gold);background:#fbf5e4}button:active{transform:translateY(1px)}
-button.p{background:linear-gradient(180deg,#c28c27,#a8751a);color:#fff;border-color:#8f6212;box-shadow:0 1px 2px rgba(80,50,0,.3)}button.p:hover{filter:brightness(1.07);background:linear-gradient(180deg,#c28c27,#a8751a)}
-button.d{border-color:#e4b7b3;color:var(--red);background:#fff}button.d:hover{background:#fdeeed;border-color:var(--red)}
+button:active{transform:translateY(1px)}
+button.p{background:linear-gradient(180deg,#c28c27,#a8751a);color:#fff;border-color:#8f6212;box-shadow:0 1px 2px rgba(80,50,0,.3)}
+button.d{border-color:#e4b7b3;color:var(--red);background:#fff}
 main{padding:18px 16px 40px;max-width:1200px;margin:auto;line-height:1.45}
 h3{font:600 22px Georgia,serif;margin:6px 0 10px}h4{font:600 16px Georgia,serif;margin:18px 0 8px}
 .sub{color:var(--mut);margin:-4px 0 6px}.mut{color:var(--mut)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin-top:14px}
 .tile{display:flex;align-items:center;gap:16px;padding:22px 20px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold2);border-radius:12px;box-shadow:var(--sh);cursor:pointer;transition:transform .15s,box-shadow .15s}
-.tile:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(60,40,10,.14)}
+
 .tile b{display:block;font:600 18px Georgia,serif}.tile small{display:block;color:var(--mut);margin-top:3px;font-size:12.5px}
 .ti{flex:none;width:48px;height:48px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:23px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
@@ -32,15 +32,15 @@ input[readonly]{background:#f6f0e0}input[type=checkbox]{width:auto;padding:0;acc
 table{width:100%;border-collapse:separate;border-spacing:0;background:#fff}
 td,th{padding:8px 10px;border-bottom:1px solid #efe6d0;text-align:left;font-size:13px}
 th{background:#f3ead3;color:#5a4a2c;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
-tr:nth-child(even) td{background:#fcf9f2}tr.r{cursor:pointer}tr.r:hover td{background:#f6ebcb}
+tr:nth-child(even) td{background:#fcf9f2}tr.r{cursor:pointer}
 .num{text-align:right;font-variant-numeric:tabular-nums}
-.tw{border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:calc(100vh - 330px);min-height:120px;background:#fff;box-shadow:var(--sh);margin:8px 0}
+.tw{border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:calc(100vh - 330px);max-height:calc(100dvh - 330px);min-height:120px;background:#fff;box-shadow:var(--sh);margin:8px 0}
 .tw th{position:sticky;top:0;z-index:2;white-space:nowrap}.tw th.pur{background:#efe3c2;color:#7a5a12}.tw th.sal{background:#e3ecd6;color:#3d5a1f}
 .tw tr.tot td{position:sticky;bottom:0;z-index:2;background:#f3ead3;font-weight:700;border-top:2px solid var(--gold2)}
 .emb{display:block;width:100%;text-align:left;margin:6px 0;font-size:13px;color:var(--mut)}
 @media(max-width:760px){#stt .chips{display:none}}
-.tw tr:hover td{background:#f6ebcb}.tw tr:last-child td{border-bottom:0}
-th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--gold)}th.act{color:var(--gold);background:#efe0b6}
+.tw tr:last-child td{border-bottom:0}
+th.s{cursor:pointer;user-select:none}th.act{color:var(--gold);background:#efe0b6}
 .ar{font-size:10px;color:#c4b48a;margin-left:3px}th.act .ar{color:var(--gold)}
 th.grp{text-align:center;background:var(--soft);color:var(--gold);border-left:1px solid #e2d3a5;border-right:1px solid #e2d3a5}
 .fbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;transition:.2s}
@@ -54,11 +54,11 @@ th.grp{text-align:center;background:var(--soft);color:var(--gold);border-left:1p
 @page{size:82mm 12mm;margin:0}.L{page-break-after:always}}
 .L{position:relative;width:82mm;height:12mm;overflow:hidden;font:bold 8pt Cambria,Georgia,serif;color:#000}.L div{position:absolute;white-space:nowrap;line-height:1.05}
 .L svg{position:absolute}
-#login{position:fixed;inset:0;background:var(--bg);display:none;place-items:center}#login div{background:var(--card);padding:20px;border-radius:10px;width:290px}
+#login{position:fixed;inset:0;background:var(--bg);display:none;place-items:center}#login div{background:var(--card);padding:20px;border-radius:10px;width:290px;max-width:calc(100vw - 32px);box-sizing:border-box}
 .lygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}@media(min-width:1500px){.lygrid{grid-template-columns:repeat(4,1fr)}}.lysec{border:1px solid #cbb;border-radius:6px;padding:8px;margin:8px 0}.lyt{width:100%}.lyt input,.lyt select{width:100%;padding:2px}.lyt th{font-size:11px;text-align:left}details summary{cursor:pointer;color:#666;margin:4px 0}
 .lysec{border-color:#e0d3b3;border-radius:10px;background:#fffdf8}.lyt td,.lyt th{padding:3px 4px}.lyt th{text-transform:none;background:none;letter-spacing:0}
 details summary{font-weight:600}
-@media(max-width:640px){main{padding:12px 10px 30px}.tile{padding:16px 14px}header{padding:10px 12px}.tw{max-height:calc(100vh - 260px)}}
+@media(max-width:640px){main{padding:12px 10px 30px}.tile{padding:16px 14px}header{padding:10px 12px}.tw{max-height:calc(100vh - 260px);max-height:calc(100dvh - 260px)}}
 
 /* ===== MOBILE (phones) — desktop layout untouched ===== */
 html{-webkit-text-size-adjust:100%}
@@ -113,7 +113,7 @@ h3{font-size:20px}
 button:focus-visible,.tile:focus-visible,tr.r:focus-visible,th.s:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 button:disabled{opacity:.5;cursor:not-allowed}
 .tile{position:relative}.tile::after{content:"›";position:absolute;right:18px;top:50%;transform:translateY(-52%);font:300 30px Georgia,serif;color:var(--gold2);opacity:.55;transition:transform .15s,opacity .15s}
-.tile:hover::after{transform:translate(4px,-52%);opacity:1}.tile>span:last-child{padding-right:24px}
+.tile>span:last-child{padding-right:24px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:6px 0 4px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:var(--sh)}
 .stat small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;color:var(--mut)}
@@ -193,27 +193,58 @@ header b{cursor:pointer;-webkit-user-select:none;user-select:none}
 .stcd .l3{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.stcd .l3 span{font-size:12.5px;border-radius:999px;padding:2px 10px}.stcd .l3 .pur{background:#efe3c2;color:#7a5a12}.stcd .l3 .sal{background:#e3ecd6;color:#3d5a1f}
 .sttot{display:block;position:sticky;bottom:0;background:#f3ead3;border-top:2px solid var(--gold2);padding:10px 12px;font-weight:700;font-size:13.5px;border-radius:10px;margin-top:8px}}
 .rhint{margin:10px 0 0;padding:8px 10px;border-radius:8px;background:#fffaf0;border:1px solid var(--line);font-size:13px}.rhint.ok{background:#eef6e6;border-color:#cfe3b9;color:#3d5a1f}.rhint.w{background:#fff4e0;border-color:#e8b96a;color:#8a4b00}.rhint button{min-height:0;padding:4px 10px;margin-left:6px}
-.hq{margin:0 0 12px}.hq>input{width:100%;box-sizing:border-box}.hq-l{background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:6px;overflow:hidden;box-shadow:var(--sh)}.hq-r{display:flex;gap:12px;align-items:baseline;padding:10px 12px;border-bottom:1px solid #efe6d0;cursor:pointer}.hq-r:last-child{border-bottom:0}.hq-r:hover{background:#f6ebcb}.hq-r b{color:var(--gold)}.hq-r span{color:var(--mut);font-size:13px}
-.attn{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);margin:12px 0;overflow:hidden}.at-t{padding:10px 14px;background:#f3ead3;font-size:13.5px}.at-r{display:flex;gap:10px;align-items:center;padding:11px 14px;border-top:1px solid #efe6d0;cursor:pointer}.at-r span:nth-child(2){flex:1}.at-r:hover{background:#fffaf0}
+.hq{margin:0 0 12px}.hq>input{width:100%;box-sizing:border-box}.hq-l{background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:6px;overflow:hidden;box-shadow:var(--sh)}.hq-r{display:flex;gap:12px;align-items:baseline;padding:10px 12px;border-bottom:1px solid #efe6d0;cursor:pointer}.hq-r:last-child{border-bottom:0}.hq-r b{color:var(--gold)}.hq-r span{color:var(--mut);font-size:13px}
+.attn{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);margin:12px 0;overflow:hidden}.at-t{padding:10px 14px;background:#f3ead3;font-size:13.5px}.at-r{display:flex;gap:10px;align-items:center;padding:11px 14px;border-top:1px solid #efe6d0;cursor:pointer}.at-r span:nth-child(2){flex:1}
 .efold{display:block!important;width:100%;box-sizing:border-box;text-align:left;margin:12px 0 0;padding:12px 14px;border:1px dashed var(--gold2);border-radius:10px;background:#fffaf0;color:var(--gold);font-weight:600;font-size:14px;line-height:1.4;height:auto}
 .tw td.ec{padding:3px 4px;background:#fffaf0}.tw td.ec .mgr{min-width:150px}.tw input.ei,.tw select.ei{scroll-margin:90px 0 30px}.tw input.ei,.tw select.ei{min-width:68px;padding:5px 6px;font-size:13px;border-style:dashed}
-.cuw .cut{width:100%;border-collapse:collapse}.cuw .cut td{padding:3px 4px}.cuw .cut input[type=text]{width:100%;font-size:16px;padding:7px 8px}.cuc{display:inline-block;padding:4px 10px;margin:0 6px 6px 0;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-size:12.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cuc:hover{border-color:var(--gold);background:#fbf5e4}#cust{font-size:12.5px;margin:6px 0;min-height:18px}#cust.w{color:var(--red)}</style></head><body>
+.cuw .cut{width:100%;border-collapse:collapse}.cuw .cut td{padding:3px 4px}.cuw .cut input[type=text]{width:100%;font-size:16px;padding:7px 8px}.cuc{display:inline-block;padding:4px 10px;margin:0 6px 6px 0;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-size:12.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cust{font-size:12.5px;margin:6px 0;min-height:18px}#cust.w{color:var(--red)}
+/* ===== mobile polish ===== */
+@media(hover:hover){header button:hover{background:rgba(243,217,139,.25)}button:hover{border-color:var(--gold);background:#fbf5e4}button.p:hover{filter:brightness(1.07);background:linear-gradient(180deg,#c28c27,#a8751a)}button.d:hover{background:#fdeeed;border-color:var(--red)}.tile:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(60,40,10,.14)}tr.r:hover td{background:#f6ebcb}.tw tr:hover td{background:#f6ebcb}th.s:hover{color:var(--gold)}.tile:hover::after{transform:translate(4px,-52%);opacity:1}.hq-r:hover{background:#f6ebcb}.at-r:hover{background:#fffaf0}.cuc:hover{border-color:var(--gold);background:#fbf5e4}}
+html,body{overscroll-behavior-y:contain}
+.tgdlg{position:fixed;inset:0;z-index:100001;background:rgba(30,20,8,.55);display:grid;place-items:center;padding:16px}
+.tgdb{background:#fff;border-radius:14px;width:min(420px,100%);max-height:90dvh;overflow:auto;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.tgdm{white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.5;margin:0 0 14px}
+.tgdi{width:100%;box-sizing:border-box;margin:0 0 14px}
+.tgdbtn{display:flex;gap:10px;justify-content:flex-end}.tgdbtn button{min-height:44px;min-width:92px}
+@media(max-width:760px){
+.tw input.ei,.tw select.ei{font-size:16px;min-height:40px}
+.qsr button{min-height:44px;padding:8px 12px;font-size:14px}
+.dx button.d,.card tr.r button.d{min-height:44px;min-width:44px}
+.cuc{padding:11px 14px;font-size:14px}
+.hs{min-height:44px;min-width:44px;justify-content:center;box-sizing:border-box}
+.abw{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+.tgdbtn{flex-direction:column-reverse}.tgdbtn button{width:100%}
+#lgroot .lgw{max-height:none!important;overflow:visible;border:0;box-shadow:none;background:transparent}
+#lgroot .lgt{display:block;white-space:normal;overflow:visible}
+#lgroot .lgt tbody{display:block}
+#lgroot .lgt tr:has(th){display:none}
+#lgroot .lgt tr{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:10px 12px;margin:0 0 8px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh)}
+#lgroot .lgt td{display:block;border:0;padding:0;background:transparent!important;white-space:normal!important;min-width:0!important;font-size:13px}
+#lgroot .lgt td:nth-child(1){grid-column:1;grid-row:1;color:var(--mut);font-size:12px}
+#lgroot .lgt td:nth-child(2){grid-column:2;grid-row:1;text-align:right;font-size:12px}
+#lgroot .lgt td:nth-child(3){grid-column:1;grid-row:2;font-weight:700}
+#lgroot .lgt td:nth-child(4){grid-column:2;grid-row:2;text-align:right;font-weight:600;color:var(--gold)}
+#lgroot .lgt td:nth-child(5){grid-column:1/-1;grid-row:3;color:var(--mut)}
+#lgroot .lgt td[colspan]{grid-column:1/-1;grid-row:auto;text-align:center}
+#lgroot .lge td:nth-child(2){grid-column:1/-1;grid-row:2;text-align:left;font-size:13px;font-weight:400;color:var(--ink)}
+}
+</style></head><body>
 <div id="login"><div><h3>Login</h3><input id="em" placeholder="Email"><br><br><input id="pw" type="password" placeholder="Password"><br><br><button class="p" onclick="login()">Login</button></div></div>
 <header><button id="bk" onclick="goBack()" aria-label="Back">◀ Back</button><b role="button" tabindex="0" title="Home" style="touch-action:manipulation;-webkit-user-select:none;user-select:none" ontouchend="event.preventDefault();hdTap()" onclick="hdTap()" onkeydown="if(event.key=='Enter')hdTap()">Suhag Tag Generator</b><span id="hs" class="hs" onclick="hsCheck(1)" title="Print helper status — tap to re-check"><i></i><span>Printer</span></span><span id="abw" class="abw" style="display:none" onclick="abOpen()" title="Auto backup needs attention — tap to open">⚠ Backup</span><button onclick="signOutTG()" title="Sign out">Sign out</button></header>
 <main id="app"></main><div id="lbl"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getDatabase,ref,set,update,remove,onValue,runTransaction} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import {getDatabase,ref,set,update,remove,onValue,runTransaction,onChildAdded,onChildChanged,onChildRemoved,get,query,orderByKey,limitToLast} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 const app=initializeApp({apiKey:"AIzaSyDaRjbdCnfx5-C4OXQaByZMxK2r0Cu19bI",authDomain:"suhag-f53e4.firebaseapp.com",databaseURL:"https://suhag-f53e4-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"suhag-f53e4",storageBucket:"suhag-f53e4.firebasestorage.app",messagingSenderId:"231258063675",appId:"1:231258063675:web:1c79c2a0d4d5796a6d2d1e"});
-window.FB={db:getDatabase(app),auth:getAuth(app),ref,set,update,remove,onValue,runTransaction,signIn:signInWithEmailAndPassword,onAuth:onAuthStateChanged,signOut};
+window.FB={db:getDatabase(app),auth:getAuth(app),ref,set,update,remove,onValue,runTransaction,onChildAdded,onChildChanged,onChildRemoved,get,query,orderByKey,limitToLast,signIn:signInWithEmailAndPassword,onAuth:onAuthStateChanged,signOut};
 window.dispatchEvent(new Event('fb-ready'));
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 /* FIREBASE MODE - same Firebase project and email login as the POS. All tag-generator data lives under tagsoft/ */
 const ALLOWED_ORIGIN='https://vaibhavlavish.github.io',ORIGIN_OK=(location.origin===ALLOWED_ORIGIN); /* like the POS: saving is allowed ONLY from the official GitHub Pages address */
-const TG_VER=2; /* bump this number in every release: older copies of the app then become read-only automatically */
+const TG_VER=3; /* bump this number in every release: older copies of the app then become read-only automatically */
 let D={},CONN=false,WRITE_OK=true,UNSUB=null;const P=p=>String(p).split('/').filter(Boolean);
 const lsg=x=>{try{return localStorage.getItem(x)}catch(e){return null}},lss=(x,v)=>{try{localStorage.setItem(x,v)}catch(e){}};
 const ref=(_,p)=>p,db=0,auth=0;const R=p=>p?'tagsoft/'+p:'tagsoft';
@@ -230,15 +261,65 @@ async function cloudRestore(v){const K2=s=>String(s).replace(/[.$#\[\]\/]/g,'_')
  ['items','stamps','designs'].forEach(c=>{if(!v[c])return;const o={};Object.values(v[c]).forEach(x=>{x.name=String(x.name).trim();if(x.prefix)x.prefix=x.prefix.trim();o[K2(x.name)]=x});v[c]=o});
  Object.values(v.tags||{}).forEach(g=>{['item','stamp','design'].forEach(f=>{if(g[f])g[f]=String(g[f]).trim()})});
  for(const key of Object.keys(v)){if(key=='tags'){const ks=Object.keys(v.tags);for(let i=0;i<ks.length;i+=500){const b={};ks.slice(i,i+500).forEach(x=>b['tags/'+x]=v.tags[x]);await update(R(''),b)}}else await update(R(''),{[key]:v[key]})}}
-let LOFF=0;function localOffer(){if(LOFF)return;LOFF=1;let o;try{o=JSON.parse(lsg('tagsoft_db')||'null')}catch(e){}const t=o&&o.tagsoft;if(!t||Object.keys(S.tags||{}).length||Object.keys(S.items||{}).length)return;
- if(!confirm('This browser still holds data saved before the cloud connection ('+Object.keys(t.tags||{}).length+' tags, '+Object.keys(t.items||{}).length+' items).\n\nUpload it to the cloud now?'))return;
+let LOFF=0;async function localOffer(){if(LOFF)return;LOFF=1;let o;try{o=JSON.parse(lsg('tagsoft_db')||'null')}catch(e){}const t=o&&o.tagsoft;if(!t||Object.keys(S.tags||{}).length||Object.keys(S.items||{}).length)return;
+ if(!await tgCfm('This browser still holds data saved before the cloud connection ('+Object.keys(t.tags||{}).length+' tags, '+Object.keys(t.items||{}).length+' items).\n\nUpload it to the cloud now?'))return;
  cloudRestore(t).then(()=>toast('Uploaded to the cloud')).catch(e=>alert('Upload failed: '+e.message))}
+/* ---- loading state (see boot) ---- */
+let LDD=false,RDY={},RT=0;const PARTS=['tags','items','stamps','designs','suppliers','counters','cfg','sold','appMeta'];
+function schedR(){if(RT)return;RT=setTimeout(()=>{RT=0;render()},60)} /* many quick cloud changes = one redraw */
+function partReady(p){RDY[p]=1;if(LDD){schedR();return}if(PARTS.every(x=>RDY[x])){LDD=true;LSIG='1';verCheck();render();localOffer();suppSeed();if(!PSU&&!PSU2)psStart()}}
+function normNode(p,v){if(p=='items')Object.values(v).forEach(x=>{if(x&&typeof x=='object'){x.designs=Object.values(x.designs||{});x.rules=Object.values(x.rules||{})}});else if(p=='stamps'||p=='designs')Object.values(v).forEach(x=>{if(x&&x.cats)x.cats=Object.values(x.cats)})}
+/* ---- Mobile helpers: in-app dialogs (replace alert/confirm/prompt), numbers-only fields, resume + unsaved-change guards ---- */
+const NUMF=['gw','less','nw','pcs','tunch','pw','pp','pwt','prs','lab','lpc','sw','sp','swt','srs','mrp','rate','prate','ppc','srate','pm'];
+document.addEventListener('input',e=>{const t=e.target;if(!t||t.tagName!='INPUT'||t.readOnly)return;const f=t.dataset&&(t.dataset.f||t.dataset.m||t.dataset.c)||'';
+ if(!(NUMF.includes(f)||t.classList.contains('mgv')||t.inputMode=='decimal'||t.inputMode=='numeric'))return;
+ const int=f=='pcs'||t.inputMode=='numeric';let v=String(t.value).replace(int?/[^0-9]/g:/[^0-9.]/g,'');if(!int){const i=v.indexOf('.');if(i>=0)v=v.slice(0,i+1)+v.slice(i+1).replace(/\./g,'')}
+ if(v!==t.value){const p=t.selectionStart,d=t.value.length-v.length;t.value=v;try{t.setSelectionRange(Math.max(0,p-d),Math.max(0,p-d))}catch(x){}}},true);
+const dlgQ=[];let dlgOn=0;
+function dlgShow(o){return new Promise(res=>{dlgQ.push({o,res});if(!dlgOn)dlgNext()})}
+function dlgNext(){const j=dlgQ.shift();if(!j){dlgOn=0;return}dlgOn=1;const o=j.o,w=document.createElement('div');w.className='tgdlg';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
+ w.innerHTML='<div class="tgdb"><div class="tgdm"></div>'+(o.prompt?'<input class="tgdi" type="text" autocomplete="off">':'')+'<div class="tgdbtn"></div></div>';
+ w.querySelector('.tgdm').textContent=o.msg;const inp=w.querySelector('.tgdi'),bt=w.querySelector('.tgdbtn');if(inp)inp.value=o.val||'';
+ let done=0,ok;const end=v=>{if(done)return;done=1;document.removeEventListener('keydown',kd,true);w.remove();j.res(v);dlgNext()};
+ const mk=(t,c,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(c)b.className=c;b.onclick=fn;bt.appendChild(b);return b};
+ if(o.alert)ok=mk('OK','p',()=>end(true));else{mk('Cancel','',()=>end(o.prompt?null:false));ok=mk('OK','p',()=>end(o.prompt?inp.value:true))}
+ const kd=ev=>{if(ev.key=='Escape'){ev.preventDefault();ev.stopPropagation();end(o.alert?true:o.prompt?null:false)}else if(ev.key=='Enter'&&ev.target.tagName!='BUTTON'){ev.preventDefault();ev.stopPropagation();ok.click()}};
+ document.addEventListener('keydown',kd,true);document.body.appendChild(w);(inp||ok).focus();if(inp)inp.select()}
+const tgCfm=m=>dlgShow({msg:String(m)}),tgPrm=(m,v)=>dlgShow({msg:String(m),prompt:1,val:v});
+window.alert=m=>{dlgShow({msg:String(m),alert:1})};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){try{hsCheck(0)}catch(e){}}});
+window.addEventListener('online',()=>{try{hsCheck(0)}catch(e){}});
+window.addEventListener('beforeunload',e=>{let d=false;try{d=(QS&&QS.list&&qsN()>0)||(ME&&ME.f&&ME.o&&Object.keys(ME.f).some(x=>String(ME.f[x]??'')!==String(ME.o[x]??'')))}catch(x){}if(d){e.preventDefault();e.returnValue=''}});
+/* ---- Activity log: tagsoft/log/<time>_<rand>. One short entry per change; written after the change itself and never blocks it. ---- */
+const LOGK=()=>String(SNOW()).padStart(14,'0')+'_'+Math.random().toString(36).slice(2,6);
+function logA(a,t,d){try{if(!window.FB||!FB.auth.currentUser||!CONN||!ORIGIN_OK||!WRITE_OK)return;const u=FB.auth.currentUser;
+ FB.set(FB.ref(FB.db,R('log/'+LOGK())),clean({ts:SNOW(),by:String(u.email||'').split('@')[0],dev:lsg('tg_dev')||'',a,t:t||null,d:d?String(d).slice(0,500):null})).catch(()=>{})}catch(e){}}
+const dif=(o,d)=>Object.keys(d).map(x=>x+': '+(String(o[x]??'')||'∅')+' → '+(String(d[x]??'')||'∅')).join('; ').slice(0,450);
+const huidDup=(h,self)=>{h=String(h??'').trim().toUpperCase();if(!h)return'';const t=Object.values(S.tags).find(x=>x.status!='archived'&&x.tagNo!=self&&String(x.huid??'').trim().toUpperCase()==h);return t?t.tagNo:''};
+let LG={rows:null,q:'',a:'',n:300,busy:0};
+const LGA={create:'Tag created',edit:'Tag edited',delete:'Tag deleted','item-change':'Item changed (new tag)',bulk:'Bulk change','scan-edit':'Scan & Edit','stamp-rename':'Stamp renamed','design-rename':'Design renamed','supplier-rename':'Supplier renamed','item-rename':'Item renamed','item-save':'Item saved','items-sheet':'Quick sheet saved','list-add':'List: added','list-remove':'List: removed','layout-save':'Layout saved',import:'Import',restore:'Backup restored','delete-all-stock':'All stock deleted'};
+const fmtDT=ts=>{if(!(+ts>0))return'';const d=new Date(+ts);return fmtD(ts)+' '+pad2(d.getHours())+':'+pad2(d.getMinutes())};
+async function lgLoad(){if(LG.busy)return;LG.busy=1;try{const s=await FB.get(FB.query(FB.ref(FB.db,R('log')),FB.orderByKey(),FB.limitToLast(LG.n)));const v=s.val()||{};LG.rows=Object.keys(v).sort().reverse().map(x=>v[x])}catch(e){LG.rows=[];toast('Could not load the log: '+e.message,1)}LG.busy=0;lgDraw()}
+function lgBody(){if(LG.rows==null)return'<p class="mut">Loading…</p>';const q=LG.q.trim().toLowerCase(),r=LG.rows.filter(x=>(!LG.a||x.a==LG.a)&&(!q||[x.t,x.d,x.by,x.dev,x.a].some(v=>String(v??'').toLowerCase().includes(q))));
+ return`<p class="mut" style="margin:6px 0">${r.length} of ${LG.rows.length} entries loaded (newest first)</p><div class="tw lgw" style="max-height:60vh"><table class="lgt"><tr><th>When</th><th>Who</th><th>What</th><th>Tag</th><th>Details</th></tr>${r.map(x=>`<tr><td style="white-space:nowrap">${hx(fmtDT(x.ts))}</td><td>${hx(x.by||'')}${x.dev?'<div class="mut">'+hx(x.dev)+'</div>':''}</td><td>${hx(LGA[x.a]||x.a)}</td><td>${hx(x.t||'')}</td><td style="white-space:normal;min-width:220px">${hx(x.d||'')}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Nothing found</td></tr>'}</table></div>${LG.rows.length>=LG.n?'<div class="bar"><button onclick="LG.n+=500;LG.rows=null;lgLoad();lgDraw()">Load 500 more</button></div>':''}`}
+function lgDraw(){const e=$('#lgb');if(e)e.innerHTML=lgBody()}
+function logUI(){if(LG.rows==null&&!LG.busy)lgLoad();
+ return`<div id="lgroot"><div class="bar"><input placeholder="Search tag, text or user" value="${hx(LG.q)}" oninput="LG.q=this.value;lgDraw()" style="flex:1;min-width:160px"><select onchange="LG.a=this.value;lgDraw()"><option value="">All actions</option>${Object.keys(LGA).map(a=>`<option value="${a}" ${a==LG.a?'selected':''}>${hx(LGA[a])}</option>`).join('')}</select><button onclick="LG.rows=null;lgLoad();lgDraw()">↻ Refresh</button></div><div id="lgb">${lgBody()}</div>${errsUI()}</div>`}
+/* ---- quiet error log (this device only) ---- */
+let ERRS=(()=>{try{return JSON.parse(lsg('tg_errs')||'[]')||[]}catch(e){return[]}})(),ERT=0;
+function errsUI(){return`<h4>Errors on this device</h4>${ERRS.length?`<div class="tw lgw" style="max-height:30vh"><table class="lgt lge">${ERRS.slice().reverse().map(e=>`<tr><td style="white-space:nowrap">${hx(fmtDT(e.ts))}</td><td style="white-space:normal">${hx(e.m)} <span class="mut">(line ${hx(e.l)})</span></td></tr>`).join('')}</table></div><div class="bar"><button onclick="ERRS=[];lss('tg_errs','[]');render()">Clear</button></div>`:'<p class="mut">None.</p>'}`}
 window.boot=()=>{LSIG='';if(!window._cn){window._cn=1;FB.onValue(FB.ref(FB.db,'.info/connected'),s=>{CONN=!!s.val();document.body.classList.toggle('off',!CONN)});FB.onValue(FB.ref(FB.db,'.info/serverTimeOffset'),s=>{SKEW=+s.val()||0})}
- if(UNSUB)UNSUB();UNSUB=onValue(R(''),s=>{const v=s.val()||{};delete v.printQueue;delete v.printServer;const sg=JSON.stringify(v);if(sg===LSIG)return;LSIG=sg;normCloud(v);S=Object.assign({stamps:{},designs:{},items:{},suppliers:{},tags:{},counters:{},cfg:{}},v);verCheck();render();localOffer();suppSeed();if(!PSU&&!PSU2)psStart()})};
+ if(UNSUB)UNSUB();LDD=false;RDY={};S={stamps:{},designs:{},items:{},suppliers:{},tags:{},counters:{},cfg:{}};
+ /* small nodes: one listener each. tags: one listener per tag change (child events), so a change on any device only touches that one tag in memory instead of rebuilding and comparing the whole database */
+ const fr=p=>FB.ref(FB.db,R(p)),us=[],er=e=>toast('Cloud read failed: '+e.message,1);
+ ['items','stamps','designs','suppliers','counters','cfg','sold','appMeta'].forEach(p=>us.push(FB.onValue(fr(p),s=>{const v=s.val()||{};normNode(p,v);S[p]=v;if(p=='appMeta')verCheck();partReady(p)},er)));
+ const tr=fr('tags'),upT=s=>{S.tags[s.key]=s.val();if(LDD)schedR()};
+ us.push(FB.onChildAdded(tr,upT),FB.onChildChanged(tr,upT),FB.onChildRemoved(tr,s=>{delete S.tags[s.key];if(LDD)schedR()}),FB.onValue(tr,()=>partReady('tags'),er));
+ UNSUB=()=>{us.forEach(f=>{try{f()}catch(e){}});UNSUB=null}};
 /* ---- sign-in (same email + password as the POS) ---- */
 function loginUI(msg){$('#app').innerHTML=`<div class="card" style="max-width:360px;margin:40px auto"><h3>Sign in</h3><p class="mut">Use the same email and password as the POS.</p><label>Email</label><input id="lge" type="email" autocomplete="username"><label>Password</label><input id="lgp" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')lgGo()"><p id="lgm" style="color:#b00">${msg||''}</p><div class="bar"><button class="p" onclick="lgGo()">Sign in</button></div></div>`}
 window.lgGo=()=>{FB.signIn(FB.auth,$('#lge').value.trim(),$('#lgp').value).catch(e=>{$('#lgm').textContent=e.code=='auth/network-request-failed'?'No internet connection.':'Sign-in failed. Check email and password. ('+(e.code||e.message)+')'})};
-window.signOutTG=()=>{if(confirm('Sign out of the tag generator?'))FB.signOut(FB.auth)};
+window.signOutTG=async()=>{if(await tgCfm('Sign out of the tag generator?'))FB.signOut(FB.auth)};
 let BOOTED=false;function startAuth(){FB.onAuth(FB.auth,u=>{if(!u){BOOTED=false;if(UNSUB){UNSUB();UNSUB=null}psStop();loginUI();return}if(!BOOTED){BOOTED=true;boot()}if(!ORIGIN_OK&&!window._roa){window._roa=1;document.body.classList.add('ro');setTimeout(()=>alert('Read-only mode\n\nThis copy is running from:\n'+location.origin+'\n\nNothing can be saved from here. You can look at data and print, but changes are disabled.\n\nOpen the official page:\n'+ALLOWED_ORIGIN),400)}})}
 addEventListener('unhandledrejection',e=>{const m=e.reason&&e.reason.message||String(e.reason);if(/internet|older than|signed in|Saving is disabled/i.test(m))alert('Could not save: '+m)});
 /* ---- print queue: another device (phone) asks the main PC to print ---- */
@@ -280,14 +361,14 @@ window.addSup=async()=>{const g=i=>{const e=$(i);return e?e.value:''},nm=g('#spn
  if(!nm)return;if(mob&&mob.replace(/\D/g,'').length<7){toast('Mobile number looks too short',1);return}
  if(SUE){await update(R('suppliers/'+SUE),{mobile:mob||null,address:adr||null});SUE=null;toast('✓ Supplier updated');render();return}
  const q=supKey(nm);if((S.suppliers||{})[q]){toast('Already in the list',1);return}
- const o={name:nm};if(mob)o.mobile=mob;if(adr)o.address=adr;await set(R('suppliers/'+q),o);toast('✓ Supplier added')};
+ const o={name:nm};if(mob)o.mobile=mob;if(adr)o.address=adr;await set(R('suppliers/'+q),o);logA('list-add',null,'supplier: '+nm);toast('✓ Supplier added')};
 window.editSup=k=>{SUE=k;render()};window.cancelSup=()=>{SUE=null;render()};
 function suppliersUI(){const cnt={};live().forEach(g=>{const x=String(g.supplier||'').trim();if(x){const q=supKey(x);cnt[q]=(cnt[q]||0)+1}});
  const rows=Object.entries(S.suppliers||{}).map(([key,s])=>({key,name:(s&&s.name)||key,mobile:(s&&s.mobile)||'',address:(s&&s.address)||''})).sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'}));
  const ed=SUE&&(S.suppliers||{})[SUE]?{key:SUE,name:S.suppliers[SUE].name||SUE,mobile:S.suppliers[SUE].mobile||'',address:S.suppliers[SUE].address||''}:null;if(!ed)SUE=null;
- return`<div class="bar"><input id="spn" style="flex:1;min-width:150px" placeholder="Supplier name" autocomplete="off" value="${ed?hx(ed.name):''}" ${ed?'disabled':''} onkeydown="if(event.key=='Enter')addSup()"><input id="spm" type="tel" inputmode="tel" style="flex:1;min-width:140px" placeholder="Mobile number" autocomplete="off" value="${ed?hx(ed.mobile):''}" onkeydown="if(event.key=='Enter')addSup()"></div><div class="bar"><input id="spa" style="flex:1;min-width:200px" placeholder="Address" autocomplete="off" value="${ed?hx(ed.address):''}" onkeydown="if(event.key=='Enter')addSup()"><button class="p" onclick="addSup()">${ed?'Save':'Add'}</button>${ed?'<button onclick="cancelSup()">Cancel</button>':''}</div>${ed?'<p class="mut" style="margin:0">Editing <b>'+hx(ed.name)+'</b>. The name cannot be changed because existing tags refer to it.</p>':''}<p class="mut" style="margin:0">Suppliers already used on existing tags are added here automatically (mobile and address can be filled in with ✎). Choose a supplier from this list when making or editing a tag.</p>${rows.length?`<table>${rows.map(r=>`<tr><td>${hx(r.name)}${r.mobile?`<div class="mut">📞 <a href="tel:${hx(r.mobile.replace(/[^\d+]/g,''))}">${hx(r.mobile)}</a></div>`:''}${r.address?`<div class="mut">📍 ${hx(r.address)}</div>`:''}</td><td class="mut">${cnt[r.key]||0} tag${cnt[r.key]==1?'':'s'}</td><td style="white-space:nowrap"><button data-k="${hx(r.key)}" onclick="editSup(this.dataset.k)" title="Edit mobile / address">✎</button> <button class="d" data-k="${hx(r.key)}" onclick="rm('suppliers',this.dataset.k)">✕</button></td></tr>`).join('')}</table>`:'<p class="empty">No suppliers yet — add one above.</p>'}`}
+ return`<div class="bar"><input id="spn" style="flex:1;min-width:150px" placeholder="Supplier name" autocomplete="off" value="${ed?hx(ed.name):''}" ${ed?'disabled':''} onkeydown="if(event.key=='Enter')addSup()"><input id="spm" type="tel" inputmode="tel" style="flex:1;min-width:140px" placeholder="Mobile number" autocomplete="off" value="${ed?hx(ed.mobile):''}" onkeydown="if(event.key=='Enter')addSup()"></div><div class="bar"><input id="spa" style="flex:1;min-width:200px" placeholder="Address" autocomplete="off" value="${ed?hx(ed.address):''}" onkeydown="if(event.key=='Enter')addSup()"><button class="p" onclick="addSup()">${ed?'Save':'Add'}</button>${ed?'<button onclick="cancelSup()">Cancel</button>':''}</div>${ed?'<p class="mut" style="margin:0">Editing <b>'+hx(ed.name)+'</b>. To change the name use the Aa button in the list.</p>':''}<p class="mut" style="margin:0">Suppliers already used on existing tags are added here automatically (mobile and address can be filled in with ✎). Choose a supplier from this list when making or editing a tag.</p>${rows.length?`<table>${rows.map(r=>`<tr><td>${hx(r.name)}${r.mobile?`<div class="mut">📞 <a href="tel:${hx(r.mobile.replace(/[^\d+]/g,''))}">${hx(r.mobile)}</a></div>`:''}${r.address?`<div class="mut">📍 ${hx(r.address)}</div>`:''}</td><td class="mut">${cnt[r.key]||0} tag${cnt[r.key]==1?'':'s'}</td><td style="white-space:nowrap"><button data-k="${hx(r.key)}" onclick="editSup(this.dataset.k)" title="Edit mobile / address">✎</button> <button data-k="${hx(r.key)}" onclick="renSup(this.dataset.k)" title="Rename supplier (updates all tags)">Aa</button> <button class="d" data-k="${hx(r.key)}" onclick="rm('suppliers',this.dataset.k)">✕</button></td></tr>`).join('')}</table>`:'<p class="empty">No suppliers yet — add one above.</p>'}`}
 /* ---- Auto backup to a folder (File System Access API: Chrome / Edge on a computer). Same idea as the POS. ---- */
-const AB_KEEP=30,AB_RE=/^tagsoft_backup_\d{4}-\d{2}-\d{2}_\d{4}\.json$/; /* newest 30 backup files are kept in the folder; only files with this exact name pattern are ever deleted */
+const AB_KEEP=3,AB_RE=/^tagsoft_backup_\d{4}-\d{2}-\d{2}_\d{4}\.json$/; /* newest 30 backup files are kept in the folder; only files with this exact name pattern are ever deleted */
 const abDb=()=>new Promise((ok,no)=>{const r=indexedDB.open('tagsoftAutoBackupDB',1);r.onupgradeneeded=()=>r.result.createObjectStore('handles');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const abGet=async key=>{const d=await abDb();return new Promise((ok,no)=>{const q=d.transaction('handles','readonly').objectStore('handles').get(key);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>no(q.error)})};
 const abPut=async(key,v)=>{const d=await abDb();return new Promise((ok,no)=>{const x=d.transaction('handles','readwrite');x.objectStore('handles').put(v,key);x.oncomplete=()=>ok(1);x.onerror=()=>no(x.error)})};
@@ -299,13 +380,16 @@ async function abHandle(ask){const h=await abGet('dir').catch(()=>null);if(!h)re
 function abData(){const o={...S};delete o.printQueue;delete o.printServer;return{tagsoft:o,savedAt:new Date().toISOString(),app:'tag_generator',ver:TG_VER}} /* same shape as Export backup, so Restore reads it */
 window.abChoose=async()=>{if(!window.showDirectoryPicker){alert('This browser cannot save to a folder. Use Chrome or Edge on the computer.');return}
  try{const h=await showDirectoryPicker({mode:'readwrite'});await abPut('dir',h);toast('✓ Backup folder: '+h.name);abStatus();abWarn()}catch(e){if(e.name!='AbortError')alert('Could not use that folder: '+e.message)}};
+async function abPrune(h){const nm=[];for await(const [x,en] of h.entries()){if(en.kind=='file'&&AB_RE.test(x))nm.push(x)}nm.sort().reverse();for(const x of nm.slice(AB_KEEP)){try{await h.removeEntry(x)}catch(e){}}}
 async function abRun(manual){const h=await abHandle(!!manual);
  if(!h){if(manual)alert('The backup folder is not connected, or the browser needs your permission again.\n\nChoose the folder again (or tap Backup now once more) to reconnect.');abStatus('⚠ Folder not connected — reconnect it here.');abWarn();return false}
  if(!Object.keys(S.tags||{}).length&&!Object.keys(S.items||{}).length){if(manual)alert('There is no data to back up yet.');return false}
- try{const d=new Date(),name='tag gen backup.json';
+ try{const d=new Date(),name='tagsoft_backup_'+abDay(d)+'_'+pad2(d.getHours())+pad2(d.getMinutes())+'.json';
   const fh=await h.getFileHandle(name,{create:true}),w=await fh.createWritable();await w.write(JSON.stringify(abData()));await w.close();
+  const cnt=Object.keys(S.tags||{}).length,last=+lsg('tg_ab_cnt')||0,shr=!manual&&last>=20&&cnt<last*0.5; /* stock suddenly much smaller: keep the older good backups, do not remove any */
+  if(!shr){await abPrune(h);lss('tg_ab_cnt',String(cnt))}
   lss('tg_ab_last',d.toISOString());
-  abStatus();abWarn();if(manual)toast('✓ Backup saved: '+name);return true}
+  abStatus(shr?'⚠ Stock is much smaller than at the last good backup ('+cnt+' vs '+last+' tags). Older backups were kept. If this is expected, press Backup now to accept it.':undefined);abWarn();if(manual)toast('✓ Backup saved: '+name);return true}
  catch(e){if(manual)alert('Backup failed: '+e.message);abStatus('⚠ Last backup failed: '+e.message);return false}}
 /* every minute: run any scheduled time that has passed; also catches up a slot missed while the app/PC was off */
 async function abCheck(){if(!LSIG)return;const h=await abHandle(false);if(!h)return;const ts=abTimes().slice().sort();if(!ts.length)return;
@@ -321,13 +405,13 @@ async function abStatus(msg){const f=document.getElementById('abfol'),l=document
 window.abAdd=()=>{const e=$('#abt');if(!e||!e.value)return;const ts=abTimes();if(!ts.includes(e.value))ts.push(e.value);lss('tg_ab_times',JSON.stringify(ts.sort()));render()};
 window.abDel=x=>{lss('tg_ab_times',JSON.stringify(abTimes().filter(y=>y!=x)));render()};
 function backupUI(){const ts=abTimes().slice().sort();
- return`<p class="mut" style="margin:0 0 8px">Saves a full copy of all Tag Generator data into one file named “tag gen backup.json” in a folder on this computer — each backup overwrites that same file. Pick a Google Drive / OneDrive synced folder to keep it online too. Works in Chrome or Edge on a computer — set it up on the main PC.</p>
+ return`<p class="mut" style="margin:0 0 8px">Saves a full copy of all Tag Generator data as a dated file (tagsoft_backup_DATE_TIME.json) in a folder on this computer. Only the newest 3 are kept. Pick a Google Drive / OneDrive synced folder to keep it online too. Works in Chrome or Edge on a computer — set it up on the main PC.</p>
  <div class="bar"><button class="p" onclick="abChoose()">Choose folder</button><button onclick="abRun(true)">Backup now</button></div>
  <p id="abfol" style="margin:4px 0"></p><p id="ablast" class="mut" style="margin:4px 0"></p>
  <div class="sh" style="margin-top:14px">Schedule</div>
  <div class="bar"><input type="time" id="abt" style="width:auto"><button onclick="abAdd()">Add time</button></div>
  <div class="chips">${ts.length?ts.map(x=>`<span class="chip">${abFmt(x)} <b style="cursor:pointer;color:var(--red);margin-left:6px" data-t="${x}" onclick="abDel(this.dataset.t)">✕</b></span>`).join(''):'<span class="mut">No times set — automatic backup is off. Backup now still works.</span>'}</div>
- <p class="mut" style="margin-top:8px">Runs at these times while the app is open. If the PC was off at a scheduled time, it runs once when the app is opened. The newest ${AB_KEEP} backups are kept in the folder; older ones are removed. To restore, use Setting → Print → Restore.</p>`}
+ <p class="mut" style="margin-top:8px">Runs at these times while the app is open. If the PC was off at a scheduled time, it runs once when the app is opened. The newest ${AB_KEEP} backups are kept in the folder; older ones are removed. If the stock suddenly becomes much smaller, older backups are kept until you press Backup now. To restore, use Setting → Print → Restore.</p>`}
 setTimeout(abCheck,6000);setInterval(abCheck,60000);setTimeout(abWarn,3000);setInterval(abWarn,300000);
 window.abOpen=()=>{go('settings');sub='backup';render()};
 window.refreshApp=async()=>{toast('Refreshing…');try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}if(navigator.serviceWorker){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}
@@ -339,22 +423,22 @@ function devCard(){const u=window.FB&&FB.auth.currentUser;return`<div class="lys
  <div class="grid"><div><label>Device name</label><input value="${hx(lsg('tg_dev')||'')}" placeholder="e.g. Vaibhav phone" onchange="tgDev('name',this.value)"></div></div></div>`}
 window.exportDB=()=>{const o={...S};delete o.printQueue;const x=document.createElement('a');x.href=URL.createObjectURL(new Blob([JSON.stringify({tagsoft:o})],{type:'application/json'}));x.download='tagsoft_backup_'+new Date().toISOString().slice(0,10)+'.json';x.click()};
 window.delAllStock=async()=>{const ks=Object.keys(S.tags||{}).filter(x=>S.tags[x].status!='archived');if(!ks.length)return alert('There is no stock to delete');
- if(!confirm('Delete ALL '+ks.length+' tags from stock?\n\nA full backup file will download first.\nTheir tag numbers become free, so you can import them again.\nItems, stamps, designs, layout, settings and next-number counters are kept.'))return;
- if((prompt('Type DELETE to delete all '+ks.length+' tags')||'').trim()!='DELETE')return alert('Cancelled. Nothing was deleted.');
+ if(!await tgCfm('Delete ALL '+ks.length+' tags from stock?\n\nA full backup file will download first.\nTheir tag numbers become free, so you can import them again.\nItems, stamps, designs, layout, settings and next-number counters are kept.'))return;
+ if((await tgPrm('Type DELETE to delete all '+ks.length+' tags')||'').trim()!='DELETE')return alert('Cancelled. Nothing was deleted.');
  exportDB();await new Promise(r=>setTimeout(r,800));
  for(let i=0;i<ks.length;i+=1000)await update(R(''),Object.fromEntries(ks.slice(i,i+1000).map(x=>['tags/'+x,null])));
- editing=null;toast('✓ '+ks.length+' tags deleted');render()};
+ editing=null;logA('delete-all-stock',null,ks.length+' tags');toast('✓ '+ks.length+' tags deleted');render()};
 window.importDB=async()=>{const f=$('#jf').files[0];if(!f)return;
  let j,D;try{j=JSON.parse(await f.text());D=j&&(j.tagsoft||j)}catch(e){return alert('This file is not a valid backup (it could not be read). Nothing was changed.')}
  /* the file must really be a tag generator backup: tags must be an object whose entries look like tags (not e.g. a POS backup) */
  const tg=D&&typeof D=='object'?D.tags:null,tv=tg&&typeof tg=='object'&&!Array.isArray(tg)?Object.values(tg):null;
  if(!tv||tv.some(x=>!x||typeof x!='object'||!x.tagNo||!x.cat)||['jewelryData','billHistory','invoiceHistory','ledgerEntries'].some(x=>D[x]!==undefined))return alert('This is not a Tag Generator backup file, so nothing was changed.\n\n(It must be a file named tagsoft_backup_....json made from this app.)');
- if(!confirm('Replace ALL data with this backup?\n\nThe backup holds '+tv.length+' tags. Tags that are in the cloud but NOT in the backup will be removed.\n\nA backup of the current data downloads first.'))return;
+ if(!await tgCfm('Replace ALL data with this backup?\n\nThe backup holds '+tv.length+' tags. Tags that are in the cloud but NOT in the backup will be removed.\n\nA backup of the current data downloads first.'))return;
  try{const cur=Object.keys(S.tags||{});exportDB();await new Promise(r=>setTimeout(r,800));
   await cloudRestore(D); /* restore first ... */
   const gone=cur.filter(x=>!(x in D.tags)); /* ... and only afterwards remove tags the backup does not have, so a failure half way never leaves you with fewer tags */
   for(let i=0;i<gone.length;i+=1000)await update(R(''),Object.fromEntries(gone.slice(i,i+1000).map(x=>['tags/'+x,null])));
-  toast('Backup restored')}catch(e){alert('Restore did not finish: '+(e.message||e)+'\n\nNo tag was deleted before the restore succeeded. Check the stock, then try again.')}};
+  logA('restore',null,tv.length+' tags in the backup file');toast('Backup restored')}catch(e){alert('Restore did not finish: '+(e.message||e)+'\n\nNo tag was deleted before the restore succeeded. Check the stock, then try again.')}};
 const $=s=>document.querySelector(s),k=s=>String(s).replace(/[.$#\[\]\/]/g,'_'),n=v=>parseFloat(v)||0;
 const CATS=['GOLD JEWELLERY','SILVER JEWELLERY','925 SILVER JEWELLERY'];const CSH=['Gold','Silver','925 Silver'];const stC=x=>x.cats||(x.cat?[x.cat]:[]);
 let S={stamps:{},designs:{},items:{},suppliers:{},tags:{},counters:{},cfg:{}},view='home',sub=null,vou=null,mode='auto',F={},editing=null,filt='';
@@ -370,9 +454,9 @@ const live=()=>Object.values(S.tags).filter(t=>t.status!='archived');
 let SOLD_SHOW=false,HDN=0,HDT=0;
 const isSold=t=>!!(S.sold&&t&&S.sold[t.tagNo]);
 const stockLive=()=>SOLD_SHOW?live():live().filter(t=>!isSold(t));
-window.hdTap=()=>{if(SOLD_SHOW){SOLD_SHOW=false;HDN=0;toast('Sold tags hidden');if(view=='home'){go('home')}else render();return}
+window.hdTap=()=>{if(SOLD_SHOW){SOLD_SHOW=false;HDN=0;toast('Sold tags + Activity log hidden');if(view=='home'){go('home')}else render();return}
  HDN++;clearTimeout(HDT);HDT=setTimeout(()=>{HDN=0},700);
- if(HDN>=5){HDN=0;SOLD_SHOW=true;toast('Sold tags shown — tap the title once to hide');render();return}
+ if(HDN>=5){HDN=0;SOLD_SHOW=true;toast('Sold tags + Activity log shown — tap the title once to hide');render();return}
  if(HDN==1)go('home')};
 const vous=()=>[...new Set([...live().map(t=>+t.vou),...Object.keys(S.cfg.vous||{}).map(Number)])].filter(Boolean).sort((a,b)=>a-b);
 const maxVou=()=>Math.max(0,...Object.values(S.tags).map(t=>+t.vou||0),...Object.keys(S.cfg.vous||{}).map(Number));
@@ -380,22 +464,22 @@ const FIELDS=[['cat','Category','sel'],['item','Item','sel'],['gw','Gross Wt'],[
 const MG={s:{f:['sw','sp','swt','srs','srate'],l:['S/wstg','S/%','S/wt','S/Rs','S/rate'],t:'Sale making'},p:{f:['pw','pp','pwt','prs','prate','ppc'],l:['P/wstg','P/%','P/wt','P/Rs','P/rate (PRATE /g)','PRATE /pc'],t:'Purchase making'},l:{f:['lab','lpc'],l:['Labour /g','Labour /pc'],t:'Labour'}},MGS=['pw','pp','pwt','prs','prate','ppc','sw','sp','swt','srs','srate','lab','lpc'],MGK={pw:'p',sw:'s',lab:'l'};let MT={s:'sp',p:'pw',l:'lab'};
 const mgO=c=>c=='F'?F:ME.f,mgT=(g,o)=>MG[g].f.find(x=>n(o[x]))||MT[g];
 function mgHtml(g,c){const m=MG[g],o=mgO(c),t=mgT(g,o);return`<div id="mg-${g}${c=='F'?'':'m'}" style="grid-column:span 2"><label>${m.t}</label><div class="mgr"><select class="mgs" onchange="mgS('${g}','${c}',this.value)">${m.f.map((x,i)=>`<option value="${x}" ${x==t?'selected':''}>${m.l[i]}</option>`).join('')}</select><input class="mgv" inputmode="decimal" value="${hx(o[t]??'')}" oninput="mgV('${g}','${c}',this.value)"></div></div>`}
-window.mgS=(g,c,t)=>{const o=mgO(c),v=o[mgT(g,o)]??'';MG[g].f.forEach(x=>o[x]='');o[t]=v;MT[g]=t};
-window.mgV=(g,c,v)=>{const o=mgO(c),t=mgT(g,o);MT[g]=t;MG[g].f.forEach(x=>{if(x!=t)o[x]=''});o[t]=v.trim()};
-{const _a=window.mgS,_b=window.mgV;window.mgS=(...a)=>{_a(...a);lfSave()};window.mgV=(...a)=>{_b(...a);lfSave()}}
+window.mgS=(g,c,t)=>{const o=mgO(c),v=o[mgT(g,o)]??'';MG[g].f.forEach(x=>o[x]='');o[t]=v;MT[g]=t;lfSave()};
+window.mgV=(g,c,v)=>{const o=mgO(c),t=mgT(g,o);MT[g]=t;MG[g].f.forEach(x=>{if(x!=t)o[x]=''});o[t]=v.trim();lfSave()};
 function mgSync(){['s','p','l'].forEach(g=>{const e=$('#mg-'+g);if(!e)return;const t=mgT(g,F);e.querySelector('.mgs').value=t;e.querySelector('.mgv').value=F[t]??''})}
 function opts(f){const c=F.cat;if(f=='cat')return CATS;
  if(f=='item')return Object.values(S.items).filter(i=>i.cat==c).map(i=>i.name).sort();
  if(f=='stamp')return Object.values(S.stamps).filter(s=>stC(s).includes(c)).map(s=>s.name);
  if(f=='supplier')return suppNames();
  if(f=='design'){const it=S.items[k(F.item||'')];return it&&it.designs?it.designs:Object.values(S.designs).filter(d=>(d.cats||[]).includes(c)).map(d=>d.name)}}
-function render(){const a=$('#app');if(view=='home'&&document.activeElement&&document.activeElement.id=='hsq')return;if(view=='custom'&&$('#cuw')&&$('#cuw').contains(document.activeElement))return;if(view=='home')a.innerHTML=`${homeSearch()}${homeStats()}${homeAttn()}<div class="tiles">${[['auto','🏷️','Auto Print','Fill the details, tag prints instantly'],['bulk','🗂️','Bulk Print','Add many tags, print them together'],['reprint','🔁','Tag Print','Reprint tags by barcode number'],['custom','✍️','Custom Print','Type any text, see a live preview, print it on a tag'],['stock','📦','Stock','Browse, sort and filter all tags'],['settings','⚙️','Setting','Stamps, designs, items, suppliers, layout, printer, backup']].map(x=>`<div class="tile" tabindex="0" role="button" onclick="go('${x[0]}')" onkeydown="if(event.key=='Enter')this.click()"><span class="ti">${x[1]}</span><span><b>${x[2]}</b><small>${x[3]}</small></span></div>`).join('')}</div>`;
+function render(){renderMain();stRF();hFocus()}
+function renderMain(){const a=$('#app');if(view=='home'&&document.activeElement&&document.activeElement.id=='hsq')return;if(view=='custom'&&$('#cuw')&&$('#cuw').contains(document.activeElement))return;if(view=='home')a.innerHTML=`${homeSearch()}${homeStats()}${homeAttn()}<div class="tiles">${[['auto','🏷️','Auto Print','Fill the details, tag prints instantly'],['bulk','🗂️','Bulk Print','Add many tags, print them together'],['reprint','🔁','Tag Print','Reprint tags by barcode number'],['custom','✍️','Custom Print','Type any text, see a live preview, print it on a tag'],['stock','📦','Stock','Browse, sort and filter all tags'],['settings','⚙️','Setting','Stamps, designs, items, suppliers, layout, printer, backup']].map(x=>`<div class="tile" tabindex="0" role="button" onclick="go('${x[0]}')" onkeydown="if(event.key=='Enter')this.click()"><span class="ti">${x[1]}</span><span><b>${x[2]}</b><small>${x[3]}</small></span></div>`).join('')}</div>`;
  else if(view=='settings')settings(a);else if(view=='stock')stock(a);else if(view=='reprint')reprint(a);else if(view=='custom')customView(a);else entry(a)}
 function entry(a){const vl=vous();if(vou==null)vou=maxVou()+1; /* every time Auto/Bulk is opened a NEW voucher starts (number is only used once a tag is saved) */
  const vt=Object.values(S.tags).filter(t=>+t.vou==vou&&t.status!='archived').sort((x,y)=>y.ts-x.ts);
  const fh=([f,l,t])=>{const emp=!SHE&&!!editing,ae=document.activeElement,fo=ae&&ae.dataset&&ae.dataset.f==f; /* editing a tag: empty cells get class "ef" (hidden on mobile until "Empty cells" is pressed) */
  if(MGS.includes(f)){if(!MGK[f])return'';const h=mgHtml(MGK[f],'F');return emp&&MG[MGK[f]].f.every(x=>!String(F[x]??'').trim())?h.replace('<div id="mg-','<div class="ef" id="mg-'):h}const o=t=='sel'?opts(f):null;const v=F[f]??'';if(o&&f=='supplier'&&v&&!o.includes(v))o.push(v);
- return`<div${emp&&!fo&&!String(v).trim()?' class="ef"':''}><label>${l}</label>${o?`<select data-f="${f}">${f=='cat'?'':'<option value="">'+(o.length?'':'— none: add in Setting —')+'</option>'}${o.map(x=>`<option value="${x}" ${x==v?'selected':''}>${x}</option>`).join('')}</select>`:`<input data-f="${f}" value="${v}" ${f=='nw'?'readonly':''} oninput="sv('${f}',this.value,1)">`}</div>`};
+ return`<div${emp&&!fo&&!String(v).trim()?' class="ef"':''}><label>${l}</label>${o?`<select data-f="${f}">${f=='cat'?'':'<option value="">'+(o.length?'':'— none: add in Setting —')+'</option>'}${o.map(x=>`<option value="${hx(x)}" ${x==v?'selected':''}>${hx(x)}</option>`).join('')}</select>`:`<input data-f="${f}" value="${hx(v)}" ${f=='nw'?'readonly':''}${NUMF.includes(f)?(f=='pcs'?' inputmode="numeric"':' inputmode="decimal"')+' autocomplete="off"':''} oninput="sv('${f}',this.value,1)">`}</div>`};
  if(!editing&&!n(F.pcs))F.pcs='1';
  const fl=l=>l.map(f=>fh(FIELDS.find(x=>x[0]==f))).join('');
  const inp1=fl(['cat','item','supplier']),inp=fl(['pcs','stamp','tunch','rate','pw','lab','sw','mrp']);
@@ -409,18 +493,17 @@ function entry(a){const vl=vous();if(vou==null)vou=maxVou()+1; /* every time Aut
 </div>
  ${qb}
  <div class="card"><div class="bar"><b>Voucher</b><button onclick="nv(-1)">◀</button><b>${vou}</b><button onclick="nv(1)">▶</button><button onclick="vou=maxVou()+1;render()">+ New</button><span>${vt.length?vt.length+' tags':'Nil'}</span></div>
- <table><tr><th>Tag</th><th>Item</th><th>Gr</th><th>Net</th><th>Stamp</th><th>Size</th><th>F+W</th><th class="dx"></th></tr>${vt.map(t=>`<tr class="r" onclick="ed('${t.tagNo}')"><td>${t.tagNo}</td><td>${t.item}</td><td>${t.gw}</td><td>${t.nw}</td><td>${t.stamp||''}</td><td>${t.size||''}</td><td>${fwOf(t)?fwOf(t).toFixed(3):''}</td><td class="dx"><button class="d" title="Delete tag" aria-label="Delete tag ${t.tagNo}" onclick="event.stopPropagation();del('${t.tagNo}')">🗑</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">No tags in this voucher yet — fill the boxes, enter Gross wt and press Enter.</td></tr>'}${vt.length?`<tr class="tot"><td colspan="2"><b>Total · ${vt.length} tag${vt.length>1?'s':''}</b></td><td><b>${vt.reduce((x,t)=>x+n(t.gw),0).toFixed(3)}</b></td><td><b>${vt.reduce((x,t)=>x+n(t.nw),0).toFixed(3)}</b></td><td></td><td></td><td><b>${vt.reduce((x,t)=>x+fwOf(t),0).toFixed(3)}</b></td><td class="dx"></td></tr>`:''}</table></div>
+ <table><tr><th>Tag</th><th>Item</th><th>Gr</th><th>Net</th><th>Stamp</th><th>Size</th><th>F+W</th><th class="dx"></th></tr>${vt.map(t=>`<tr class="r" data-t="${hx(t.tagNo)}" onclick="ed(this.dataset.t)"><td>${hx(t.tagNo)}</td><td>${hx(t.item)}</td><td>${hx(t.gw)}</td><td>${hx(t.nw)}</td><td>${hx(t.stamp||'')}</td><td>${hx(t.size||'')}</td><td>${fwOf(t)?fwOf(t).toFixed(3):''}</td><td class="dx"><button class="d" title="Delete tag" aria-label="Delete tag ${hx(t.tagNo)}" onclick="event.stopPropagation();del(this.closest('tr').dataset.t)">🗑</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">No tags in this voucher yet — fill the boxes, enter Gross wt and press Enter.</td></tr>'}${vt.length?`<tr class="tot"><td colspan="2"><b>Total · ${vt.length} tag${vt.length>1?'s':''}</b></td><td><b>${vt.reduce((x,t)=>x+n(t.gw),0).toFixed(3)}</b></td><td><b>${vt.reduce((x,t)=>x+n(t.nw),0).toFixed(3)}</b></td><td></td><td></td><td><b>${vt.reduce((x,t)=>x+fwOf(t),0).toFixed(3)}</b></td><td class="dx"></td></tr>`:''}</table></div>
  <div class="bar"><button onclick="go('home')">Cancel</button></div>`;
  if(FG){const g=$('#'+FG);FG=false;if(g)g.focus()}else if(af){const e=a.querySelector('[data-f="'+af+'"]');if(e&&e.focus&&e.tagName!='SELECT'){e.focus();try{if(e.setSelectionRange&&e.type!='number')e.setSelectionRange(e.value.length,e.value.length)}catch(x){}}}}
-window.sv=(f,v,q)=>{if(f=='gw'||f=='less'){v=String(v).replace(/[^0-9.]/g,'').replace(/^(\d*\.\d*)\./,'$1');v=v.replace(/(\.\d{3})\d+/,'$1')}F[f]=v;if(f=='cat'){F.item=F.stamp=F.design=''}if(f=='item'){const it=S.items[k(v)];if(it)F.design='';preset()}if(f=='stamp')preset();
+window.sv=(f,v,q)=>{sv0(f,v,q);lfSave()};const sv0=(f,v,q)=>{if(f=='gw'||f=='less'){v=String(v).replace(/[^0-9.]/g,'').replace(/^(\d*\.\d*)\./,'$1');v=v.replace(/(\.\d{3})\d+/,'$1')}F[f]=v;if(f=='cat'){F.item=F.stamp=F.design=''}if(f=='item'){const it=S.items[k(v)];if(it)F.design='';preset()}if(f=='stamp')preset();
  if(f=='gw'||f=='less'){F.nw=Math.max(0,n(F.gw)-n(F.less)).toFixed(3);preset()}
  if(!q)render();else if(f=='gw'||f=='less'){const i=[...document.querySelectorAll('.grid input')];FIELDS.forEach(([ff],ix)=>{});document.querySelectorAll('input[data-f]').forEach(e=>e.value=F[e.dataset.f]??'');mgSync()}};
-{const _sv=window.sv;window.sv=(f,v,q)=>{_sv(f,v,q);lfSave()}}
 function preset(){if(editing)return;const it=S.items[k(F.item||'')];if(!it||!it.rules)return;const w=n(F.nw);if(!w)return;if(n(F.srate)>0)return;const sn=x=>String(x||'').trim().toLowerCase(),st=sn(F.stamp),inr=r=>w>=n(r.min)&&w<n(r.max),r=(st&&it.rules.find(r=>inr(r)&&sn(r.stamp)==st))||it.rules.find(r=>inr(r)&&!sn(r.stamp));if(r){['sw','sp','swt','srs'].forEach(x=>F[x]='');F[r.type]=r.val}}
 window.nv=d=>{const l=vous();const i=l.indexOf(vou);const j=i<0?(d<0?l.length-1:-1):i+d;if(l[j]!=null)vou=l[j];render()};
 window.ed=t=>{editing=t;SHE=false;F={...S.tags[t]};render()};
 window.togE=()=>{SHE=!SHE;render()};
-window.del=async t=>{if(!confirm('Delete tag '+t+'? Its number stays blocked.'))return;await update(R('tags/'+t),{status:'archived'});if(editing==t){editing=null;F={cat:CATS[0]}}};
+window.del=async t=>{if(!await tgCfm('Delete tag '+t+'? Its number stays blocked.'))return;await update(R('tags/'+t),{status:'archived'});logA('delete',t,'');if(editing==t){editing=null;F={cat:CATS[0]}}};
 function peekNo(pre){if(!pre)return'';let i=(+(S.counters||{})[k(pre)]||0)+1;while(S.tags[pre+i])i++;return pre+i}
 async function nextNo(pre){for(let i=0;i<5000;i++){const r=await runTransaction(R('counters/'+k(pre)),c=>(c||0)+1);const no=pre+r.snapshot.val();if(!S.tags[no])return no}throw new Error('No free number for prefix '+pre)}
 let vClaimed=null; /* voucher this device has already claimed in the cloud */
@@ -431,12 +514,13 @@ async function claimVou(){if(vClaimed===vou||vous().includes(vou)){vClaimed=vou;
 window.gen=async()=>{const it=S.items[k(F.item||'')];if(!it||!F.cat||(!n(F.gw)&&!(n(F.mrp)>0)))return alert('Category, item and gross weight (or MRP) are required');
  if(!n(F.gw)){F.gw='';F.less='';F.nw=''}
  if(F.stamp&&!opts('stamp').includes(F.stamp))F.stamp='';
+ if(n(F.gw)>0&&n(F.less)>n(F.gw))return alert('Less ('+F.less+') is more than Gross weight ('+F.gw+').');{const hd=huidDup(F.huid,editing);if(hd&&(!editing||String(F.huid??'').trim()!=String((S.tags[editing]||{}).huid??'').trim())&&!await tgCfm('HUID '+F.huid+' is already on tag '+hd+'.\n\nUse it again?'))return}
  if(F.stamp&&!(n(F.gw)>0&&n(F.gw)-n(F.less)>0))return alert('Stamped item cannot have 0 weight — enter gross weight (net must be above 0). MRP-only is not allowed with a stamp.');
  if(n(F.mrp)>0)['sw','sp','swt','srs','srate'].forEach(x=>F[x]='');
  if(!n(F.pcs))F.pcs='1';
  let t;if(editing){const o=S.tags[editing];if(!o||o.status=='archived'){alert('Tag '+editing+' was deleted on another device, so it was not saved.');editing=null;F={cat:CATS[0]};render();return}
   const d={};Object.keys(F).forEach(x=>{if(['status','tagNo','ts','vou','vtype','printed'].includes(x))return;if(String(F[x]??'')!==String(o[x]??''))d[x]=F[x]});
-  if(Object.keys(d).length)await update(R('tags/'+editing),d);t={...o,...d,tagNo:editing}}else{await claimVou();const no=await nextNo(it.prefix);t={...F,tagNo:no,name:it.printName||it.name,letter:it.letter||'',vou,vtype:'TG',ts:Date.now(),status:'live',printed:0};await set(R('tags/'+no),t);await set(R('cfg/vous/'+vou),1)}
+  if(Object.keys(d).length){await update(R('tags/'+editing),d);logA('edit',editing,dif(o,d))}t={...o,...d,tagNo:editing}}else{await claimVou();const no=await nextNo(it.prefix);t={...F,tagNo:no,name:it.printName||it.name,letter:it.letter||'',vou,vtype:'TG',ts:Date.now(),status:'live',printed:0};await update(R(''),{['tags/'+no]:t,['cfg/vous/'+vou]:1});logA('create',no,t.item+' · '+n(t.gw).toFixed(3)+' g'+(t.stamp?' · '+t.stamp:'')+(t.huid?' · HUID '+t.huid:''))}
  if(mode=='auto'||editing){printTags([t]);await update(R('tags/'+t.tagNo),{printed:1})}
  toast('✓ '+t.tagNo+(editing?' updated':mode=='auto'?' created':' added'));const keep={...F};['gw','less','nw','huid'].forEach(x=>keep[x]='');const wasE=editing;F=wasE?(lfLoad()||{cat:CATS[0]}):keep;editing=null;if(!wasE)lfSave();render()};
 window.printAll=()=>{const l=Object.values(S.tags).filter(t=>+t.vou==vou&&t.status!='archived'&&!t.printed);if(!l.length)return alert('Nothing pending');printTags(l);l.forEach(t=>update(R('tags/'+t.tagNo),{printed:1}))};
@@ -582,13 +666,13 @@ window.lySF=(si,v)=>{LYW.secs[si].fam=v||undefined;lyPv()};
 window.lySZ=(si,v)=>{LYW.secs[si].sz=parseInt(v)>0?parseInt(v):undefined;lyRender()};
 window.lySB=(si,v)=>{LYW.secs[si].b=v=='0'?0:undefined;lyRender()};
 window.lyC=(si,ri,k,v)=>{const c=LYW.secs[si].rows[ri];if(k=='fam')c.fam=v||undefined;else if(k=='px'){const sc=LYW.secs[si],bs=(+sc.sz>0)?+sc.sz:(n((S.cfg.prn||{}).px)||19)+(sc.fp||0),z=parseInt(v);c.px=(z>0&&z!=bs)?z:undefined;lyRender();return}else if(k=='b')c.b=v?1:0;else if(k=='j')c.j=v?1:0;else if(k=='g')c.g=Math.round(parseFloat(v)*8)||0;else if(k=='d')c.d=v===''?'':Math.max(0,Math.min(6,parseInt(v)||0));else c[k]=v;lyPv()};
-window.lySave=async()=>{await set(R('cfg/layout/'+LYC),JSON.parse(JSON.stringify(LYW)));toast('✓ Layout saved for '+CATS[LYC])};
-window.lyReset=async()=>{if(!confirm('Reset '+CATS[LYC]+' to the approved layout?'))return;await set(R('cfg/layout/'+LYC),null);LYW=JSON.parse(JSON.stringify(defLayout(LYC)));lyRender()};
+window.lySave=async()=>{await set(R('cfg/layout/'+LYC),JSON.parse(JSON.stringify(LYW)));logA('layout-save',null,CATS[LYC]);toast('✓ Layout saved for '+CATS[LYC])};
+window.lyReset=async()=>{if(!await tgCfm('Reset '+CATS[LYC]+' to the approved layout?'))return;await set(R('cfg/layout/'+LYC),null);LYW=JSON.parse(JSON.stringify(defLayout(LYC)));lyRender()};
 window.lyTest=async()=>{LYD={ci:LYC,lay:JSON.parse(JSON.stringify(LYW))};try{await printTags([{...LY_SAMPLES[LYC]}])}finally{LYD=null}};
 async function printLocal(l,quiet){const P=S.cfg.prn||{},url=(P.url||'http://localhost:9101')+'/print';
  try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain'},body:new Blob(buildTSPL(l),{type:'text/plain'})});const j=await r.json();if(!j.ok)throw new Error(j.error)}
- catch(e){if(quiet)throw e;if(confirm('Print helper problem: '+e.message+'\n\nPrint with the browser instead?'))printBrowser(l)}}
-async function printTags(l){if(lsg('tg_rm')=='1'){const a=PSS?SNOW()-(+PSS.ts||0):1e12;if(a>=PS_ONLINE||!PSS.ok){if(!confirm('The main PC does not look ready (Tag Generator closed, Print server off, or printer helper not running).\n\nSend anyway? The job is cancelled if the PC does not pick it up within 10 minutes.'))return}
+ catch(e){if(quiet)throw e;if(await tgCfm('Print helper problem: '+e.message+'\n\nPrint with the browser instead?'))printBrowser(l)}}
+async function printTags(l){if(lsg('tg_rm')=='1'){const a=PSS?SNOW()-(+PSS.ts||0):1e12;if(a>=PS_ONLINE||!PSS.ok){if(!await tgCfm('The main PC does not look ready (Tag Generator closed, Print server off, or printer helper not running).\n\nSend anyway? The job is cancelled if the PC does not pick it up within 10 minutes.'))return}
  let id;try{id=crypto.randomUUID();MYJ[id]=l.length;await set(R('printQueue/'+id),{id,status:'pending',ts:SNOW(),by:lsg('tg_dev')||'device',n:l.length,tags:l.map(t=>({...t}))});toast('Sent to the main PC ('+l.length+' tag'+(l.length>1?'s':'')+')')}catch(e){if(id)delete MYJ[id];alert('Could not send to the main PC: '+e.message)}return}return printLocal(l)}
 window.rulerPrint=async()=>{const P=S.cfg.prn||{},enc=new TextEncoder(),parts=[],add=t=>parts.push(enc.encode(t)),cur=P.sh??14;
  add(`SIZE 82 mm,12 mm\r\nGAP ${P.gap??3} mm,0 mm\r\nDIRECTION ${P.dir??1}\r\nDENSITY ${P.den??8}\r\nSPEED ${P.spd??3}\r\n`);
@@ -640,17 +724,17 @@ document.addEventListener('keydown',e=>{const x=e.target;if(!x.classList||!x.cla
  if(nx){stFo={no:nx.dataset.t,c:nx.dataset.c,at:Date.now()};nx.focus();nx.select()}else x.blur()});
 const stRF=()=>{if(!stFo||Date.now()-stFo.at>2500||view!='stock'||!stEL)return;const a=document.activeElement;if(a&&a!=document.body&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))return;
  const e=stAll().find(i=>i.dataset.t==stFo.no&&i.dataset.c==stFo.c);if(e){e.focus();if(e.select)e.select();e.scrollIntoView({block:'nearest'})}};
-{const r0=render;render=function(){r0.apply(this,arguments);stRF()}}
 
 window.stEL_=()=>{stEL=!stEL;stSel.clear();render()};
 window.stCe=async(no,c,v)=>{const t=S.tags[no];if(!t)return;v=String(v).trim();if(v===String(t[c]??'').trim())return;
  const d={[c]:v};
- if(c=='gw'||c=='less'){const g=n(c=='gw'?v:t.gw),l=n(c=='less'?v:t.less);d.nw=Math.max(0,g-l).toFixed(3)}
- await stKeep(async()=>{await update(R('tags/'+no),d)});toast('✓ Saved '+no)};
+ if(c=='gw'||c=='less'){const g=n(c=='gw'?v:t.gw),l=n(c=='less'?v:t.less);if(l>g){toast('Less cannot be more than Gross weight',1);render();return}d.nw=Math.max(0,g-l).toFixed(3)}
+ if(c=='huid'){const h=huidDup(v,no);if(h&&!await tgCfm('HUID '+v+' is already on tag '+h+'.\n\nUse it again?')){render();return}}
+ await stKeep(async()=>{await update(R('tags/'+no),d);logA('edit',no,dif(t,d))});toast('✓ Saved '+no)};
 
 window.stPm=async el=>{const w=el.closest('.mgr'),no=w.dataset.t,t=S.tags[no];if(!t)return;const ty=w.querySelector('select').value,v=w.querySelector('input').value.trim(),d={};MG.p.f.forEach(x=>d[x]='');d[ty]=v;
  if(MG.p.f.every(x=>String(t[x]??'').trim()==d[x]))return;
- await stKeep(async()=>{await update(R('tags/'+no),d)});toast('✓ Saved '+no)};
+ await stKeep(async()=>{await update(R('tags/'+no),d);logA('edit',no,dif(t,d))});toast('✓ Saved '+no)};
 
 window.stSelT=(no,on)=>{on?stSel.add(no):stSel.delete(no);stR()};
 window.stSelA=on=>{stVis.forEach(no=>on?stSel.add(no):stSel.delete(no));stR()};
@@ -662,8 +746,8 @@ window.stBulk=async kd=>{const nos=[...stSel].filter(no=>S.tags[no]);if(!nos.len
  if(kd=='stamp'){if(!stBf.stamp)return alert('Choose a stamp first');d={stamp:stBf.stamp};lab='stamp '+stBf.stamp}
  else if(kd=='supp'){if(!stBf.supp)return alert('Choose a supplier first');d={supplier:stBf.supp};lab='supplier '+stBf.supp}
  else{if(!n(stBf.mv))return alert('Enter the sale making value first');d={sw:'',sp:'',swt:'',srs:''};d[stBf.mt]=String(stBf.mv).trim();lab='sale making '+MG.s.l[MG.s.f.indexOf(stBf.mt)]+' '+stBf.mv}
- if(!confirm('Set '+lab+' on '+nos.length+' tag'+(nos.length>1?'s':'')+'?'))return;
- await stKeep(async()=>{await Promise.all(nos.map(no=>update(R('tags/'+no),d)))});toast('✓ Updated '+nos.length+' tag'+(nos.length>1?'s':''))};
+ if(!await tgCfm('Set '+lab+' on '+nos.length+' tag'+(nos.length>1?'s':'')+'?'))return;
+ await stKeep(async()=>{await Promise.all(nos.map(no=>update(R('tags/'+no),d)))});logA('bulk',null,lab+' · '+nos.length+' tags: '+nos.slice(0,60).join(', ')+(nos.length>60?' …':''));toast('✓ Updated '+nos.length+' tag'+(nos.length>1?'s':''))};
 function stSelBar(){if(!stSel.size)return'';const cats=[...new Set([...stSel].map(no=>(S.tags[no]||{}).cat))],sts=Object.values(S.stamps||{}).filter(x=>cats.some(c=>stC(x).includes(c))).map(x=>x.name),sup=suppNames(),op=(l,v)=>l.map(x=>`<option ${x==v?'selected':''}>${hx(x)}</option>`).join('');
  return`<div class="selbar"><b>${stSel.size} selected</b><select onchange="stBfS('stamp',this.value)"><option value="">Stamp…</option>${op(sts,stBf.stamp)}</select><button onclick="stBulk('stamp')">Set stamp</button><select onchange="stBfS('supp',this.value)"><option value="">Supplier…</option>${op(sup,stBf.supp)}</select><button onclick="stBulk('supp')">Set supplier</button><div class="mgr"><select class="mgs" onchange="stBfS('mt',this.value)">${MG.s.f.map((x,i)=>`<option value="${x}" ${x==stBf.mt?'selected':''}>${MG.s.l[i]}</option>`).join('')}</select><input class="mgv" inputmode="decimal" placeholder="value" value="${hx(stBf.mv)}" oninput="stBfS('mv',this.value)"></div><button onclick="stBulk('mk')">Set sale making</button><button onclick="stBPrint()">🖨️ Reprint</button><button class="d" onclick="stSelC()">Clear</button></div>`}
 function stTable(l,si,cap){const all=(si?[['item','Item','t']]:[]).concat(COLS),s=stSD;l=srt(l,s);if(cap)l=l.slice(0,cap);stVis=l.map(t=>t.tagNo);
@@ -710,29 +794,31 @@ function stMo(){const t=ME.o,f=ME.f;
  const FL=FIELDS.filter(([x])=>x!='cat'&&x!='item'),inpA=FL.map(([x,l])=>{if(MGS.includes(x))return MGK[x]?mgHtml(MGK[x],'M'):'';const v=f[x]??'';
   if(x=='stamp'||x=='design'){const o=x=='stamp'?stp:dsg;return`<div><label>${l}</label><select data-m="${x}" onchange="ME.f.${x}=this.value;${x=='stamp'?'stMo()':''}"><option value=""></option>${o.map(y=>`<option value="${hx(y)}" ${y==v?'selected':''}>${hx(y)}</option>`).join('')}</select></div>`}
   if(x=='supplier'){const o=[...new Set([...suppNames(),...(v?[v]:[])])];return`<div><label>${l}</label><select data-m="${x}" onchange="ME.f.${x}=this.value"><option value=""></option>${o.map(y=>`<option value="${hx(y)}" ${y==v?'selected':''}>${hx(y)}</option>`).join('')}</select></div>`}
-  return`<div><label>${l}</label><input data-m="${x}" value="${hx(v)}" ${x=='nw'?'readonly':''} oninput="stMi('${x}',this.value)"></div>`});
+  return`<div><label>${l}</label><input data-m="${x}" value="${hx(v)}" ${x=='nw'?'readonly':''}${NUMF.includes(x)?(x=='pcs'?' inputmode="numeric"':' inputmode="decimal"')+' autocomplete="off"':''} oninput="stMi('${x}',this.value)"></div>`});
  const isE=x=>!MGS.includes(x)&&String(f[x]??'').trim()==='',eF=FL.filter(a=>isE(a[0])),inp=inpA.filter((_,i)=>!isE(FL[i][0])).join(''),empH=ME.se?inpA.filter((_,i)=>isE(FL[i][0])).join(''):'',
   eb=eF.length?`<button class="efold" onclick="ME.se=!ME.se;stMo()">${ME.se?'▾ Hide':'▸ Show'} empty fields (${eF.length}): ${eF.map(a=>hx(a[1])).join(', ')}</button>`:'';
  let m=$('#mo');if(!m){m=document.createElement('div');m.id='mo';m.className='mo';document.body.appendChild(m)}
  m.innerHTML=`<div class="md"><div class="mh"><div><h3 style="margin:0">Edit tag ${hx(t.tagNo)}</h3><span class="mut">${hx(t.item)} · ${hx(t.cat)}</span></div><button onclick="stMc()">✕</button></div><div class="grid"><div style="grid-column:span 2"><label>Item (changing gives a new tag number)</label><select onchange="ME.f.item=this.value;ME.f.design='';stMo()">${[...new Set([t.item,...Object.values(S.items).filter(i=>i.cat==t.cat).map(i=>i.name)])].map(x=>`<option value="${hx(x)}" ${x==(f.item||t.item)?'selected':''}>${hx(x)}</option>`).join('')}</select></div>${inp}</div><div id="rh">${stRH()}</div>${eb}${empH?`<div class="grid" style="margin-top:10px">${empH}</div>`:''}<div class="bar mf"><button class="p" onclick="stMs(0)">Save</button><button onclick="stMs(1)">Save + Print</button><button onclick="stMc()">Cancel</button><span style="flex:1"></span><button class="d" onclick="stMd()">Delete tag</button></div></div>`}
 window.stMi=(x,v)=>{ME.f[x]=v;setTimeout(()=>{const e=$('#rh');if(e)e.innerHTML=stRH()},0);if(x=='gw'||x=='less'){ME.f.nw=Math.max(0,n(ME.f.gw)-n(ME.f.less)).toFixed(3);const e=document.querySelector('#mo input[data-m=nw]');if(e)e.value=ME.f.nw}};
-window.stMc=()=>{const m=$('#mo');if(m)m.remove();ME=null};
+window.stMc=()=>{const m=$('#mo');if(m)m.remove();ME=null;if(view=='home')hsReset()};
 const stKeep=async fn=>{const y=scrollY,sc=$('#stt .tw'),sy=sc?sc.scrollTop:0;await fn();const s2=$('#stt .tw');if(s2)s2.scrollTop=sy;scrollTo(0,y);const ae=document.activeElement;if(ae&&ae.classList&&ae.classList.contains('ei')&&view=='stock'&&stEL)ae.scrollIntoView({block:'nearest'})};
 window.stMs=async pr=>{if(!ME)return;if(!n(ME.f.gw)&&!(n(ME.f.mrp)>0))return alert('Gross weight (or MRP) is required');
+ if(n(ME.f.less)>n(ME.f.gw))return alert('Less ('+ME.f.less+') is more than Gross weight ('+ME.f.gw+').');
+ {const h=huidDup(ME.f.huid,ME.no);if(h&&String(ME.f.huid??'').trim()!=String(ME.o.huid??'').trim()&&!await tgCfm('HUID '+ME.f.huid+' is already on tag '+h+'.\n\nUse it again?'))return}
  if(n(ME.f.mrp)>0)['sw','sp','swt','srs','srate'].forEach(x=>ME.f[x]='');
  const d={};Object.keys(ME.f).forEach(x=>{if(String(ME.f[x]??'')!==String(ME.o[x]??''))d[x]=ME.f[x]});const no=ME.no;
  const ni=ME.f.item!=ME.o.item?S.items[k(ME.f.item)]:null;let newT=null;
  if(ni){const oi=S.items[k(ME.o.item||'')];const op=String(no).replace(/\d+$/,'');
-  if(ni.prefix!=op){if(!confirm('Item changed to '+ME.f.item+'.\nThis tag gets a NEW number from the new item. The old number '+no+' is retired (stays blocked). Continue?'))return}
+  if(ni.prefix!=op){if(!await tgCfm('Item changed to '+ME.f.item+'.\nThis tag gets a NEW number from the new item. The old number '+no+' is retired (stays blocked). Continue?'))return}
   d.name=ni.printName||ni.name;d.letter=ni.letter||'';
   if(ni.prefix!=op){newT={...ME.o,...ME.f,...d};delete newT.status}}
  let pt=null;
  await stKeep(async()=>{
-  if(newT){const nn=await nextNo(ni.prefix);newT.tagNo=nn;newT.printed=0;await set(R('tags/'+nn),newT);await update(R('tags/'+no),{status:'archived'});pt=newT}
-  else{if(Object.keys(d).length)await update(R('tags/'+no),d);pt={...S.tags[no],...d}}
+  if(newT){const nn=await nextNo(ni.prefix);newT.tagNo=nn;newT.printed=0;await update(R(''),{['tags/'+nn]:newT,['tags/'+no+'/status']:'archived'});logA('item-change',no,ME.o.item+' → '+ME.f.item+' · new tag '+nn);pt=newT}
+  else{if(Object.keys(d).length){await update(R('tags/'+no),d);logA('edit',no,dif(ME.o,d))}pt={...S.tags[no],...d}}
   stMc()});
  if(pr&&pt)printTags([pt])};
-window.stMd=async()=>{if(!ME||!confirm('Delete tag '+ME.no+'? Its number stays blocked.'))return;const no=ME.no;await stKeep(async()=>{await update(R('tags/'+no),{status:'archived'});stMc()})};
+window.stMd=async()=>{if(!ME||!await tgCfm('Delete tag '+ME.no+'? Its number stays blocked.'))return;const no=ME.no;await stKeep(async()=>{await update(R('tags/'+no),{status:'archived'});logA('delete',no,'');stMc()})};
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&ME)stMc()});
 
 function reprint(a){if(!RP.rows||!RP.rows.length)RP.rows=[''];RP.st=RP.st||{};
@@ -754,33 +840,65 @@ window.rpPrint=async()=>{const q=RP.rows.map(x=>x.trim().toUpperCase()).filter(B
  if(ok.length)await printTags(ok);
  RP.msg=(ok.length?`<p>Sent to printer: <b>${ok.length}</b> tag(s)</p>`:'')+(miss.length?`<p style="color:var(--red)">Not found: ${hx(miss.join(', '))}</p>`:'')+(del.length?`<p style="color:var(--red)">Deleted (not printed): ${hx(del.join(', '))}</p>`:'');
  const m=$('#rpm');if(m)m.innerHTML=RP.msg};
-function settings(a){if(sub=='scanedit'&&a.querySelector('#serroot'))return;if(sub=='items'&&IV=='sheet'&&!IE){const ae=document.activeElement;if(a.querySelector('#qsrows')&&ae&&a.contains(ae)&&/^(INPUT|SELECT)$/.test(ae.tagName))return}
+function settings(a){if(sub!='log')LG.rows=null;if(sub=='log'&&a.querySelector('#lgroot')){const ae=document.activeElement;if(ae&&a.contains(ae)&&/^(INPUT|SELECT)$/.test(ae.tagName))return}if(sub=='scanedit'&&a.querySelector('#serroot'))return;if(sub=='items'&&IV=='sheet'&&!IE){const ae=document.activeElement;if(a.querySelector('#qsrows')&&ae&&a.contains(ae)&&/^(INPUT|SELECT)$/.test(ae.tagName))return}
 const tb=['stamps','designs','items','layout','print'].map(x=>`<button class="${x==sub?'on':''}" onclick="sub='${x}';render()">${x[0].toUpperCase()+x.slice(1)}</button>`).join('');let h='';
- if(sub=='stamps')h=`<div class="bar"><input id="sn" placeholder="Stamp name"></div><div class="bar">${CATS.map(c=>`<label><input type="checkbox" class="sck" value="${c}" style="width:auto"> ${c}</label>`).join('')}<button class="p" onclick="addS()">Add</button></div><p class="mut" style="margin:0">Tick every category the stamp belongs to. Adding an existing stamp again adds the ticked categories to it.</p><table>${Object.values(S.stamps).map(s=>`<tr><td>${s.name}</td><td>${stC(s).map(cbg).join(' ')}</td><td><button class="d" onclick="rm('stamps','${k(s.name)}')">✕</button></td></tr>`).join('')}</table>${Object.keys(S.stamps).length?'':'<p class="empty">No stamps yet — add one above.</p>'}`;
- if(sub=='designs')h=`<div class="bar"><input id="dn" placeholder="Design name"></div><div class="bar">${CATS.map((c,i)=>`<label><input type="checkbox" class="dc" value="${c}" style="width:auto"> ${c}</label>`).join('')}<button class="p" onclick="addD()">Add</button></div><table>${Object.values(S.designs).map(s=>`<tr><td>${s.name}</td><td>${(s.cats||[]).join(', ')}</td><td><button class="d" onclick="rm('designs','${k(s.name)}')">✕</button></td></tr>`).join('')}</table>${Object.keys(S.designs).length?'':'<p class="empty">No designs yet — add one above.</p>'}`;
+ if(sub=='stamps')h=`<div class="bar"><input id="sn" placeholder="Stamp name"></div><div class="bar">${CATS.map(c=>`<label><input type="checkbox" class="sck" value="${c}" style="width:auto"> ${c}</label>`).join('')}<button class="p" onclick="addS()">Add</button></div><p class="mut" style="margin:0">Tick every category the stamp belongs to. Adding an existing stamp again adds the ticked categories to it.</p><table>${Object.values(S.stamps).map(s=>`<tr><td>${hx(s.name)}</td><td>${stC(s).map(cbg).join(' ')}</td><td style="white-space:nowrap"><button data-k="${hx(k(s.name))}" onclick="renStamp(this.dataset.k)" title="Rename stamp (updates all tags)">✎</button> <button class="d" data-k="${hx(k(s.name))}" onclick="rm('stamps',this.dataset.k)">✕</button></td></tr>`).join('')}</table>${Object.keys(S.stamps).length?'':'<p class="empty">No stamps yet — add one above.</p>'}`;
+ if(sub=='designs')h=`<div class="bar"><input id="dn" placeholder="Design name"></div><div class="bar">${CATS.map((c,i)=>`<label><input type="checkbox" class="dc" value="${c}" style="width:auto"> ${c}</label>`).join('')}<button class="p" onclick="addD()">Add</button></div><table>${Object.values(S.designs).map(s=>`<tr><td>${hx(s.name)}</td><td>${hx((s.cats||[]).join(', '))}</td><td style="white-space:nowrap"><button data-k="${hx(k(s.name))}" onclick="renDesign(this.dataset.k)" title="Rename design (updates all tags)">✎</button> <button class="d" data-k="${hx(k(s.name))}" onclick="rm('designs',this.dataset.k)">✕</button></td></tr>`).join('')}</table>${Object.keys(S.designs).length?'':'<p class="empty">No designs yet — add one above.</p>'}`;
  if(sub=='items')h=itemsUI();
  if(sub=='suppliers')h=suppliersUI();
  if(sub=='backup')h=backupUI();
  if(sub=='scanedit')h=seUI();
+ if(sub=='log')h=logUI();
  if(sub=='layout')h=layoutUI();
  if(sub=='print'){const c=S.cfg.nudge||{x:0,y:0};h=devCard()+`<div class="grid"><div><label>Nudge X (mm)</label><input id="nx" value="${c.x}"></div><div><label>Nudge Y (mm)</label><input id="ny" value="${c.y}"></div><div><label>Helper URL</label><input id="pu" value="${(S.cfg.prn||{}).url||'http://localhost:9101'}"></div><div><label>Gap (mm)</label><input id="pg" value="${(S.cfg.prn||{}).gap??3}"></div><div><label>Direction (0/1)</label><input id="pd" value="${(S.cfg.prn||{}).dir??1}"></div><div><label>Font</label><input id="pf" value="${(S.cfg.prn||{}).font||'Cambria'}"></div><div><label>Text size (dots)</label><input id="pz" value="${(S.cfg.prn||{}).px||19}"></div><div><label>Invert bitmap (0/1)</label><input id="pi" value="${(S.cfg.prn||{}).inv||0}"></div><div><label>Shift up/down (dots)</label><input id="psh" value="${(S.cfg.prn||{}).sh??14}"></div><div><label>Darkness (0-15)</label><input id="pk" value="${(S.cfg.prn||{}).den??8}"></div><div><label>Speed (1-5)</label><input id="ps" value="${(S.cfg.prn||{}).spd??3}"></div></div><div class="bar"><button class="p" onclick="saveN()">Save</button><button onclick="pingHelper()">Check helper</button><button onclick="rulerPrint()">Ruler test</button><button onclick="verifyLayout()">Verify layout</button><button onclick="printTags([{cat:CATS[0],tagNo:'GRG1',gw:1,nw:1,size:'10',stamp:'18K',name:'TEST'}])">Test print</button></div><div class="card"><b>Backup</b><div class="bar"><button onclick="exportDB()">Export backup</button><input type="file" id="jf" accept=".json" style="width:auto"><button onclick="importDB()">Restore</button></div></div><div class="card"><b>Import product_data.xlsx</b><br><input type="file" id="xf" accept=".xlsx"><div class="bar"><button class="p" onclick="imp()">Import</button><span id="ist"></span></div></div><div class="card" style="border-color:#e4b7b3"><b style="color:var(--red)">Delete all stock</b><p class="mut" style="margin:4px 0 8px">Removes every tag from stock so you can enter or import them again. A full backup file downloads first. Items, stamps, designs, layout, settings and next-number counters are kept.</p><button class="d" onclick="delAllStock()">Delete all stock…</button></div>`}
- const SI={stamps:['🔖','Stamps','Hallmark stamps per category'],designs:['💎','Designs','Design names per category'],items:['📿','Items','Prefix, print name, letter, making rules — list &amp; quick sheet'],suppliers:['🏭','Suppliers','Supplier list used on tags'],layout:['📐','Layout','Edit the label layout'],print:['🖨️','Print','Printer, helper, backup and import'],backup:['💾','Auto Backup','Save a copy to a folder on a schedule'],scanedit:['🔎','Scan & Edit','Scan many tags and edit design, making, stamp etc. together']};
- if(!sub||!SI[sub]){a.innerHTML=`<h3>Setting</h3><div class="tiles">${Object.entries(SI).map(([k,x])=>`<div class="tile" tabindex="0" role="button" onclick="sub='${k}';render();scrollTo(0,0)" onkeydown="if(event.key=='Enter')this.click()"><span class="ti">${x[0]}</span><span><b>${x[1]}</b><small>${x[2]}</small></span></div>`).join('')}<div class="tile" tabindex="0" role="button" onclick="refreshApp()" onkeydown="if(event.key=='Enter')this.click()"><span class="ti">🔄</span><span><b>Refresh</b><small>Reload the app to get the latest version and data</small></span></div></div>`;return}
+ const SI={stamps:['🔖','Stamps','Hallmark stamps per category'],designs:['💎','Designs','Design names per category'],items:['📿','Items','Prefix, print name, letter, making rules — list &amp; quick sheet'],suppliers:['🏭','Suppliers','Supplier list used on tags'],layout:['📐','Layout','Edit the label layout'],print:['🖨️','Print','Printer, helper, backup and import'],backup:['💾','Auto Backup','Save a copy to a folder on a schedule'],scanedit:['🔎','Scan & Edit','Scan many tags and edit design, making, stamp etc. together'],log:['📜','Activity log','Who changed what, and when — plus errors on this device']};
+ if(!sub||!SI[sub]||(sub=='log'&&!SOLD_SHOW)){a.innerHTML=`<h3>Setting</h3><div class="tiles">${Object.entries(SI).filter(([k])=>k!='log'||SOLD_SHOW).map(([k,x])=>`<div class="tile" tabindex="0" role="button" onclick="sub='${k}';render();scrollTo(0,0)" onkeydown="if(event.key=='Enter')this.click()"><span class="ti">${x[0]}</span><span><b>${x[1]}</b><small>${x[2]}</small></span></div>`).join('')}<div class="tile" tabindex="0" role="button" onclick="refreshApp()" onkeydown="if(event.key=='Enter')this.click()"><span class="ti">🔄</span><span><b>Refresh</b><small>Reload the app to get the latest version and data</small></span></div></div>`;return}
  a.innerHTML=`<div class="bar"><button onclick="goBack()">◀ Setting</button></div><h3>${SI[sub][1]}</h3><div class="card">${h}</div>`;if(sub=='layout')lyPv();if(sub=='scanedit'){seDraw();const q=$('#sescan');if(q)q.focus()}if(sub=='backup')abStatus();if(sub=='items'&&IV=='sheet'&&!IE)qsBuild()}
-window.CATS=CATS;window.printTags=printTags;window.rm=async(p,key)=>{if(confirm('Remove?'))await set(R(p+'/'+key),null)};
-window.addS=()=>{const v=$('#sn').value.trim(),c=[...document.querySelectorAll('.sck:checked')].map(x=>x.value);if(!v||!c.length)return alert('Enter a stamp name and tick at least one category');const o=S.stamps[k(v)],m=[...new Set([...(o?stC(o):[]),...c])];set(R('stamps/'+k(v)),{name:o?o.name:v,cats:m})};
-window.addD=()=>{const v=$('#dn').value.trim(),c=[...document.querySelectorAll('.dc:checked')].map(x=>x.value);if(v&&c.length)set(R('designs/'+k(v)),{name:v,cats:c})};
+window.CATS=CATS;window.printTags=printTags;window.rm=async(p,key)=>{if(await tgCfm('Remove?')){const nm=((S[p]||{})[key]||{}).name||key;await set(R(p+'/'+key),null);logA('list-remove',null,p+': '+nm)}};
+window.addS=()=>{const v=$('#sn').value.trim(),c=[...document.querySelectorAll('.sck:checked')].map(x=>x.value);if(!v||!c.length)return alert('Enter a stamp name and tick at least one category');const o=S.stamps[k(v)],m=[...new Set([...(o?stC(o):[]),...c])];set(R('stamps/'+k(v)),{name:o?o.name:v,cats:m}).then(()=>logA('list-add',null,'stamp: '+v+' → '+m.join(', ')))};
+/* ---- Rename a list entry everywhere (stamp / design / supplier / item). Tags (also deleted ones) and item rules are changed in batches FIRST; the new entry is added and the old one removed together in one last step.
+   If it is interrupted, nothing is lost: run the same rename again to finish. Names that already exist are refused (no merging). ---- */
+let RSB=0;
+const dupName=(coll,key,nw)=>Object.entries(coll||{}).find(([kk,x])=>kk!=key&&String((x&&x.name)??kk).trim().toLowerCase()==nw.toLowerCase());
+const askName=async(w,old)=>{const v=await tgPrm('Rename '+w+' "'+old+'" to:',old);if(v==null)return'';const x=v.trim().replace(/\s+/g,' ');return x==old?'':x};
+const cmsg=(w,old,nw,l,x)=>'Rename '+w+' "'+old+'" to "'+nw+'"?\n\n'+l.map(y=>'• '+y+' will be updated').join('\n')+(x?'\n\n'+x:'')+'\n\nTags already printed keep their old text — reprint if needed.\nOnly the Tag Generator is changed, nothing in the POS.';
+async function renCore(o){if(RSB)return;if(!await tgCfm(o.msg))return;RSB=1;let done=0;
+ try{const ks=Object.keys(o.b);for(let i=0;i<ks.length;i+=400){const c={};ks.slice(i,i+400).forEach(x=>c[x]=o.b[x]);await update(R(''),c);done+=Math.min(400,ks.length-i)}
+  const fin={[o.addP]:o.addV};if(o.remP&&o.remP!=o.addP)fin[o.remP]=null;await update(R(''),fin);
+  logA(o.act,null,o.log);toast(o.done);if(o.after)o.after()}
+ catch(e){alert('Stopped part-way ('+done+' changes written): '+(e.message||e)+'\n\nNothing is lost. Rename the same entry again to the same new name to finish.')}
+ finally{RSB=0;render()}}
+window.renStamp=async key=>{const o=(S.stamps||{})[key];if(!o)return;const old=String(o.name).trim(),nw=await askName('stamp',old);if(!nw)return;
+ const du=dupName(S.stamps,key,nw);if(du)return alert('A stamp named "'+du[1].name+'" already exists. Choose a different name.');
+ const tg=Object.entries(S.tags||{}).filter(([,t])=>String(t.stamp??'').trim()==old),its=Object.entries(S.items||{}).filter(([,i])=>(i.rules||[]).some(r=>String(r.stamp??'').trim()==old)),b={};
+ tg.forEach(([kk])=>b['tags/'+kk+'/stamp']=nw);its.forEach(([ik,i])=>b['items/'+ik+'/rules']=i.rules.map(r=>String(r.stamp??'').trim()==old?{...r,stamp:nw}:r));
+ renCore({msg:cmsg('stamp',old,nw,[tg.length+' tag(s)',its.length+' item(s) with making rules for this stamp'],'If your POS keeps a purity per stamp name, add the new name there too.'),addP:'stamps/'+k(nw),addV:{name:nw,cats:stC(o)},remP:'stamps/'+key,b,act:'stamp-rename',log:old+' → '+nw+' · '+tg.length+' tags, '+its.length+' items',done:'✓ "'+old+'" → "'+nw+'" · '+tg.length+' tags, '+its.length+' items updated',after:()=>{if(F&&F.stamp==old)F.stamp=nw}})};
+window.renDesign=async key=>{const o=(S.designs||{})[key];if(!o)return;const old=String(o.name).trim(),nw=await askName('design',old);if(!nw)return;
+ const du=dupName(S.designs,key,nw);if(du)return alert('A design named "'+du[1].name+'" already exists. Choose a different name.');
+ const tg=Object.entries(S.tags||{}).filter(([,t])=>String(t.design??'').trim()==old),its=Object.entries(S.items||{}).filter(([,i])=>(i.designs||[]).includes(old)),b={};
+ tg.forEach(([kk])=>b['tags/'+kk+'/design']=nw);its.forEach(([ik,i])=>b['items/'+ik+'/designs']=i.designs.map(d=>d==old?nw:d));
+ renCore({msg:cmsg('design',old,nw,[tg.length+' tag(s)',its.length+' item(s) that list this design']),addP:'designs/'+k(nw),addV:{name:nw,cats:o.cats||[]},remP:'designs/'+key,b,act:'design-rename',log:old+' → '+nw+' · '+tg.length+' tags, '+its.length+' items',done:'✓ "'+old+'" → "'+nw+'" · '+tg.length+' tags updated'})};
+window.renSup=async key=>{const o=(S.suppliers||{})[key];if(!o)return;const old=String(o.name||key).trim(),nw=await askName('supplier',old);if(!nw)return;const nk=supKey(nw);
+ const du=Object.entries(S.suppliers||{}).find(([kk])=>kk!=key&&kk==nk);if(du)return alert('A supplier named "'+du[1].name+'" already exists. Choose a different name.');
+ const tg=Object.entries(S.tags||{}).filter(([,t])=>t.supplier&&supKey(t.supplier)==key),b={};tg.forEach(([kk])=>b['tags/'+kk+'/supplier']=nw);
+ renCore({msg:cmsg('supplier',old,nw,[tg.length+' tag(s)']),addP:'suppliers/'+nk,addV:{...o,name:nw},remP:'suppliers/'+key,b,act:'supplier-rename',log:old+' → '+nw+' · '+tg.length+' tags',done:'✓ "'+old+'" → "'+nw+'" · '+tg.length+' tags updated',after:()=>{SUE=null}})};
+window.renItem=async ()=>{if(!IE)return;const key=k(IE.name),o=(S.items||{})[key];if(!o)return alert('Save the item first.');const old=String(o.name).trim(),nw=await askName('item',old);if(!nw)return;
+ const du=dupName(S.items,key,nw);if(du)return alert('An item named "'+du[1].name+'" already exists. Choose a different name.');
+ const tg=Object.entries(S.tags||{}).filter(([,t])=>String(t.item??'').trim()==old),b={};
+ tg.forEach(([kk,t])=>{b['tags/'+kk+'/item']=nw;if(String(t.name??'').trim()==old)b['tags/'+kk+'/name']=nw});
+ renCore({msg:cmsg('item',old,nw,[tg.length+' tag(s)'],'Tag numbers and the prefix do not change. Unsaved changes in the item editor are dropped.'),addP:'items/'+k(nw),addV:{...o,name:nw,printName:(!o.printName||o.printName==old)?nw:o.printName},remP:'items/'+key,b,act:'item-rename',log:old+' → '+nw+' · '+tg.length+' tags',done:'✓ Item "'+old+'" → "'+nw+'" · '+tg.length+' tags updated',after:()=>{IE=null;if(stI==old)stI=nw;delete QS.d[key];qsLS()}})};
+window.addD=()=>{const v=$('#dn').value.trim(),c=[...document.querySelectorAll('.dc:checked')].map(x=>x.value);if(v&&c.length)set(R('designs/'+k(v)),{name:v,cats:c}).then(()=>logA('list-add',null,'design: '+v+' → '+c.join(', ')))};
 window.saveN=async()=>{const nu={x:n($('#nx').value),y:n($('#ny').value)},pr={url:$('#pu').value.trim(),gap:n($('#pg').value),dir:n($('#pd').value),den:n($('#pk').value),spd:n($('#ps').value),font:$('#pf').value.trim()||'Cambria',px:n($('#pz').value)||19,inv:n($('#pi').value),sh:n($('#psh').value)};await set(R('cfg/nudge'),nu);await set(R('cfg/prn'),pr);toast('✓ Print settings saved');hsCheck()};
-let IE=null,IEO=0,IV='list';window.ie=nm=>{IEO=0;IE=nm?JSON.parse(JSON.stringify(S.items[k(nm)])):{name:'',cat:CATS[0],prefix:'',printName:'',letter:'',designs:[],rules:[]};render()};
-function itemsUI(){if(!IE){const tg=`<div class="bar"><button class="${IV=='list'?'on':''}" onclick="IV='list';render()">☰ List</button><button class="${IV=='sheet'?'on':''}" onclick="IV='sheet';render()">🧾 Quick sheet</button><button class="p" onclick="ie()">+ New item</button></div>`;if(IV=='sheet')return tg+qsShell();return tg+`<table>${Object.values(S.items).sort((a,b)=>a.name.localeCompare(b.name)).map(i=>`<tr class="r" onclick="ie('${i.name.replace(/'/g,"\\'")}')"><td>${i.name}</td><td>${cbg(i.cat)}</td><td>${i.prefix}</td></tr>`).join('')}</table>`}
+let IE=null,IEO=0,IV='list';window.ie=nm=>{IEO=0;IE=nm?JSON.parse(JSON.stringify(S.items[k(nm)])):{name:'',cat:CATS[0],prefix:'',printName:'',letter:'',designs:[],rules:[]};if(nm)IE.ex=1;render()};
+function itemsUI(){if(!IE){const tg=`<div class="bar"><button class="${IV=='list'?'on':''}" onclick="IV='list';render()">☰ List</button><button class="${IV=='sheet'?'on':''}" onclick="IV='sheet';render()">🧾 Quick sheet</button><button class="p" onclick="ie()">+ New item</button></div>`;if(IV=='sheet')return tg+qsShell();return tg+`<table>${Object.values(S.items).sort((a,b)=>a.name.localeCompare(b.name)).map(i=>`<tr class="r" data-n="${hx(i.name)}" onclick="ie(this.dataset.n)"><td>${hx(i.name)}</td><td>${cbg(i.cat)}</td><td>${hx(i.prefix)}</td></tr>`).join('')}</table>`}
  const ds=Object.values(S.designs).filter(d=>(d.cats||[]).includes(IE.cat));
- return`<div class="grid"><div><label>Name</label><input value="${IE.name}" oninput="IE.name=this.value"></div><div><label>Category</label><select onchange="IE.cat=this.value;render()">${CATS.map(c=>`<option ${c==IE.cat?'selected':''}>${c}</option>`).join('')}</select></div><div><label>Prefix</label><input value="${IE.prefix}" oninput="IE.prefix=this.value.toUpperCase()"></div><div><label>Print name</label><input value="${IE.printName||''}" oninput="IE.printName=this.value"></div><div><label>Print letter</label><input value="${IE.letter||''}" oninput="IE.letter=this.value"></div></div>
- <label>Designs</label><div class="bar">${ds.map(d=>`<label><input type="checkbox" style="width:auto" ${(IE.designs||[]).includes(d.name)?'checked':''} onchange="tg('${d.name}',this.checked)"> ${d.name}</label>`).join('')}</div>
+ return`<div class="grid"><div><label>Name${IE.ex?' (use Rename to change)':''}</label><input value="${hx(IE.name)}" ${IE.ex?'disabled':''} oninput="IE.name=this.value"></div><div><label>Category</label><select onchange="IE.cat=this.value;render()">${CATS.map(c=>`<option ${c==IE.cat?'selected':''}>${c}</option>`).join('')}</select></div><div><label>Prefix</label><input value="${hx(IE.prefix)}" oninput="IE.prefix=this.value.toUpperCase()"></div><div><label>Print name</label><input value="${hx(IE.printName||'')}" oninput="IE.printName=this.value"></div><div><label>Print letter</label><input value="${hx(IE.letter||'')}" oninput="IE.letter=this.value"></div></div>
+ <label>Designs</label><div class="bar">${ds.map(d=>`<label><input type="checkbox" style="width:auto" ${(IE.designs||[]).includes(d.name)?'checked':''} data-n="${hx(d.name)}" onchange="tg(this.dataset.n,this.checked)"> ${hx(d.name)}</label>`).join('')}</div>
  <details ${IEO||(IE.rules||[]).length?'open':''} ontoggle="IEO=this.open"><summary><b>Making presets by weight (sales)</b></summary><p class="mut" style="margin:2px 0 6px">When the stamp matches and the net weight is From (included) up to To (not included) — e.g. 0–1 and 1–2: exactly 1 g uses 1–2, 0.99 g uses 0–1 — the sale making is filled in automatically. A rule with “Any stamp” is used when no rule for the chosen stamp matches.</p>${(IE.rules||[]).map((r,i)=>`<div class="rr"><div class="rs"><label>Stamp</label><select onchange="IE.rules[${i}].stamp=this.value"><option value="">Any stamp</option>${[...new Set([...Object.values(S.stamps).filter(s=>stC(s).includes(IE.cat)).map(s=>s.name),...(r.stamp?[r.stamp]:[])])].map(s=>`<option value="${hx(s)}" ${s==r.stamp?'selected':''}>${hx(s)}</option>`).join('')}</select></div><div><label>From (g)</label><input inputmode="decimal" placeholder="0" value="${hx(r.min)}" oninput="IE.rules[${i}].min=this.value"></div><div><label>To (g)</label><input inputmode="decimal" placeholder="10" value="${hx(r.max)}" oninput="IE.rules[${i}].max=this.value"></div><div><label>Making type</label><select onchange="IE.rules[${i}].type=this.value">${[['sw','S/wstg'],['sp','S/%'],['swt','S/wt'],['srs','S/Rs']].map(x=>`<option value="${x[0]}" ${x[0]==r.type?'selected':''}>${x[1]}</option>`).join('')}</select></div><div><label>Value</label><input inputmode="decimal" placeholder="0" value="${hx(r.val)}" oninput="IE.rules[${i}].val=this.value"></div><button class="d" title="Remove rule" onclick="IE.rules.splice(${i},1);IEO=1;render()">✕</button></div>`).join('')}<button onclick="IE.rules.push({stamp:'',min:'',max:'',type:'sp',val:''});IEO=1;render()">+ Add rule</button></details>
- <div id="ieb"></div><div class="bar"><button class="p" onclick="saveI()">Save</button><button onclick="IE=null;render()">Back</button></div>`}
+ <div id="ieb"></div><div class="bar"><button class="p" onclick="saveI()">Save</button>${IE.ex?'<button onclick="renItem()">✎ Rename item</button>':''}<button onclick="IE=null;render()">Back</button></div>`}
 window.tg=(d,c)=>{IE.designs=IE.designs||[];c?IE.designs.push(d):IE.designs=IE.designs.filter(x=>x!=d)};
 window.ieFix=()=>{IE.rules=qsFixRules(IE.rules);IEO=1;render()};
-window.saveI=async force=>{if(!IE)return;IE.name=(IE.name||'').trim();IE.prefix=(IE.prefix||'').trim();if(!IE.name||!IE.prefix)return alert('Name and prefix required');const dup=Object.values(S.items).find(i=>i.prefix==IE.prefix&&i.name!=IE.name);if(dup)return alert('Prefix already used by '+dup.name);const old=S.items[k(IE.name)];if(old&&old.prefix&&old.prefix!=IE.prefix&&!confirm('Prefix changes from '+old.prefix+' to '+IE.prefix+'.\n\nNew tags of this item will use '+IE.prefix+'. Tags already made keep their numbers.'))return;IE.rules=IE.rules||[];const cfe=qsConf(IE.rules);if(cfe.length)return bnShow('ieb','<b>⚠ Conflicting making rules — not saved</b><br>'+cfe.map(hx).join('<br>')+'<br>Two rules for the same stamp cover the same weight. A range includes its From weight, not its To weight.',1);const gpe=qsGaps(IE.rules);if(gpe.length&&force!==1)return bnShow('ieb','<b>⚠ Gaps in weight ranges</b> — no making will auto-fill there<br>'+gpe.map(hx).join('<br>')+'<br><button onclick="ieFix()">⇥ Close gaps</button><button onclick="saveI(1)">Save anyway</button>');await set(R('items/'+k(IE.name)),IE);toast('✓ Item saved');IE=null};
+window.saveI=async force=>{if(!IE)return;IE.name=(IE.name||'').trim();IE.prefix=(IE.prefix||'').trim();if(!IE.name||!IE.prefix)return alert('Name and prefix required');const dup=Object.values(S.items).find(i=>i.prefix==IE.prefix&&i.name!=IE.name);if(dup)return alert('Prefix already used by '+dup.name);if(!IE.ex&&S.items[k(IE.name)])return alert('An item named "'+IE.name+'" already exists. Open it from the list to change it.');const old=S.items[k(IE.name)];if(old&&old.prefix&&old.prefix!=IE.prefix&&!await tgCfm('Prefix changes from '+old.prefix+' to '+IE.prefix+'.\n\nNew tags of this item will use '+IE.prefix+'. Tags already made keep their numbers.'))return;IE.rules=IE.rules||[];const cfe=qsConf(IE.rules);if(cfe.length)return bnShow('ieb','<b>⚠ Conflicting making rules — not saved</b><br>'+cfe.map(hx).join('<br>')+'<br>Two rules for the same stamp cover the same weight. A range includes its From weight, not its To weight.',1);const gpe=qsGaps(IE.rules);if(gpe.length&&force!==1)return bnShow('ieb','<b>⚠ Gaps in weight ranges</b> — no making will auto-fill there<br>'+gpe.map(hx).join('<br>')+'<br><button onclick="ieFix()">⇥ Close gaps</button><button onclick="saveI(1)">Save anyway</button>');const sv_={...IE};delete sv_.ex;await set(R('items/'+k(IE.name)),sv_);logA('item-save',IE.name,(old?'updated':'created')+' · prefix '+IE.prefix+' · '+IE.rules.length+' rule(s)');toast('✓ Item saved');IE=null};
 window.imp=async()=>{const f=$('#xf').files[0];if(!f)return;const rows=XLSX.utils.sheet_to_json(XLSX.read(await f.arrayBuffer()).Sheets.Sheet1,{defval:'',raw:false});const st=$('#ist');
  const catOf=r=>/^925/.test(r['Item Name'])||r.Stamp=='S925'?CATS[2]:(r.Stamp=='S7'||/^S /.test(r['Item Name']))?CATS[1]:CATS[0];
  const items={},stamps={},designs={},tags={},cnt={},bad=[],supMap={};
@@ -800,7 +918,7 @@ window.imp=async()=>{const f=$('#xf').files[0];if(!f)return;const rows=XLSX.util
  for(let i=0;i<ks.length;i+=500){const b={};ks.slice(i,i+500).forEach(x=>{const{_pq,...q}=tags[x];b['tags/'+x]=q});await update(R(''),b)}
  const fl=[];Object.keys(tags).filter(x=>S.tags[x]).forEach(x=>['tunch','pw','lab','pcs','supplier'].forEach(f=>{if(f=='pcs'?tags[x]._pq!=='':tags[x][f]!=='')if((S.tags[x][f]==null||S.tags[x][f]===''))fl.push(['tags/'+x+'/'+f,tags[x][f]])}));
  for(let i=0;i<fl.length;i+=1000)await update(R(''),Object.fromEntries(fl.slice(i,i+1000)));const flt=new Set(fl.map(a=>a[0].split('/')[1])).size;
- const msg='Imported '+ks.length+' new tags'+(sk?' ('+sk+' already existed; Tunch, Wstg, Labour, Pcs and Supplier filled on '+flt+' of them where they were blank)':'')+'. Everything else on existing tags, items, stamps, designs and counters was kept.'+(bad.length?' '+bad.length+' tags have a tunch-looking number (72/76) in the Wstg column and no Tunch, so their Tunch and Wstg were left blank: '+bad.join(', ')+'.':'');const ee=$('#ist');if(ee)ee.textContent=msg;alert(msg)};
+ const msg='Imported '+ks.length+' new tags'+(sk?' ('+sk+' already existed; Tunch, Wstg, Labour, Pcs and Supplier filled on '+flt+' of them where they were blank)':'')+'. Everything else on existing tags, items, stamps, designs and counters was kept.'+(bad.length?' '+bad.length+' tags have a tunch-looking number (72/76) in the Wstg column and no Tunch, so their Tunch and Wstg were left blank: '+bad.join(', ')+'.':'');const ee=$('#ist');if(ee)ee.textContent=msg;logA('import',null,msg.slice(0,400));alert(msg)};
 /* ===== Scan & Edit (Settings -> Scan & Edit): scan many tags, fill the changes ONCE, apply to all scanned tags in one go ===== */
 const SE={rows:[],cols:['design','sm'],bv:{},msg:'',busy:false};
 const SEC=[['design','Design','sel'],['sm','Sale making','mg','s'],['stamp','Stamp','sel'],['size','Size','t'],['pm','Purchase making','mg','p'],['lab','Labour','mg','l'],['supplier','Supplier','sel'],['mrp','MRP','t'],['tunch','Tunch','t'],['rate','Rate','t']];
@@ -845,19 +963,19 @@ function seDraw(){const o=$('#serows');if(!o)return;
 window.seSave=async pr=>{if(SE.busy)return;const {plan,skip,same}=sePlan();const sk=Object.entries(skip).map(([l,c])=>l+': '+c).join(', ');
  if(!plan.length)return alert('Nothing to change.'+(same?'\n'+same+' tag(s) already have these values.':'')+(sk?'\nSkipped (value not valid for the tag): '+sk:''));
  const what=SE.cols.filter(f=>{const b=SE.bv[f]||{};return String(b.v??'').trim()!==''}).map(f=>{const c=seC(f),b=SE.bv[f],tp=c[2]=='mg'?MG[c[3]].l[MG[c[3]].f.indexOf(b.ty||MT[c[3]])]+' ':'';return c[1]+' → '+tp+String(b.v).trim()}).join('\n');
- if(!confirm('Apply to '+plan.length+' tag'+(plan.length>1?'s':'')+(pr?' and print them':'')+'?\n\n'+what+(same?'\n\n'+same+' tag(s) already match — untouched.':'')+(sk?'\nSkipped (not valid for the tag): '+sk:'')))return;
+ if(!await tgCfm('Apply to '+plan.length+' tag'+(plan.length>1?'s':'')+(pr?' and print them':'')+'?\n\n'+what+(same?'\n\n'+same+' tag(s) already match — untouched.':'')+(sk?'\nSkipped (not valid for the tag): '+sk:'')))return;
  SE.busy=true;seStat();let done=0;
  try{for(let i=0;i<plan.length;i+=100){const b={};plan.slice(i,i+100).forEach(([no,d])=>Object.entries(d).forEach(([f,v])=>b['tags/'+no+'/'+f]=v));await update(R(''),b);done+=Math.min(100,plan.length-i)}
   const pt=plan.map(([no,d])=>({...S.tags[no],...d,tagNo:no}));
-  SE.msg='✓ Updated '+plan.length+' tag'+(plan.length>1?'s':'')+(sk?' · skipped ('+sk+')':'');toast(SE.msg);SE.rows=[];SE.bv={};SE.busy=false;seDraw();if(pr&&pt.length)printTags(pt)
+  logA('scan-edit',null,what.replace(/\n/g,'; ')+' · '+plan.length+' tags: '+plan.slice(0,60).map(p=>p[0]).join(', '));SE.msg='✓ Updated '+plan.length+' tag'+(plan.length>1?'s':'')+(sk?' · skipped ('+sk+')':'');toast(SE.msg);SE.rows=[];SE.bv={};SE.busy=false;seDraw();if(pr&&pt.length)printTags(pt)
  }catch(e){SE.busy=false;seStat();alert('Stopped after '+done+' of '+plan.length+' tags: '+(e.message||e)+'\nPress Apply again — tags already done will show as matching and be left alone.')}};
-window.onerror=(m,u,l)=>alert('Error: '+m+' (line '+l+')');
+window.onerror=(m,u,l)=>{ERRS.push({ts:Date.now(),m:String(m).slice(0,200),l:l});ERRS=ERRS.slice(-30);lss('tg_errs',JSON.stringify(ERRS));const t=Date.now();if(t-ERT>8000){ERT=t;toast('⚠ Something went wrong — details in Setting → Activity log (tap the title 5 times to show it)',1)}console.error(m,u,l)};
 document.addEventListener('change',e=>{const t=e.target;if(t.tagName=='SELECT'&&t.dataset.f&&(view=='auto'||view=='bulk'))sv(t.dataset.f,t.value)});
 if(window.FB)startAuth();else{addEventListener("fb-ready",startAuth,{once:true});setTimeout(()=>{if(!window.FB)$("#app").innerHTML='<div class="card"><h3>Cannot reach Firebase</h3><p>Check the internet connection and reload.</p></div>'},10000)}
 /* ===== quick entry: weight -> 3rd decimal / Enter completes the tag ===== */
 window.qIn=(f,e)=>sv(f,e.value,1);
-window.qKey=(ev,f)=>{if(ev.key!='Enter')return;ev.preventDefault();
- if(f=='gw'){if(n(F.gw)>0)qGo();else if(n(F.mrp)>0&&!F.stamp){if(confirm('No gross weight. Make an MRP-only tag at MRP '+F.mrp+'?'))qGo()}else alert(F.stamp?'Stamped item cannot have 0 weight — enter gross weight':'Enter gross weight (or MRP for an MRP-only tag)')}else $('#qgw').focus()};
+window.qKey=async(ev,f)=>{if(ev.key!='Enter')return;ev.preventDefault();
+ if(f=='gw'){if(n(F.gw)>0)qGo();else if(n(F.mrp)>0&&!F.stamp){if(await tgCfm('No gross weight. Make an MRP-only tag at MRP '+F.mrp+'?'))qGo()}else alert(F.stamp?'Stamped item cannot have 0 weight — enter gross weight':'Enter gross weight (or MRP for an MRP-only tag)')}else $('#qgw').focus()};
 window.qGo=async()=>{if(QB)return;QB=1;const hh=String(F.huid||'').trim();try{FG=hh?'qhuid':'qgw';await gen()}finally{QB=0;FG=false}};
 document.addEventListener('keydown',ev=>{if(ev.key!='Enter'||(view!='auto'&&view!='bulk'))return;const t=ev.target;
  if(!t.closest||t.id=='qgw'||t.id=='qhuid'||!t.closest('.grid,.qk')||!(t.tagName=='INPUT'||t.tagName=='SELECT'))return;ev.preventDefault();
@@ -884,9 +1002,8 @@ window.hsKey=ev=>{if(ev.key!='Enter')return;ev.preventDefault();const i=ev.targe
  if(!t){toast('No tag '+v+' found',1);i.select();return}
  stEd(t.tagNo)};
 window.hsReset=()=>{HQ='';const i=$('#hsq');if(i)i.value='';const e=$('#hq');if(e)e.innerHTML='';if(i)i.focus()};
-{const _mc=window.stMc;window.stMc=()=>{_mc();if(view=='home')hsReset()}}
 /* keep the bar focused on the home screen (PC / scanner use only, so phones do not pop up the keyboard) */
-{const r1=render;render=function(){r1.apply(this,arguments);if(view=='home'&&!document.getElementById('mo')&&(!document.activeElement||document.activeElement===document.body)&&window.matchMedia&&matchMedia('(pointer:fine)').matches){const i=$('#hsq');if(i)i.focus({preventScroll:true})}}}
+function hFocus(){if(view=='home'&&!document.getElementById('mo')&&(!document.activeElement||document.activeElement===document.body)&&window.matchMedia&&matchMedia('(pointer:fine)').matches){const i=$('#hsq');if(i)i.focus({preventScroll:true})}}
 window.goNoRules=()=>{QS.nor=true;QS.cat='';QS.q='';IE=null;IV='sheet';view='settings';sub='items';render();scrollTo(0,0)};
 function homeAttn(){const l=live(),t0=new Date();t0.setHours(0,0,0,0);const td=l.filter(t=>+t.ts>=t0.getTime()),pr=td.filter(t=>t.printed==1).length,up=l.filter(t=>t.printed===0).length,nr=Object.values(S.items||{}).filter(i=>!(i.rules||[]).length).length,rows=[];
  if(up)rows.push(['🖨️',up+' tag'+(up>1?'s':'')+' created but not printed',"go('reprint')"]);
@@ -965,27 +1082,27 @@ window.qsFix=i=>{const r=QS.list[i],p=qsT2R(qsV(r,'ru'),qsKnown(r.it));if(p.err.
 window.qsFixAll=ch=>{const L=ch?QS.list.filter(qsCh):QS.vis.map(i=>QS.list[i]);let c=0;L.forEach(r=>{const p=qsT2R(qsV(r,'ru'),qsKnown(r.it));if(p.err.length||!qsGaps(p.rules).length)return;(QS.d[r.key]=QS.d[r.key]||{}).ru=qsR2T(qsFixRules(p.rules));c++});qsLS();qsRows();bnShow('qsbn','');toast(c?'Closed gaps in '+c+' item'+(c>1?'s':'')+' — press Save to keep':'No gaps to close')};
 window.qsEdit=i=>{IV='sheet';ie(QS.list[i].it.name)};window.qsRev=i=>{delete QS.d[QS.list[i].key];qsLS();qsRows()};
 window.qsKey=ev=>{const key=ev.key;if((ev.ctrlKey||ev.metaKey)&&key.toLowerCase()=='s'){ev.preventDefault();qsSave();return}if(ev.target.tagName=='TEXTAREA'){if(key=='Enter'&&(ev.ctrlKey||ev.metaKey)){ev.preventDefault();const rows=[...document.querySelectorAll('#qsrows .qsr:not(.qsh)')],t=rows[rows.indexOf(ev.target.closest('.qsr'))+1];if(t){const x=t.querySelector('[data-f="ru"]');x.focus()}}return}if(key!='Enter'&&key!='ArrowDown'&&key!='ArrowUp')return;ev.preventDefault();const el=ev.target,rows=[...document.querySelectorAll('#qsrows .qsr:not(.qsh)')],j=rows.indexOf(el.closest('.qsr'))+(key=='ArrowUp'?-1:1),t=rows[j]&&rows[j].querySelector('[data-f="'+el.dataset.f+'"]');if(t){t.focus();t.select()}};
-window.qsApply=force=>{const t=$('#qsb').value.trim();if(!t)return;const p=qsT2R(t);
+window.qsApply=async force=>{const t=$('#qsb').value.trim();if(!t)return;const p=qsT2R(t);
  if(p.err.length||!p.rules.length)return bnShow('qsbn','<b>Cannot read:</b> '+hx(p.err.join(' | ')||t)+'<br>Example: <code>0-5 12%; 5-10 10%; 10+ 8%</code>',1);
  const cf=qsConf(p.rules);if(cf.length)return bnShow('qsbn','<b>⚠ Conflicting rules</b><br>'+cf.map(hx).join('<br>')+'<br>Ranges for the same stamp must not overlap.',1);
  const gp=qsGaps(p.rules);if(gp.length&&force!==1)return bnShow('qsbn','<b>⚠ Gap in weight ranges</b> — no making will auto-fill there<br>'+gp.map(hx).join('<br>')+'<br><button onclick="qsApply(1)">Apply anyway</button>');
  if(!QS.vis.length)return;
- if(!confirm('Put these rules on all '+QS.vis.length+' shown items?\nTheir current (unsaved) rules will be replaced.'))return;const tx=qsR2T(p.rules);QS.vis.forEach(i=>{const r=QS.list[i];(QS.d[r.key]=QS.d[r.key]||{}).ru=tx});qsLS();qsRows();bnShow('qsbn','');toast('Rules applied — press Save to keep them')};
-window.qsCopy=i=>{const r=QS.list[i],t=qsV(r,'ru'),p=qsT2R(t,qsKnown(r.it));if(p.err.length)return alert('Fix this item\'s rules first: '+p.err.join(' | '));if(!p.rules.length)return alert('This item has no rules to copy');
- const same=QS.list.filter(x=>x.it.cat==r.it.cat&&x.key!=r.key);if(!same.length)return;if(!confirm('Copy these rules to the other '+same.length+' items in '+r.it.cat+'?\nTheir current (unsaved) rules will be replaced.'))return;const tx=qsR2T(p.rules);same.forEach(x=>{(QS.d[x.key]=QS.d[x.key]||{}).ru=tx});qsLS();qsRows();toast('Copied — press Save to keep them')};
-window.qsDiscard=()=>{if(!confirm('Discard all '+qsN()+' unsaved changes?'))return;QS.d={};qsLS();qsRows()};
+ if(!await tgCfm('Put these rules on all '+QS.vis.length+' shown items?\nTheir current (unsaved) rules will be replaced.'))return;const tx=qsR2T(p.rules);QS.vis.forEach(i=>{const r=QS.list[i];(QS.d[r.key]=QS.d[r.key]||{}).ru=tx});qsLS();qsRows();bnShow('qsbn','');toast('Rules applied — press Save to keep them')};
+window.qsCopy=async i=>{const r=QS.list[i],t=qsV(r,'ru'),p=qsT2R(t,qsKnown(r.it));if(p.err.length)return alert('Fix this item\'s rules first: '+p.err.join(' | '));if(!p.rules.length)return alert('This item has no rules to copy');
+ const same=QS.list.filter(x=>x.it.cat==r.it.cat&&x.key!=r.key);if(!same.length)return;if(!await tgCfm('Copy these rules to the other '+same.length+' items in '+r.it.cat+'?\nTheir current (unsaved) rules will be replaced.'))return;const tx=qsR2T(p.rules);same.forEach(x=>{(QS.d[x.key]=QS.d[x.key]||{}).ru=tx});qsLS();qsRows();toast('Copied — press Save to keep them')};
+window.qsDiscard=async()=>{if(!await tgCfm('Discard all '+qsN()+' unsaved changes?'))return;QS.d={};qsLS();qsRows()};
 window.qsSave=async force=>{const bad=[],ch=QS.list.filter(qsCh);ch.forEach(r=>{if(qsT2R(qsV(r,'ru'),qsKnown(r.it)).err.length)bad.push(r.it.name)});
  if(bad.length)return bnShow('qsbn','<b>Fix the making rules (red boxes) on:</b> '+bad.map(hx).join(', '),1);if(!ch.length)return;
  const pch=ch.filter(r=>qsV(r,'px').trim()!==String(r.it.prefix||'').trim()),pe=[];pch.forEach(r=>{const np=qsV(r,'px').trim();if(!np)return pe.push(r.it.name+': prefix cannot be empty');const d=QS.list.find(x=>x.key!=r.key&&qsV(x,'px').trim()==np);if(d)pe.push(r.it.name+': prefix '+np+' is already used by '+d.it.name)});
  if(pe.length)return bnShow('qsbn','<b>Prefix problem — nothing saved</b><br>'+pe.map(hx).join('<br>'),1);
- if(pch.length&&force!==2&&!confirm('Change prefix on '+pch.length+' item'+(pch.length>1?'s':'')+'?\n'+pch.map(r=>r.it.name+': '+(r.it.prefix||'')+' → '+qsV(r,'px').trim()).join('\n')+'\n\nNew tags will use the new prefix. Tags already made keep their numbers.'))return;
+ if(pch.length&&force!==2&&!await tgCfm('Change prefix on '+pch.length+' item'+(pch.length>1?'s':'')+'?\n'+pch.map(r=>r.it.name+': '+(r.it.prefix||'')+' → '+qsV(r,'px').trim()).join('\n')+'\n\nNew tags will use the new prefix. Tags already made keep their numbers.'))return;
  const cfl=[],gpl=[];ch.forEach(r=>{const rl=qsT2R(qsV(r,'ru'),qsKnown(r.it)).rules,c=qsConf(rl),g=qsGaps(rl);if(c.length)cfl.push(r.it.name+': '+c.join(' | '));if(g.length)gpl.push(r.it.name+': '+g.join(' | '))});
  if(cfl.length)return bnShow('qsbn','<b>⚠ Conflicting making rules — nothing saved</b><br>'+cfl.map(hx).join('<br>')+'<br>Two rules for the same stamp cover the same weight. A range includes its From weight, not its To weight.',1);
  if(gpl.length&&force!==1)return bnShow('qsbn','<b>⚠ Gaps in weight ranges</b> — no making will auto-fill there<br>'+gpl.map(hx).join('<br>')+'<br><button onclick="qsFixAll(1)">⇥ Close gaps</button><button onclick="qsSave(1)">Save anyway</button>');
  bnShow('qsbn','');
  const up={};ch.forEach(r=>{const b='items/'+r.key+'/';if(pch.includes(r))up[b+'prefix']=qsV(r,'px').trim();up[b+'printName']=qsV(r,'pn').trim()||r.it.name;up[b+'letter']=qsV(r,'lt').trim();const p=qsT2R(qsV(r,'ru'),qsKnown(r.it));up[b+'rules']=p.rules.length?p.rules:null});
  const ks=Object.keys(up);try{for(let i=0;i<ks.length;i+=300){const o={};ks.slice(i,i+300).forEach(x=>o[x]=up[x]);await update(R(''),o)}}catch(e){return bnShow('qsbn','<b>Not saved:</b> '+hx(e.message||e),1)}
- QS.d={};qsLS();toast('✓ Saved '+ch.length+' item'+(ch.length>1?'s':''));if($('#qsrows'))qsRows()};
+ logA('items-sheet',null,ch.length+' item(s): '+ch.map(r=>r.it.name).slice(0,40).join(', '));QS.d={};qsLS();toast('✓ Saved '+ch.length+' item'+(ch.length>1?'s':''));if($('#qsrows'))qsRows()};
 
 /* ===== back navigation (phone Back button + header Back) ===== */
 (()=>{const H=[];let ign=0;
