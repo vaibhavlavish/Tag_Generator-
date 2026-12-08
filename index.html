@@ -105,7 +105,7 @@ h3{font-size:20px}
 @media all{.qk label{color:#e9d9a8}.qk .mut{color:#cdb98a}.qk input[readonly]{background:#3b2d19;color:#f3d98b;border-color:#6b5428}}
 .q-next{color:#cdb98a;font-size:13px;margin:0 0 6px}.q-next b{color:#f3d98b;font:700 17px Georgia,serif;letter-spacing:.03em}
 #qgw{font:700 22px Georgia,serif;padding:8px 12px}.q-nw input{font-weight:700}
-@media(max-width:760px){.qk{bottom:0;margin-bottom:0;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.dc>.bar:last-child{position:static;border:0;padding:0;margin:10px 0 0}.dc>.bar:last-child button.p{flex:1 1 100%}.qg{grid-template-columns:repeat(6,1fr);gap:8px}.q-huid,.q-less,.q-size{grid-column:span 2;order:1}.q-des,.q-btn{grid-column:span 3;order:2}.q-btn button{flex:1;min-height:44px;padding:8px}.q-nw{display:none}.qk{padding:8px 10px}.q-gw{grid-column:1/-1;order:-1}#qgw{font-size:26px;min-height:54px}}
+@media(max-width:760px){.qk{bottom:0;margin-bottom:0;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.dc>.bar:last-child{position:static;border:0;padding:0;margin:10px 0 0}.dc>.bar:last-child button.p{flex:1 1 100%}.qg{grid-template-columns:repeat(6,1fr);gap:8px}.q-huid,.q-less,.q-size{grid-column:span 2;order:1}.q-des{grid-column:span 3;order:2}.q-btn{grid-column:1/-1;order:3}.q-btn button{flex:1;min-width:0;min-height:44px;padding:8px}.q-nw{display:none}.qk{padding:8px 10px}.q-gw{grid-column:1/-1;order:-1}#qgw{font-size:26px;min-height:54px}}
 #bk{display:none}
 @media(max-width:760px){body.sub #bk{display:inline-block;padding:8px 12px}header b::before{display:none}}
 
@@ -287,7 +287,7 @@ function dlgNext(){const j=dlgQ.shift();if(!j){dlgOn=0;return}dlgOn=1;const o=j.
  document.addEventListener('keydown',kd,true);document.body.appendChild(w);(inp||ok).focus();if(inp)inp.select()}
 const tgCfm=m=>dlgShow({msg:String(m)}),tgPrm=(m,v)=>dlgShow({msg:String(m),prompt:1,val:v});
 window.alert=m=>{dlgShow({msg:String(m),alert:1})};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){try{hsCheck(0)}catch(e){}}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){try{hsCheck(0)}catch(e){}try{if(lsg('tg_ps')=='1')psBeat()}catch(e){}}});
 window.addEventListener('online',()=>{try{hsCheck(0)}catch(e){}});
 window.addEventListener('beforeunload',e=>{let d=false;try{d=(QS&&QS.list&&qsN()>0)||(ME&&ME.f&&ME.o&&Object.keys(ME.f).some(x=>String(ME.f[x]??'')!==String(ME.o[x]??'')))}catch(x){}if(d){e.preventDefault();e.returnValue=''}});
 /* ---- Activity log: tagsoft/log/<time>_<rand>. One short entry per change; written after the change itself and never blocks it. ---- */
@@ -324,14 +324,17 @@ let BOOTED=false;function startAuth(){FB.onAuth(FB.auth,u=>{if(!u){BOOTED=false;
 addEventListener('unhandledrejection',e=>{const m=e.reason&&e.reason.message||String(e.reason);if(/internet|older than|signed in|Saving is disabled/i.test(m))alert('Could not save: '+m)});
 /* ---- print queue: another device (phone) asks the main PC to print ---- */
 let PSU=null,PSU2=null,PST=0,PSQ=Promise.resolve(),PSJ={},PSS=null,SKEW=0,LSIG='',MYJ={};
-const SNOW=()=>Date.now()+SKEW,PS_ONLINE=45e3,PS_EXPIRE=6e5; /* PC counts as online if its heartbeat is <45 s old; a job not picked up within 10 min is cancelled */
-function psStop(){if(PSU){PSU();PSU=null}if(PSU2){PSU2();PSU2=null}if(PST){clearInterval(PST);PST=0}}
+const SNOW=()=>Date.now()+SKEW,PS_ONLINE=9e4,PS_EXPIRE=6e5; /* PC counts as online if its heartbeat is <90 s old; a job not picked up within 10 min is cancelled */
+let PSW=null;
+/* timer that keeps ticking while the PC window is minimised (a Worker is not throttled like page timers) */
+function psTicker(fn,ms){try{PSW=new Worker(URL.createObjectURL(new Blob(['setInterval(function(){postMessage(1)},'+ms+')'],{type:'text/javascript'})));PSW.onmessage=()=>fn()}catch(e){PST=setInterval(fn,ms)}}
+function psStop(){if(PSW){PSW.terminate();PSW=null}if(PSU){PSU();PSU=null}if(PSU2){PSU2();PSU2=null}if(PST){clearInterval(PST);PST=0}}
 /* main PC: tell the phones "I am here and the printer helper answers" every 15 s */
 async function psBeat(){if(!window.FB||!FB.auth.currentUser||!CONN)return;const u=((S.cfg||{}).prn||{}).url||'http://localhost:9101',c=new AbortController(),t=setTimeout(()=>c.abort(),2500);let ok=false,pn='';
  try{const j=await(await fetch(u+'/ping',{signal:c.signal,cache:'no-store'})).json();ok=!!j.ok;pn=j.printer||''}catch(e){}finally{clearTimeout(t)}
  try{await set(R('printServer'),{ts:SNOW(),ok,printer:pn,by:lsg('tg_dev')||'main PC'})}catch(e){}}
 function psStart(){psStop();if(!window.FB||!FB.auth.currentUser)return;
- if(lsg('tg_ps')=='1'){psBeat();PST=setInterval(psBeat,15000);
+ if(lsg('tg_ps')=='1'){psBeat();psTicker(psBeat,15000);try{if(navigator.locks&&!window._psl){window._psl=1;navigator.locks.request('tg-print-server',()=>new Promise(()=>{}))}}catch(e){}
   PSU=onValue(R('printQueue'),s=>{PSJ=s.val()||{};const now=SNOW();Object.values(PSJ).sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(x=>{
    if(x.status=='pending'){if(now-(x.ts||0)>PS_EXPIRE)runTransaction(R('printQueue/'+x.id+'/status'),c=>c=='pending'?'expired':undefined).catch(()=>{});else PSQ=PSQ.then(()=>psRun(x.id))}
    else if(now-(x.ts||0)>864e5)set(R('printQueue/'+x.id),null).catch(()=>{})})})}
@@ -486,7 +489,7 @@ function entry(a){const vl=vous();if(vou==null)vou=maxVou()+1; /* every time Aut
  const act=document.activeElement,af=act&&act.dataset?act.dataset.f:null;
  const ql=f=>FIELDS.find(x=>x[0]==f)[1];
  const fq=f=>fh(FIELDS.find(x=>x[0]==f));
- const qb=`<div class="card qk"><div class="q-next">${editing?'Editing tag':'Next tag'}: <b>${hx(editing||peekNo((S.items[k(F.item||'')]||{}).prefix)||'—')}</b></div><div class="qg"><div class="q-huid"><label>${ql('huid')}</label><input data-f="huid" id="qhuid" autocapitalize="characters" enterkeyhint="next" autocomplete="off" value="${hx(F.huid??'')}" oninput="qIn('huid',this)" onkeydown="qKey(event,'huid')" onfocus="this.select()"></div><div class="q-less"><label>${ql('less')}</label><input data-f="less" id="qless" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="${hx(F.less??'')}" oninput="qIn('less',this)" onfocus="this.select()"></div><div class="q-gw"><label>${ql('gw')} <span class="mut" style="text-transform:none;letter-spacing:0;font-weight:400">— Enter ${editing?'updates':mode=='auto'?'prints':'adds'}</span></label><input data-f="gw" id="qgw" placeholder="0.000" inputmode="decimal" enterkeyhint="go" autocomplete="off" value="${hx(F.gw??'')}" oninput="qIn('gw',this)" onkeydown="qKey(event,'gw')" onfocus="this.select()"></div><div class="q-size">${fq('size')}</div><div class="q-des">${fq('design')}</div><div class="q-nw"><label>${ql('nw')}</label><input data-f="nw" readonly tabindex="-1" value="${hx(F.nw??'')}"></div><div class="q-btn"><button class="p" onclick="gen()">${editing?'Update + Reprint':mode=='auto'?'Generate + Print':'Add'}</button><button onclick="gen(1)">${editing?'Update (no print)':'Save'}</button>${mode=='bulk'?'<button onclick="printAll()">Print all</button>':''}</div></div></div>`;
+ const qb=`<div class="card qk"><div class="q-next">${editing?'Editing tag':'Next tag'}: <b>${hx(editing||peekNo((S.items[k(F.item||'')]||{}).prefix)||'—')}</b></div><div class="qg"><div class="q-huid"><label>${ql('huid')}</label><input data-f="huid" id="qhuid" autocapitalize="characters" enterkeyhint="next" autocomplete="off" value="${hx(F.huid??'')}" oninput="qIn('huid',this)" onkeydown="qKey(event,'huid')" onfocus="this.select()"></div><div class="q-less"><label>${ql('less')}</label><input data-f="less" id="qless" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="${hx(F.less??'')}" oninput="qIn('less',this)" onfocus="this.select()"></div><div class="q-gw"><label>${ql('gw')} <span class="mut" style="text-transform:none;letter-spacing:0;font-weight:400">— Enter ${editing?'updates':mode=='auto'?'prints':'adds'}</span></label><input data-f="gw" id="qgw" placeholder="0.000" inputmode="decimal" enterkeyhint="go" autocomplete="off" value="${hx(F.gw??'')}" oninput="qIn('gw',this)" onkeydown="qKey(event,'gw')" onfocus="this.select()"></div><div class="q-size">${fq('size')}</div><div class="q-des">${fq('design')}</div><div class="q-nw"><label>${ql('nw')}</label><input data-f="nw" readonly tabindex="-1" value="${hx(F.nw??'')}"></div><div class="q-btn"><button onclick="gen(1)">Save</button><button class="p" onclick="gen()">${editing?'Update + Reprint':mode=='auto'?'Generate + Print':'Add'}</button>${mode=='bulk'?'<button onclick="printAll()">Print all</button>':''}</div></div></div>`;
  a.innerHTML=`<h3>${mode=='auto'?'Auto Print':'Bulk Print'} — Voucher ${vou}</h3><div class="card"><div class="sh">Item</div><div class="grid">${inp1}</div></div>
  ${editing&&((inp1+inp+qb).split('class="ef"').length-1||SHE)?`<button class="ecb" onclick="togE()">${SHE?'Hide empty cells':'Empty cells ('+((inp1+inp+qb).split('class="ef"').length-1)+')'}</button>`:''}
  <div class="card dc"><div class="sh">Stamp, making &amp; rates</div><div class="grid">${inp}</div>
@@ -673,7 +676,7 @@ window.lyTest=async()=>{LYD={ci:LYC,lay:JSON.parse(JSON.stringify(LYW))};try{awa
 async function printLocal(l,quiet){const P=S.cfg.prn||{},url=(P.url||'http://localhost:9101')+'/print';
  try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain'},body:new Blob(buildTSPL(l),{type:'text/plain'})});const j=await r.json();if(!j.ok)throw new Error(j.error)}
  catch(e){if(quiet)throw e;if(await tgCfm('Print helper problem: '+e.message+'\n\nPrint with the browser instead?'))printBrowser(l)}}
-async function printTags(l){if(lsg('tg_rm')=='1'){const a=PSS?SNOW()-(+PSS.ts||0):1e12;if(a>=PS_ONLINE||!PSS.ok){if(!await tgCfm('The main PC does not look ready (Tag Generator closed, Print server off, or printer helper not running).\n\nSend anyway? The job is cancelled if the PC does not pick it up within 10 minutes.'))return}
+async function printTags(l){if(lsg('tg_rm')=='1'){let pv=PSS;if(!pv||SNOW()-(+pv.ts||0)>=PS_ONLINE||!pv.ok){try{const sn=await FB.get(FB.ref(FB.db,R('printServer')));pv=sn.val();if(pv)PSS=pv}catch(e){}}const a=pv?SNOW()-(+pv.ts||0):1e12;if(a>=PS_ONLINE||!pv.ok){if(!await tgCfm('The main PC does not look ready (Tag Generator closed, Print server off, or printer helper not running).\n\nSend anyway? The job is cancelled if the PC does not pick it up within 10 minutes.'))return}
  let id;try{id=crypto.randomUUID();MYJ[id]=l.length;await set(R('printQueue/'+id),{id,status:'pending',ts:SNOW(),by:lsg('tg_dev')||'device',n:l.length,tags:l.map(t=>({...t}))});toast('Sent to the main PC ('+l.length+' tag'+(l.length>1?'s':'')+')')}catch(e){if(id)delete MYJ[id];alert('Could not send to the main PC: '+e.message)}return}return printLocal(l)}
 window.rulerPrint=async()=>{const P=S.cfg.prn||{},enc=new TextEncoder(),parts=[],add=t=>parts.push(enc.encode(t)),cur=P.sh??14;
  add(`SIZE 82 mm,12 mm\r\nGAP ${P.gap??3} mm,0 mm\r\nDIRECTION ${P.dir??1}\r\nDENSITY ${P.den??8}\r\nSPEED ${P.spd??3}\r\n`);
