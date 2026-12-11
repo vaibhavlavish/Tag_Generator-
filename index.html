@@ -777,7 +777,7 @@ function stFB(){const base=stockLive().filter(t=>stI!=null?t.item==stI:(!filt||t
 function stock(a){const bx=`<div class="grow"><label>Search</label><input placeholder="${stI!=null?'Tag no, stamp, size, design, HUID, supplier':'Item, tag no, stamp, size, design, HUID, supplier'}" value="${hx(stQ)}" oninput="stS(this.value)"></div>`;
  const fb=`<button class="fbtog${stFa()||stQ?' on':''}" id="stfb" onclick="stTog()"><span>🔍 Search &amp; filter</span><span id="stfa">${stOpen?'▴':'▾'}</span></button><div class="fbar${stFa()?' on':''}${stOpen?'':' cl'}" id="stf">${bx}${stFB()}</div>`;
  const sb=SOLD_SHOW?`<p class="sub" style="background:#fff3cd;padding:6px 10px;border-radius:8px">Showing SOLD tags too (they are only hidden, never deleted). Tap the title once to hide them.</p>`:'';
- a.innerHTML=stI!=null?`<div class="bar"><button onclick="stBack()">◀ All items</button><span style="flex:1"></span><button class="${stEL?'p':''}" onclick="stEL_()">${stEL?'✓ Done editing':'✏️ Edit list'}</button></div>${stEL?'<p class="sub">Edit mode: type in any cell to add or change data — it saves when you press Enter or leave the cell.</p>':''}<h3>Stock — ${hx(stI)}</h3>${sb}${fb}<div id="stt">${stT()}</div>`:`<h3>Stock</h3>${sb}${fb}<div id="stt">${stT()}</div>`}
+ a.innerHTML=stI!=null?`<div class="bar"><button onclick="stBack()">◀ All items</button><span style="flex:1"></span><button class="${stEL?'p':''}" onclick="stEL_()">${stEL?'✓ Done editing':'✏️ Edit list'}</button></div>${stEL?'<p class="sub">Edit mode: type in any cell to add or change data — it saves when you press Enter or leave the cell.</p>':''}<h3>Stock — ${hx(stI)}</h3>${sb}${cvBar()}${fb}<div id="stt">${stT()}</div>`:`<h3>Stock</h3>${sb}${cvBar()}${fb}<div id="stt">${stT()}</div>`}
 let stOpen=false; /* phones: search/filter box starts collapsed */
 window.stTog=()=>{stOpen=!stOpen;const f=$('#stf');if(f)f.classList.toggle('cl',!stOpen);const x=$('#stfa');if(x)x.textContent=stOpen?'▴':'▾'};
 window.stR=()=>{const t=$('#stt');if(t)t.innerHTML=stT();const f=$('#stf');if(f)f.classList.toggle('on',stFa());const g=$('#stfb');if(g)g.classList.toggle('on',!!(stFa()||stQ))};
@@ -894,7 +894,7 @@ window.renItem=async ()=>{if(!IE)return;const key=k(IE.name),o=(S.items||{})[key
 window.addD=()=>{const v=$('#dn').value.trim(),c=[...document.querySelectorAll('.dc:checked')].map(x=>x.value);if(v&&c.length)set(R('designs/'+k(v)),{name:v,cats:c}).then(()=>logA('list-add',null,'design: '+v+' → '+c.join(', ')))};
 window.saveN=async()=>{const nu={x:n($('#nx').value),y:n($('#ny').value)},pr={url:$('#pu').value.trim(),gap:n($('#pg').value),dir:n($('#pd').value),den:n($('#pk').value),spd:n($('#ps').value),font:$('#pf').value.trim()||'Cambria',px:n($('#pz').value)||19,inv:n($('#pi').value),sh:n($('#psh').value)};await set(R('cfg/nudge'),nu);await set(R('cfg/prn'),pr);toast('✓ Print settings saved');hsCheck()};
 let IE=null,IEO=0,IV='list';window.ie=nm=>{IEO=0;IE=nm?JSON.parse(JSON.stringify(S.items[k(nm)])):{name:'',cat:CATS[0],prefix:'',printName:'',letter:'',designs:[],rules:[]};if(nm)IE.ex=1;render()};
-function itemsUI(){if(!IE){const tg=`<div class="bar"><button class="${IV=='list'?'on':''}" onclick="IV='list';render()">☰ List</button><button class="${IV=='sheet'?'on':''}" onclick="IV='sheet';render()">🧾 Quick sheet</button><button class="p" onclick="ie()">+ New item</button></div>`;if(IV=='sheet')return tg+qsShell();return tg+`<table>${Object.values(S.items).sort((a,b)=>a.name.localeCompare(b.name)).map(i=>`<tr class="r" data-n="${hx(i.name)}" onclick="ie(this.dataset.n)"><td>${hx(i.name)}</td><td>${cbg(i.cat)}</td><td>${hx(i.prefix)}</td></tr>`).join('')}</table>`}
+function itemsUI(){if(!IE){const tg=`<div class="bar"><button class="${IV=='list'?'on':''}" onclick="IV='list';render()">☰ List</button><button class="${IV=='sheet'?'on':''}" onclick="IV='sheet';render()">🧾 Quick sheet</button><button class="${IV=='fix'?'on':''}" onclick="IV='fix';render()">🛠 Fix tags</button><button class="p" onclick="ie()">+ New item</button></div>`;if(IV=='sheet')return tg+qsShell();if(IV=='fix')return tg+fxUI();return tg+`<table>${Object.values(S.items).sort((a,b)=>a.name.localeCompare(b.name)).map(i=>`<tr class="r" data-n="${hx(i.name)}" onclick="ie(this.dataset.n)"><td>${hx(i.name)}</td><td>${cbg(i.cat)}</td><td>${hx(i.prefix)}</td></tr>`).join('')}</table>`}
  const ds=Object.values(S.designs).filter(d=>(d.cats||[]).includes(IE.cat));
  return`<div class="grid"><div><label>Name${IE.ex?' (use Rename to change)':''}</label><input value="${hx(IE.name)}" ${IE.ex?'disabled':''} oninput="IE.name=this.value"></div><div><label>Category</label><select onchange="IE.cat=this.value;render()">${CATS.map(c=>`<option ${c==IE.cat?'selected':''}>${c}</option>`).join('')}</select></div><div><label>Prefix</label><input value="${hx(IE.prefix)}" oninput="IE.prefix=this.value.toUpperCase()"></div><div><label>Print name</label><input value="${hx(IE.printName||'')}" oninput="IE.printName=this.value"></div><div><label>Print letter</label><input value="${hx(IE.letter||'')}" oninput="IE.letter=this.value"></div></div>
  <label>Designs</label><div class="bar">${ds.map(d=>`<label><input type="checkbox" style="width:auto" ${(IE.designs||[]).includes(d.name)?'checked':''} data-n="${hx(d.name)}" onchange="tg(this.dataset.n,this.checked)"> ${hx(d.name)}</label>`).join('')}</div>
@@ -1031,6 +1031,87 @@ setTimeout(hsCheck,600);setInterval(hsCheck,20000);
 document.addEventListener('keydown',e=>{const el=document.activeElement,inp=/^(INPUT|TEXTAREA|SELECT)$/.test((el&&el.tagName)||'');
  if(e.key=='Escape'&&!ME&&!document.getElementById('mo')){if(inp){el.blur();return}if(view!='home'&&view!='auto'&&view!='bulk')goBack();return}
  if(e.key=='/'&&!inp&&!e.ctrlKey&&!e.metaKey&&!e.altKey){let t=null;if(view=='home')t=$('#hsq');else if(view=='stock'){if(!stOpen)stTog();t=document.querySelector('#stf input')}else if(view=='settings'&&sub=='items'&&IV=='sheet')t=document.querySelector('.qs-tb input');if(t){e.preventDefault();t.focus();if(t.select)t.select()}}});
+
+/* ===== CHANGE VALUE (Stock → 💲 Change value): raise / lower MRP or sale making on many tags at once ===== */
+const CV={cat:'',item:'',stamp:'',design:'',supplier:'',wmin:'',wmax:'',only:false,fld:'mrp',val:'',last:null,done:null,busy:false};
+const CVF=[['mrp','MRP']].concat(MG.s.f.map((x,i)=>[x,'Sale making · '+MG.s.l[i]]));
+const cvLbl=f=>(CVF.find(x=>x[0]==f)||[])[1]||f;
+const cvBar=()=>`<div class="bar"><button onclick="cvOpen()">💲 Change value</button></div>`;
+function cvParse(v){const m=String(v||'').replace(/\s/g,'').match(/^([+-]?)(\d+(?:\.\d+)?)(%?)$/);if(!m)return null;const a=parseFloat(m[2]);if(!a)return null;return{amt:m[1]=='-'?-a:a,pct:!!m[3]}}
+const cvPool=()=>(CV.only&&stSel.size?[...stSel].map(no=>S.tags[no]).filter(Boolean):live()).filter(t=>!isSold(t));
+const cvBase=skipItem=>cvPool().filter(t=>(!CV.cat||t.cat==CV.cat)&&(skipItem||!CV.item||t.item==CV.item));
+function cvTags(){const a=n(CV.wmin),b=n(CV.wmax),e=(t,f)=>String(t[f]??'').trim();return cvBase().filter(t=>(!CV.stamp||e(t,'stamp')==CV.stamp)&&(!CV.design||e(t,'design')==CV.design)&&(!CV.supplier||e(t,'supplier')==CV.supplier)&&(!CV.wmin||n(t.nw)>=a)&&(!CV.wmax||n(t.nw)<=b))}
+const cvRound=(f,v)=>['mrp','srs','srate'].includes(f)?Math.round(v):Math.round(v*100)/100;
+function cvPlan(){const p=cvParse(CV.val),all=cvTags(),has=all.filter(t=>n(t[CV.fld])>0),plan=[];let low=0;
+ if(p)has.forEach(t=>{const o=n(t[CV.fld]),nv=cvRound(CV.fld,p.pct?o*(1+p.amt/100):o+p.amt);if(!(nv>0)){low++;return}if(nv==o)return;plan.push({t,o,nv:String(nv)})});
+ return{p,all,has,plan,low}}
+const cvUniq=(l,f)=>[...new Set(l.map(t=>String(t[f]??'').trim()).filter(Boolean))].sort((x,y)=>x.localeCompare(y,undefined,{numeric:true}));
+window.cvOpen=()=>{CV.cat=stI!=null?((Object.values(S.items).find(i=>i.name==stI)||{}).cat||''):(filt||'');CV.item=stI!=null?stI:'';CV.stamp=stF.stamp||'';CV.design=stF.design||'';CV.supplier=stF.supplier||'';CV.wmin=stF.wmin||'';CV.wmax=stF.wmax||'';CV.only=stSel.size>0;CV.val='';CV.last=null;CV.done=null;cvMo()};
+window.cvClose=()=>{const m=$('#mo');if(m)m.remove()};
+function cvMo(){const b=cvBase(),sel=(lab,key,list,extra)=>`<div><label>${lab}</label><select onchange="CV.${key}=this.value;${extra||''}cvMo()"><option value="">All</option>${list.map(v=>`<option value="${hx(v)}" ${v==CV[key]?'selected':''}>${hx(v)}</option>`).join('')}</select></div>`;
+ let m=$('#mo');if(!m){m=document.createElement('div');m.id='mo';m.className='mo';document.body.appendChild(m)}
+ m.innerHTML=`<div class="md"><div class="mh"><div><h3 style="margin:0">💲 Change value</h3><span class="mut">Raise or lower MRP / sale making on many tags at once</span></div><button onclick="cvClose()">✕</button></div>
+ <label>1 · Which tags</label>
+ ${stSel.size?`<label style="display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink)"><input type="checkbox" style="width:auto" ${CV.only?'checked':''} onchange="CV.only=this.checked;cvMo()"> Only the ${stSel.size} tag${stSel.size>1?'s':''} I selected in Stock</label>`:''}
+ <div class="grid">${sel('Category','cat',CATS,"CV.item='';")}${sel('Item','item',cvUniq(cvBase(1),'item'))}${sel('Stamp','stamp',cvUniq(b,'stamp'))}${sel('Design','design',cvUniq(b,'design'))}${sel('Supplier','supplier',cvUniq(b,'supplier'))}<div></div><div><label>Net wt from (g)</label><input inputmode="decimal" value="${hx(CV.wmin)}" oninput="CV.wmin=this.value.trim();cvP()"></div><div><label>Net wt to (g)</label><input inputmode="decimal" value="${hx(CV.wmax)}" oninput="CV.wmax=this.value.trim();cvP()"></div></div>
+ <label style="margin-top:10px">2 · What to change</label>
+ <div class="grid"><div><label>Field</label><select onchange="CV.fld=this.value;cvMo()">${CVF.map(x=>`<option value="${x[0]}" ${x[0]==CV.fld?'selected':''}>${hx(x[1])}</option>`).join('')}</select></div><div><label>Change by</label><input id="cvv" inputmode="text" autocomplete="off" placeholder="50 · -50 · 5% · -5%" value="${hx(CV.val)}" oninput="CV.val=this.value;cvP()"></div></div>
+ <p class="mut" style="margin:4px 0">Type <b>50</b> to add 50, <b>-50</b> to subtract 50, <b>5%</b> to raise by 5 percent, <b>-5%</b> to lower by 5 percent. Only tags that already have a <b>${hx(cvLbl(CV.fld))}</b> value are changed.</p>
+ <div id="cvp"></div>
+ <div class="bar mf"><button class="p" id="cvgo" onclick="cvApply()">Apply change</button>${CV.last?`<button onclick="cvUndo()">↺ Undo last change (${CV.last.length})</button>`:''}${CV.done?`<button onclick="cvReprint()">🖨️ Reprint ${CV.done.length} changed</button>`:''}<span style="flex:1"></span><button onclick="cvClose()">Close</button></div></div>`;cvP()}
+window.cvP=()=>{const e=$('#cvp');if(!e)return;const r=cvPlan(),g=$('#cvgo'),lb=hx(cvLbl(CV.fld));let h;
+ if(!r.p)h=`<div class="mut" style="padding:8px 0">${r.all.length} tag${r.all.length==1?'':'s'} match · ${r.has.length} have ${lb}. ${CV.val.trim()?'<b style="color:var(--red)">Cannot read that change — use 50, -50, 5% or -5%.</b>':'Type the change above to see a preview.'}</div>`;
+ else h=`<div style="padding:6px 0"><b>${r.plan.length}</b> tag${r.plan.length==1?'':'s'} will change <span class="mut">· ${r.all.length} match the filters · ${r.has.length} have ${lb}${r.all.length-r.has.length?' · '+(r.all.length-r.has.length)+' without it are left alone':''}${r.low?' · <b style="color:var(--red)">'+r.low+' skipped (would drop to 0 or below)</b>':''}</span></div>${r.plan.length?`<div style="max-height:34vh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff"><table>${r.plan.slice(0,60).map(c=>`<tr><td><b>${hx(c.t.tagNo)}</b></td><td>${hx(c.t.item)}${c.t.stamp?' · '+hx(c.t.stamp):''} · ${n(c.t.nw).toFixed(3)} g</td><td class="num">${hx(c.o)} → <b>${hx(c.nv)}</b></td></tr>`).join('')}</table>${r.plan.length>60?`<p class="mut" style="padding:6px 8px;margin:0">Showing the first 60 of ${r.plan.length}.</p>`:''}</div>`:''}`;
+ e.innerHTML=h;if(g)g.disabled=CV.busy||!r.plan.length}
+window.cvApply=async()=>{if(CV.busy)return;const r=cvPlan();if(!r.plan.length)return;const f=CV.fld,pl=r.plan;
+ if(!await tgCfm('Change '+cvLbl(f)+' by '+CV.val.trim()+' on '+pl.length+' tag'+(pl.length>1?'s':'')+'?\n\nExample: '+pl[0].t.tagNo+'  '+pl[0].o+' → '+pl[0].nv))return;
+ CV.busy=true;let done=0;
+ try{for(let i=0;i<pl.length;i+=100){const b={};pl.slice(i,i+100).forEach(c=>b['tags/'+c.t.tagNo+'/'+f]=c.nv);await update(R(''),b);done+=Math.min(100,pl.length-i)}
+  CV.last=pl.map(c=>[c.t.tagNo,f,String(c.t[f]??'')]);CV.done=pl.map(c=>({...c.t,[f]:c.nv,tagNo:c.t.tagNo}));
+  logA('change-value',null,cvLbl(f)+' by '+CV.val.trim()+' · '+pl.length+' tags: '+pl.slice(0,60).map(c=>c.t.tagNo).join(', ')+(pl.length>60?' …':''));
+  CV.busy=false;toast('✓ '+cvLbl(f)+' changed on '+pl.length+' tag'+(pl.length>1?'s':''));if(typeof stR=='function')stR();CV.val='';cvMo()
+ }catch(e){CV.busy=false;cvMo();alert('Stopped after '+done+' of '+pl.length+' tags: '+(e.message||e)+'\nCheck Stock, then use Undo or run it again for the rest only if the preview still shows them.')}};
+window.cvUndo=async()=>{if(CV.busy||!CV.last)return;const L=CV.last;if(!await tgCfm('Undo the last change on '+L.length+' tag'+(L.length>1?'s':'')+'? Their old values come back.'))return;
+ CV.busy=true;try{for(let i=0;i<L.length;i+=100){const b={};L.slice(i,i+100).forEach(([no,f,o])=>b['tags/'+no+'/'+f]=o);await update(R(''),b)}
+  logA('change-value-undo',null,L.length+' tags restored: '+L.slice(0,60).map(x=>x[0]).join(', '));CV.last=null;CV.done=null;CV.busy=false;toast('✓ Old values restored');if(typeof stR=='function')stR();cvMo()
+ }catch(e){CV.busy=false;cvMo();alert('Undo stopped: '+(e.message||e))}};
+window.cvReprint=()=>{if(CV.done&&CV.done.length)printTags(CV.done)};
+
+/* ===== FIX TAGS vs ITEM RULES (Settings → Items → Fix tags): bulk-apply each item's weight rule to tags already in stock ===== */
+const FX={sel:{},item:'',cat:'',mode:'all',busy:false};
+const FXF=['sw','sp','swt','srs'];
+function fxScan(){const bad=[],ok=[],noRule=[],noItem=[],skip=[];
+ live().filter(t=>!isSold(t)).forEach(t=>{const it=S.items[k(t.item||'')];
+  if(!it||!(it.rules||[]).length){noItem.push(t);return}
+  if(n(t.srate)>0||n(t.mrp)>0||!n(t.nw)){skip.push(t);return}
+  const rl=ruleFor(it,t.stamp,n(t.nw));
+  if(!rl||!FXF.includes(rl.type)||!n(rl.val)){noRule.push(t);return}
+  const nz=FXF.filter(x=>n(t[x]));
+  if(nz.length==1&&nz[0]==rl.type&&n(t[nz[0]])==n(rl.val)){ok.push(t);return}
+  bad.push({t,rl,nz,kind:nz.length?'diff':'blank'})});
+ return{bad,ok,noRule,noItem,skip}}
+const fxLb=x=>MG.s.l[MG.s.f.indexOf(x)];
+const fxCur=b=>b.nz.length?b.nz.map(x=>fxLb(x)+' '+hx(b.t[x])).join(' + '):'<span class="mut">— none —</span>';
+function fxShown(sc){return sc.bad.filter(b=>(!FX.item||b.t.item==FX.item)&&(!FX.cat||b.t.cat==FX.cat)&&(FX.mode=='all'||b.kind==FX.mode))}
+function fxUI(){const sc=fxScan(),sh=fxShown(sc),items=[...new Set(sc.bad.map(b=>b.t.item))].sort(),cap=300,nsel=sh.filter(b=>FX.sel[b.t.tagNo]).length;
+ return`<div id="fxroot"><p class="mut" style="margin:0 0 8px">Finds tags in stock whose sale making does not match their item's weight rule (Settings → Items → rules, picked by stamp and net weight). Pick the tags and press <b>Apply rule</b> — each gets the making its rule gives. Nothing is changed until you apply. Tags with a rate (S/rate) or MRP, sold tags, and weights no rule covers are never touched.</p>
+ <div class="stats open" style="margin:6px 0"><div class="stat tot"><small>Not following rule</small><b>${sc.bad.length}</b><span>${sc.bad.filter(b=>b.kind=='blank').length} blank · ${sc.bad.filter(b=>b.kind=='diff').length} different</span></div><div class="stat"><small>Following rule</small><b>${sc.ok.length}</b></div><div class="stat"><small>Weight not covered</small><b>${sc.noRule.length}</b></div><div class="stat"><small>Item has no rules</small><b>${sc.noItem.length}</b></div></div>
+ <div class="bar"><select onchange="FX.item=this.value;render()" style="width:auto"><option value="">All items</option>${items.map(x=>`<option value="${hx(x)}" ${x==FX.item?'selected':''}>${hx(x)}</option>`).join('')}</select><select onchange="FX.cat=this.value;render()" style="width:auto"><option value="">All categories</option>${CATS.map(c=>`<option ${c==FX.cat?'selected':''}>${c}</option>`).join('')}</select><select onchange="FX.mode=this.value;render()" style="width:auto"><option value="all" ${FX.mode=='all'?'selected':''}>Blank + different making</option><option value="blank" ${FX.mode=='blank'?'selected':''}>Blank making only</option><option value="diff" ${FX.mode=='diff'?'selected':''}>Different making only</option></select></div>
+ <div class="bar" style="margin-top:6px"><button onclick="fxAll(1)">Select all shown (${sh.length})</button><button onclick="fxAll(0)">Select none</button><button class="p" id="fxgo" onclick="fxApply()" ${FX.busy||!nsel?'disabled':''}>Apply rule to ${nsel} selected</button></div>
+ <div id="fxbn"></div>
+ <div style="max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:6px">${sh.length?`<table>${sh.slice(0,cap).map(b=>`<tr><td style="width:30px"><input type="checkbox" style="width:auto" data-n="${hx(b.t.tagNo)}" ${FX.sel[b.t.tagNo]?'checked':''} onchange="fxTog(this.dataset.n,this.checked)"></td><td><b>${hx(b.t.tagNo)}</b></td><td>${hx(b.t.item)}${b.t.stamp?' · '+hx(b.t.stamp):''} · ${n(b.t.nw).toFixed(3)} g</td><td>${fxCur(b)}</td><td>→ <b>${fxLb(b.rl.type)} ${hx(b.rl.val)}</b></td></tr>`).join('')}</table>${sh.length>cap?`<p class="mut" style="padding:8px;margin:0">Showing the first ${cap} of ${sh.length}. "Select all shown" selects all ${sh.length} — narrow with the filters to check them.</p>`:''}`:'<p class="mut" style="padding:14px;margin:0">'+(sc.bad.length?'No tags match these filters.':'✓ Every tag in stock follows its item rule.')+'</p>'}</div></div>`}
+window.fxTog=(no,c)=>{c?FX.sel[no]=1:delete FX.sel[no];const sh=fxShown(fxScan()),m=sh.filter(b=>FX.sel[b.t.tagNo]).length,g=$('#fxgo');if(g){g.textContent='Apply rule to '+m+' selected';g.disabled=FX.busy||!m}};
+window.fxAll=c=>{const sh=fxShown(fxScan());if(!c)FX.sel={};else sh.forEach(b=>FX.sel[b.t.tagNo]=1);render()};
+window.fxApply=async()=>{if(FX.busy)return;const sc=fxScan(),plan=fxShown(sc).filter(b=>FX.sel[b.t.tagNo]);if(!plan.length)return;
+ const ch=plan.map(b=>{const d={};FXF.forEach(x=>{const v=x==b.rl.type?String(b.rl.val).trim():'';if(String(b.t[x]??'').trim()!==v)d[x]=v});return[b.t.tagNo,d,b]}).filter(c=>Object.keys(c[1]).length);
+ if(!ch.length)return alert('Nothing to change.');
+ const bl=ch.filter(c=>c[2].kind=='blank').length,df=ch.length-bl;
+ if(!await tgCfm('Apply the item rule to '+ch.length+' tag'+(ch.length>1?'s':'')+'?\n\n'+bl+' with blank making · '+df+' with a different making (these will be replaced).\n\nExample: '+ch[0][0]+' → '+fxLb(ch[0][2].rl.type)+' '+ch[0][2].rl.val))return;
+ FX.busy=true;let done=0;
+ try{for(let i=0;i<ch.length;i+=100){const b={};ch.slice(i,i+100).forEach(([no,d])=>Object.entries(d).forEach(([f,v])=>b['tags/'+no+'/'+f]=v));await update(R(''),b);done+=Math.min(100,ch.length-i)}
+  logA('rule-fix',null,ch.length+' tags set to their item rule ('+bl+' blank, '+df+' different): '+ch.slice(0,60).map(c=>c[0]).join(', '));
+  FX.sel={};FX.busy=false;toast('✓ '+ch.length+' tag'+(ch.length>1?'s':'')+' updated to their item rule');render()
+ }catch(e){FX.busy=false;render();alert('Stopped after '+done+' of '+ch.length+' tags: '+(e.message||e)+'\nOpen Fix tags again — tags already done will no longer be listed.')}};
 
 /* ===== ITEM QUICK SHEET (Settings → Items → Quick sheet): print name, letter and making rules for all items ===== */
 const QS={d:(()=>{try{return JSON.parse(lsg('tg_qs')||'{}')||{}}catch(e){return{}}})(),cat:'',q:'',nor:false,chg:false,list:[],vis:[]};
