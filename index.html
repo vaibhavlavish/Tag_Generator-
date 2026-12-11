@@ -1047,7 +1047,7 @@ function cvPlan(){const p=cvParse(CV.val),all=cvTags(),has=all.filter(t=>n(t[CV.
  return{p,all,has,plan,low}}
 const cvUniq=(l,f)=>[...new Set(l.map(t=>String(t[f]??'').trim()).filter(Boolean))].sort((x,y)=>x.localeCompare(y,undefined,{numeric:true}));
 window.cvOpen=()=>{CV.cat=stI!=null?((Object.values(S.items).find(i=>i.name==stI)||{}).cat||''):(filt||'');CV.item=stI!=null?stI:'';CV.stamp=stF.stamp||'';CV.design=stF.design||'';CV.supplier=stF.supplier||'';CV.wmin=stF.wmin||'';CV.wmax=stF.wmax||'';CV.only=stSel.size>0;CV.val='';CV.last=null;CV.done=null;cvMo()};
-window.cvClose=()=>{const m=$('#mo');if(m)m.remove()};
+window.cvClose=()=>stMc();
 function cvMo(){const b=cvBase(),sel=(lab,key,list,extra)=>`<div><label>${lab}</label><select onchange="CV.${key}=this.value;${extra||''}cvMo()"><option value="">All</option>${list.map(v=>`<option value="${hx(v)}" ${v==CV[key]?'selected':''}>${hx(v)}</option>`).join('')}</select></div>`;
  let m=$('#mo');if(!m){m=document.createElement('div');m.id='mo';m.className='mo';document.body.appendChild(m)}
  m.innerHTML=`<div class="md"><div class="mh"><div><h3 style="margin:0">💲 Change value</h3><span class="mut">Raise or lower MRP / sale making on many tags at once</span></div><button onclick="cvClose()">✕</button></div>
@@ -1058,7 +1058,7 @@ function cvMo(){const b=cvBase(),sel=(lab,key,list,extra)=>`<div><label>${lab}</
  <div class="grid"><div><label>Field</label><select onchange="CV.fld=this.value;cvMo()">${CVF.map(x=>`<option value="${x[0]}" ${x[0]==CV.fld?'selected':''}>${hx(x[1])}</option>`).join('')}</select></div><div><label>Change by</label><input id="cvv" inputmode="text" autocomplete="off" placeholder="50 · -50 · 5% · -5%" value="${hx(CV.val)}" oninput="CV.val=this.value;cvP()"></div></div>
  <p class="mut" style="margin:4px 0">Type <b>50</b> to add 50, <b>-50</b> to subtract 50, <b>5%</b> to raise by 5 percent, <b>-5%</b> to lower by 5 percent. Only tags that already have a <b>${hx(cvLbl(CV.fld))}</b> value are changed.</p>
  <div id="cvp"></div>
- <div class="bar mf"><button class="p" id="cvgo" onclick="cvApply()">Apply change</button>${CV.last?`<button onclick="cvUndo()">↺ Undo last change (${CV.last.length})</button>`:''}${CV.done?`<button onclick="cvReprint()">🖨️ Reprint ${CV.done.length} changed</button>`:''}<span style="flex:1"></span><button onclick="cvClose()">Close</button></div></div>`;cvP()}
+ <div class="bar mf"><button class="p" id="cvgo" onclick="cvApply()">Apply change</button>${CV.last?`<button onclick="cvUndo()">↺ Undo last change (${CV.last.length})</button>`:''}${CV.done?`<button onclick="cvReprint()">🖨️ Reprint ${CV.done.length} changed</button>`:''}<span style="flex:1"></span><button onclick="cvClose()">Close</button></div></div>`;cvP();if(window.navRec)navRec()}
 window.cvP=()=>{const e=$('#cvp');if(!e)return;const r=cvPlan(),g=$('#cvgo'),lb=hx(cvLbl(CV.fld));let h;
  if(!r.p)h=`<div class="mut" style="padding:8px 0">${r.all.length} tag${r.all.length==1?'':'s'} match · ${r.has.length} have ${lb}. ${CV.val.trim()?'<b style="color:var(--red)">Cannot read that change — use 50, -50, 5% or -5%.</b>':'Type the change above to see a preview.'}</div>`;
  else h=`<div style="padding:6px 0"><b>${r.plan.length}</b> tag${r.plan.length==1?'':'s'} will change <span class="mut">· ${r.all.length} match the filters · ${r.has.length} have ${lb}${r.all.length-r.has.length?' · '+(r.all.length-r.has.length)+' without it are left alone':''}${r.low?' · <b style="color:var(--red)">'+r.low+' skipped (would drop to 0 or below)</b>':''}</span></div>${r.plan.length?`<div style="max-height:34vh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff"><table>${r.plan.slice(0,60).map(c=>`<tr><td><b>${hx(c.t.tagNo)}</b></td><td>${hx(c.t.item)}${c.t.stamp?' · '+hx(c.t.stamp):''} · ${n(c.t.nw).toFixed(3)} g</td><td class="num">${hx(c.o)} → <b>${hx(c.nv)}</b></td></tr>`).join('')}</table>${r.plan.length>60?`<p class="mut" style="padding:6px 8px;margin:0">Showing the first 60 of ${r.plan.length}.</p>`:''}</div>`:''}`;
@@ -1200,7 +1200,7 @@ window.qsSave=async force=>{const bad=[],ch=QS.list.filter(qsCh);ch.forEach(r=>{
 
 /* ===== back navigation (phone Back button + header Back) ===== */
 (()=>{const H=[];let ign=0;
- const want=()=>{const d=[];if(view!='home')d.push('view');if(view=='settings'&&sub)d.push('sub');if(stI!=null)d.push('item');if(document.getElementById('mo'))d.push('modal');return d};
+ const want=()=>{const d=[];if(view!='home')d.push('view');if(view=='settings'&&sub)d.push('sub');if(view=='settings'&&sub=='items'&&IV!='list')d.push('iv');if(view=='settings'&&sub=='items'&&IE)d.push('ie');if(view=='settings'&&sub=='suppliers'&&SUE)d.push('sup');if(stI!=null)d.push('item');if(document.getElementById('mo'))d.push('modal');return d};
  function rec(){const d=want();document.body.classList.toggle('sub',d.length>0);
   if(d.length<H.length){const n=H.length-d.length;H.length=d.length;ign++;history.go(-n)}
   else while(H.length<d.length){H.push(d[H.length]);history.pushState({h:H.length},'')}}
@@ -1211,10 +1211,13 @@ window.qsSave=async force=>{const bad=[],ch=QS.list.filter(qsCh);ch.forEach(r=>{
   const t=H.pop();if(!t)return;
   if(t=='modal'){const m=document.getElementById('mo');if(m)m.remove();ME=null}
   else if(t=='sub'){sub=null;render()}
+  else if(t=='ie'){IE=null;render()}
+  else if(t=='iv'){IV='list';render()}
+  else if(t=='sup'){SUE=null;render()}
   else if(t=='item'){stBack()}
   else{view='home';render()}
   rec()});
  const sh=()=>{const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};sh();addEventListener('resize',sh);
- window.goBack=()=>{if(H.length)history.back();else go('home')};
+ window.goBack=()=>{if(H.length)history.back();else go('home')};window.navRec=rec;
  rec()})();
 </script></body></html>
