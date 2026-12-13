@@ -234,24 +234,30 @@ html,body{overscroll-behavior-y:contain}
 <main id="app"></main><div id="lbl"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getDatabase,ref,set,update,remove,onValue,runTransaction,onChildAdded,onChildChanged,onChildRemoved,get,query,orderByKey,limitToLast} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import {getDatabase,ref,set,update,remove,onValue,runTransaction,onChildAdded,onChildChanged,onChildRemoved,get,query,orderByKey,limitToLast,orderByValue,startAt} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 const app=initializeApp({apiKey:"AIzaSyDaRjbdCnfx5-C4OXQaByZMxK2r0Cu19bI",authDomain:"suhag-f53e4.firebaseapp.com",databaseURL:"https://suhag-f53e4-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"suhag-f53e4",storageBucket:"suhag-f53e4.firebasestorage.app",messagingSenderId:"231258063675",appId:"1:231258063675:web:1c79c2a0d4d5796a6d2d1e"});
-window.FB={db:getDatabase(app),auth:getAuth(app),ref,set,update,remove,onValue,runTransaction,onChildAdded,onChildChanged,onChildRemoved,get,query,orderByKey,limitToLast,signIn:signInWithEmailAndPassword,onAuth:onAuthStateChanged,signOut};
+window.FB={db:getDatabase(app),auth:getAuth(app),ref,set,update,remove,onValue,runTransaction,onChildAdded,onChildChanged,onChildRemoved,get,query,orderByKey,limitToLast,orderByValue,startAt,signIn:signInWithEmailAndPassword,onAuth:onAuthStateChanged,signOut};
 window.dispatchEvent(new Event('fb-ready'));
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 /* FIREBASE MODE - same Firebase project and email login as the POS. All tag-generator data lives under tagsoft/ */
 const ALLOWED_ORIGIN='https://vaibhavlavish.github.io',ORIGIN_OK=(location.origin===ALLOWED_ORIGIN); /* like the POS: saving is allowed ONLY from the official GitHub Pages address */
-const TG_VER=3; /* bump this number in every release: older copies of the app then become read-only automatically */
+const TG_VER=4; /* bump this number in every release: older copies of the app then become read-only automatically */
 let D={},CONN=false,WRITE_OK=true,UNSUB=null;const P=p=>String(p).split('/').filter(Boolean);
 const lsg=x=>{try{return localStorage.getItem(x)}catch(e){return null}},lss=(x,v)=>{try{localStorage.setItem(x,v)}catch(e){}};
 const ref=(_,p)=>p,db=0,auth=0;const R=p=>p?'tagsoft/'+p:'tagsoft';
 const clean=v=>v==null?null:JSON.parse(JSON.stringify(v));
 const need=()=>{if(!ORIGIN_OK)throw new Error('Saving is disabled. This copy is running from '+location.origin+', not from the official page ('+ALLOWED_ORIGIN+').');if(!window.FB||!FB.auth.currentUser)throw new Error('Not signed in');if(!WRITE_OK)throw new Error('This copy of the app is older than the one already in use. Download the newest tag_generator.html.');if(!CONN)throw new Error('No internet connection. Nothing was saved.')};
-const set=async(p,v)=>{need();const r=FB.ref(FB.db,p);if(v==null)await FB.remove(r);else await FB.set(r,clean(v))};
-const update=async(p,u)=>{need();const o={};for(const[kk,v]of Object.entries(u))o[kk]=clean(v);await FB.update(FB.ref(FB.db,p),o)};
+/* TAG CHANGE LOG (v4): a write that touches tagsoft/tags/<no> ALSO stamps tagsoft/tagChanges/<no> with the server time, in the SAME atomic write.
+   The POS reads that small log to download only the tags that changed, instead of all tags on every open.
+   A write that replaces a whole node (tagsoft or tagsoft/tags) bumps tagsoft/tagsEpoch: every device then reloads all tags once. */
+const SVT={'.sv':'timestamp'};
+function tagTouch(base,keys){const ch=new Set();let ep=false;for(const k of keys){const f=P(base).concat(P(k));if(!f.length){ep=true;continue}if(f[0]!='tagsoft')continue;if(f.length==1){ep=true;continue}if(f[1]!='tags')continue;if(f.length==2)ep=true;else ch.add(f[2])}return{ch,ep}}
+const logWrite=async(base,o,tt)=>{const a={};for(const[k,v]of Object.entries(o))a[P(base).concat(P(k)).join('/')]=v;const nos=tgLocal(a);tt.ch.forEach(n=>{a['tagsoft/tagChanges/'+n]=SVT});if(tt.ep)a['tagsoft/tagsEpoch']=SVT;try{await FB.update(FB.ref(FB.db,'/'),a);tgDone(nos,true)}catch(e){tgDone(nos,false);if(TS.on)nos.forEach(n=>tgQ(n,0,TS.gen));throw e}};
+const set=async(p,v)=>{need();const tt=tagTouch(p,['']);if(tt.ch.size||tt.ep){await logWrite(p,{'':v==null?null:clean(v)},tt);return}const r=FB.ref(FB.db,p);if(v==null)await FB.remove(r);else await FB.set(r,clean(v))};
+const update=async(p,u)=>{need();const o={};for(const[kk,v]of Object.entries(u))o[kk]=clean(v);const tt=tagTouch(p,Object.keys(o));if(tt.ch.size||tt.ep)await logWrite(p,o,tt);else await FB.update(FB.ref(FB.db,p),o)};
 const runTransaction=async(p,fn)=>{need();const r=await FB.runTransaction(FB.ref(FB.db,p),fn);return{committed:r.committed,snapshot:{val:()=>r.snapshot.val()}}};
 const onValue=(p,cb,er)=>FB.onValue(FB.ref(FB.db,p),s=>cb({val:()=>s.val()}),er||(e=>toast('Cloud read failed: '+e.message,1)));
 /* Firebase drops empty arrays/objects: put them back so the rest of the app can rely on them */
@@ -308,14 +314,95 @@ function logUI(){if(LG.rows==null&&!LG.busy)lgLoad();
 /* ---- quiet error log (this device only) ---- */
 let ERRS=(()=>{try{return JSON.parse(lsg('tg_errs')||'[]')||[]}catch(e){return[]}})(),ERT=0;
 function errsUI(){return`<h4>Errors on this device</h4>${ERRS.length?`<div class="tw lgw" style="max-height:30vh"><table class="lgt lge">${ERRS.slice().reverse().map(e=>`<tr><td style="white-space:nowrap">${hx(fmtDT(e.ts))}</td><td style="white-space:normal">${hx(e.m)} <span class="mut">(line ${hx(e.l)})</span></td></tr>`).join('')}</table></div><div class="bar"><button onclick="ERRS=[];lss('tg_errs','[]');render()">Clear</button></div>`:'<p class="mut">None.</p>'}`}
+/* ===== CHANGES-ONLY TAG LOADING (v4) =====
+   Instead of downloading ALL tags on every open, this device keeps a copy of the tags in IndexedDB and fetches only the tags whose change stamp
+   (tagsoft/tagChanges/<tagNo>, written by every tag write above) is newer than its last sync, then keeps listening for new stamps.
+   Nothing is shown until the saved copy has been brought up to date, so no stale tag is ever on screen.
+   Everything is reloaded: once a day, when tagsoft/tagsEpoch changes, after a very large batch, after repeated errors, and on Refresh.
+   If anything is unavailable (older copy still in use, rules, errors) it falls back to the old full listener. */
+const TGC={ver:1,key:'tgTagsCache2',fullMs:864e5,over:1500,margin:1e4,wait:250};
+const TS={on:false,gen:0,epoch:0,last:0,fullAt:0,pend:new Map(),timer:0,busy:false,fails:0,need:false,saveT:0,ou:new Map()};
+function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open('tgsoft',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbGet(k){const d=await idbOpen();return new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function idbSet(k,v){const d=await idbOpen();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+/* the saved copy never contains an edit the cloud has not confirmed yet (TS.ou keeps the confirmed value of such a tag) */
+function tgSnap(){const c=Object.assign({},S.tags);TS.ou.forEach((e,k)=>{if(e.o===null)delete c[k];else c[k]=e.o});return c}
+function tgSave(){clearTimeout(TS.saveT);TS.saveT=setTimeout(()=>{idbSet(TGC.key,{v:TGC.ver,tags:tgSnap(),last:TS.last,epoch:TS.epoch,fullAt:TS.fullAt}).catch(()=>{})},3000)}
+/* an edit made on THIS device shows at once (same as the old child listener did), before the cloud confirms it; returns the tags it touched */
+function tgLocal(a){if(!TS.on)return[];const nos=new Set();for(const[p,v]of Object.entries(a)){const f=p.split('/');if(f[0]!='tagsoft'||f[1]!='tags'||f.length<3)continue;const no=f[2];
+  if(!nos.has(no)){nos.add(no);let e=TS.ou.get(no);if(!e){e={o:S.tags[no]===undefined?null:clean(S.tags[no]),n:0};TS.ou.set(no,e)}e.n++}
+  if(f.length==3){if(v==null)delete S.tags[no];else S.tags[no]=clean(v);continue}
+  let o=S.tags[no];if(!o||typeof o!='object')o=S.tags[no]={};
+  for(let i=3;i<f.length-1;i++){if(!o[f[i]]||typeof o[f[i]]!='object')o[f[i]]={};o=o[f[i]]}
+  const l=f[f.length-1];if(v==null)delete o[l];else o[l]=clean(v)}
+  if(nos.size&&LDD)schedR();return[...nos]}
+function tgDone(nos,ok){nos.forEach(n=>{const e=TS.ou.get(n);if(!e)return;e.n--;if(ok&&e.n<=0)TS.ou.delete(n)})}
+/* fetch these tags from the cloud into S.tags (false = this session ended meanwhile) */
+async function tgApply(keys,gen){for(let i=0;i<keys.length;i+=40){const ch=keys.slice(i,i+40);
+  const ss=await Promise.all(ch.map(k=>FB.get(FB.ref(FB.db,R('tags/'+k)))));
+  if(gen!==TS.gen)return false;
+  ss.forEach((x,j)=>{const k=ch[j],v=x.val(),e=TS.ou.get(k);if(e&&e.n>0)return; /* an edit of ours is still on its way: keep it, its own change stamp will bring the confirmed value */
+   if(v==null)delete S.tags[k];else S.tags[k]=v;if(e)TS.ou.delete(k)})}
+ return true}
+async function tgFull(gen){
+ const fr=p=>FB.ref(FB.db,R(p));
+ const epoch=+((await FB.get(fr('tagsEpoch'))).val())||0;
+ let mark=0;(await FB.get(FB.query(fr('tagChanges'),FB.orderByValue(),FB.limitToLast(1)))).forEach(c=>{mark=+c.val()||0}); /* newest stamp BEFORE downloading: a change stamped later is re-checked afterwards */
+ const v=(await FB.get(fr('tags'))).val()||{};
+ if(gen!==TS.gen)return;
+ S.tags=v;TS.ou.clear();TS.last=mark;TS.epoch=epoch;TS.fullAt=Date.now();tgSave();partReady('tags')}
+async function tgFullR(gen){if(TS.busy){TS.need=true;return}TS.busy=true;try{await tgFull(gen);TS.need=false}catch(e){TS.need=true;throw e}finally{TS.busy=false;if(TS.pend.size&&!TS.timer)TS.timer=setTimeout(()=>tgFlush(gen),TGC.wait)}}
+function tgQ(k,ts,gen){if(gen!==TS.gen)return;if(!(TS.pend.get(k)>=ts))TS.pend.set(k,ts);clearTimeout(TS.timer);TS.timer=setTimeout(()=>tgFlush(gen),TGC.wait)}
+async function tgFlush(gen){
+ TS.timer=0;if(gen!==TS.gen||!TS.pend.size)return;
+ if(TS.busy){TS.timer=setTimeout(()=>tgFlush(gen),TGC.wait);return}
+ TS.busy=true;const batch=TS.pend;TS.pend=new Map();
+ try{
+  if(batch.size>TGC.over)await tgFull(gen);
+  else{
+   if(!await tgApply([...batch.keys()],gen))return;
+   let mx=0;batch.forEach(t=>{if(t>mx)mx=t});if(mx-TGC.margin>TS.last)TS.last=mx-TGC.margin; /* margin: our own writes arrive with an estimated server time */
+   tgSave();if(LDD)schedR()}
+  TS.fails=0}
+ catch(e){console.warn('tag update failed, retrying',e);batch.forEach((t,k)=>{if(!(TS.pend.get(k)>=t))TS.pend.set(k,t)});TS.fails++;
+  if(TS.fails>=4){TS.pend.clear();TS.fails=0;try{await tgFull(gen)}catch(e2){TS.need=true}}else TS.timer=setTimeout(()=>tgFlush(gen),2000*TS.fails)}
+ finally{TS.busy=false;if(TS.pend.size&&!TS.timer&&gen===TS.gen)TS.timer=setTimeout(()=>tgFlush(gen),TGC.wait)}}
+async function tgStart(us,legacy){
+ const gen=++TS.gen;TS.on=false;TS.pend=new Map();TS.ou=new Map();clearTimeout(TS.timer);TS.timer=0;TS.busy=false;TS.fails=0;TS.need=false;
+ const fr=p=>FB.ref(FB.db,R(p));
+ try{
+  /* only once Tag Generator v4+ has been opened: older copies never write the change log, so their edits would be missed */
+  if((+((await FB.get(fr('appMeta/minVer'))).val())||0)<4){if(gen===TS.gen)legacy();return}
+  let epoch=0,online=true;try{epoch=+((await FB.get(fr('tagsEpoch'))).val())||0}catch(e){online=false}
+  let c=null;try{c=await idbGet(TGC.key)}catch(e){}
+  if(gen!==TS.gen)return;
+  const ok=!!(c&&c.v===TGC.ver&&c.tags&&typeof c.tags==='object');
+  if(ok&&(!online||(c.epoch===epoch&&Date.now()-(+c.fullAt||0)<TGC.fullMs))){
+   S.tags=c.tags;TS.last=+c.last||0;TS.epoch=+c.epoch||0;TS.fullAt=+c.fullAt||0;
+   if(online){ /* catch up BEFORE anything is shown */
+    const ks=[];let mx=0;(await FB.get(FB.query(fr('tagChanges'),FB.orderByValue(),FB.startAt(TS.last)))).forEach(x=>{ks.push(x.key);if((+x.val()||0)>mx)mx=+x.val()||0});
+    if(gen!==TS.gen)return;
+    if(ks.length>TGC.over)await tgFull(gen);
+    else{if(!await tgApply(ks,gen))return;if(mx-TGC.margin>TS.last)TS.last=mx-TGC.margin;tgSave()}}
+   if(gen!==TS.gen)return;
+   partReady('tags')}
+  else{if(!online)throw new Error('offline and no saved tags');await tgFull(gen)}
+  if(gen!==TS.gen)return;
+  TS.on=true;
+  const q=FB.query(fr('tagChanges'),FB.orderByValue(),FB.startAt(TS.last)),ev=x=>tgQ(x.key,+x.val()||0,gen),bad=e=>{console.warn('change log failed, using full listener',e);TS.on=false;legacy()};
+  us.push(FB.onChildAdded(q,ev,bad),FB.onChildChanged(q,ev,bad));
+  us.push(FB.onValue(fr('tagsEpoch'),x=>{const e=+x.val()||0;if(TS.fullAt&&e!==TS.epoch)tgFullR(gen).catch(()=>{})},()=>{}));
+  const iv=setInterval(()=>{if(!CONN||TS.busy||gen!==TS.gen)return;if(TS.need||Date.now()-TS.fullAt>TGC.fullMs)tgFullR(gen).catch(()=>{})},3e5);us.push(()=>clearInterval(iv));
+ }catch(e){console.warn('changes-only tag loading not used',e);if(gen===TS.gen){TS.on=false;legacy()}}}
 window.boot=()=>{LSIG='';if(!window._cn){window._cn=1;FB.onValue(FB.ref(FB.db,'.info/connected'),s=>{CONN=!!s.val();document.body.classList.toggle('off',!CONN)});FB.onValue(FB.ref(FB.db,'.info/serverTimeOffset'),s=>{SKEW=+s.val()||0})}
  if(UNSUB)UNSUB();LDD=false;RDY={};S={stamps:{},designs:{},items:{},suppliers:{},tags:{},counters:{},cfg:{}};
  /* small nodes: one listener each. tags: one listener per tag change (child events), so a change on any device only touches that one tag in memory instead of rebuilding and comparing the whole database */
  const fr=p=>FB.ref(FB.db,R(p)),us=[],er=e=>toast('Cloud read failed: '+e.message,1);
  ['items','stamps','designs','suppliers','counters','cfg','sold','appMeta'].forEach(p=>us.push(FB.onValue(fr(p),s=>{const v=s.val()||{};normNode(p,v);S[p]=v;if(p=='appMeta')verCheck();partReady(p)},er)));
  const tr=fr('tags'),upT=s=>{S.tags[s.key]=s.val();if(LDD)schedR()};
- us.push(FB.onChildAdded(tr,upT),FB.onChildChanged(tr,upT),FB.onChildRemoved(tr,s=>{delete S.tags[s.key];if(LDD)schedR()}),FB.onValue(tr,()=>partReady('tags'),er));
- UNSUB=()=>{us.forEach(f=>{try{f()}catch(e){}});UNSUB=null}};
+ let lg=0;const legacy=()=>{if(lg)return;lg=1;us.push(FB.onChildAdded(tr,upT),FB.onChildChanged(tr,upT),FB.onChildRemoved(tr,s=>{delete S.tags[s.key];if(LDD)schedR()}),FB.onValue(tr,()=>partReady('tags'),er))};
+ tgStart(us,legacy);
+ UNSUB=()=>{TS.gen++;TS.on=false;us.forEach(f=>{try{f()}catch(e){}});UNSUB=null}};
 /* ---- sign-in (same email + password as the POS) ---- */
 function loginUI(msg){$('#app').innerHTML=`<div class="card" style="max-width:360px;margin:40px auto"><h3>Sign in</h3><p class="mut">Use the same email and password as the POS.</p><label>Email</label><input id="lge" type="email" autocomplete="username"><label>Password</label><input id="lgp" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')lgGo()"><p id="lgm" style="color:#b00">${msg||''}</p><div class="bar"><button class="p" onclick="lgGo()">Sign in</button></div></div>`}
 window.lgGo=()=>{FB.signIn(FB.auth,$('#lge').value.trim(),$('#lgp').value).catch(e=>{$('#lgm').textContent=e.code=='auth/network-request-failed'?'No internet connection.':'Sign-in failed. Check email and password. ('+(e.code||e.message)+')'})};
@@ -417,7 +504,7 @@ function backupUI(){const ts=abTimes().slice().sort();
  <p class="mut" style="margin-top:8px">Runs at these times while the app is open. If the PC was off at a scheduled time, it runs once when the app is opened. The newest ${AB_KEEP} backups are kept in the folder; older ones are removed. If the stock suddenly becomes much smaller, older backups are kept until you press Backup now. To restore, use Setting → Print → Restore.</p>`}
 setTimeout(abCheck,6000);setInterval(abCheck,60000);setTimeout(abWarn,3000);setInterval(abWarn,300000);
 window.abOpen=()=>{go('settings');sub='backup';render()};
-window.refreshApp=async()=>{toast('Refreshing…');try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}if(navigator.serviceWorker){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}
+window.refreshApp=async()=>{toast('Refreshing…');try{await idbSet(TGC.key,null).catch(()=>{});if(window.caches){const ks=await caches.keys();await Promise.all(ks.filter(k=>k.startsWith('tg-')).map(k=>caches.delete(k)))}if(navigator.serviceWorker){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}
  const u=new URL(location.href);u.searchParams.set('r',Date.now());location.replace(u.toString())};
 window.tgDev=(k,v)=>{if(k=='name'){lss('tg_dev',v);return}lss('tg_ps',k=='ps'&&v?'1':'0');lss('tg_rm',k=='rm'&&v?'1':'0');psStart();render()};
 function devCard(){const u=window.FB&&FB.auth.currentUser;return`<div class="lysec"><b>This device</b><p class="mut" style="margin:4px 0">Signed in as ${hx(u?u.email:'')} <button onclick="signOutTG()">Sign out</button></p>
@@ -508,7 +595,7 @@ window.ed=t=>{editing=t;SHE=false;F={...S.tags[t]};render()};
 window.togE=()=>{SHE=!SHE;render()};
 window.del=async t=>{if(!await tgCfm('Delete tag '+t+'? Its number stays blocked.'))return;await update(R('tags/'+t),{status:'archived'});logA('delete',t,'');if(editing==t){editing=null;F={cat:CATS[0]}}};
 function peekNo(pre){if(!pre)return'';let i=(+(S.counters||{})[k(pre)]||0)+1;while(S.tags[pre+i])i++;return pre+i}
-async function nextNo(pre){for(let i=0;i<5000;i++){const r=await runTransaction(R('counters/'+k(pre)),c=>(c||0)+1);const no=pre+r.snapshot.val();if(!S.tags[no])return no}throw new Error('No free number for prefix '+pre)}
+async function nextNo(pre){for(let i=0;i<5000;i++){const r=await runTransaction(R('counters/'+k(pre)),c=>(c||0)+1);const no=pre+r.snapshot.val();if(S.tags[no])continue;if(TS.on){const x=await FB.get(FB.ref(FB.db,R('tags/'+no)));if(x.val()!=null){S.tags[no]=x.val();continue}}return no}throw new Error('No free number for prefix '+pre)}
 let vClaimed=null; /* voucher this device has already claimed in the cloud */
 async function claimVou(){if(vClaimed===vou||vous().includes(vou)){vClaimed=vou;return}
  const was=vou;let v=vou;
@@ -1220,4 +1307,5 @@ window.qsSave=async force=>{const bad=[],ch=QS.list.filter(qsCh);ch.forEach(r=>{
  const sh=()=>{const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};sh();addEventListener('resize',sh);
  window.goBack=()=>{if(H.length)history.back();else go('home')};window.navRec=rec;
  rec()})();
-</script></body></html>
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('tg-sw.js').catch(()=>{})});</script></body></html>
