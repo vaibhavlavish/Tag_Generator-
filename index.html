@@ -796,10 +796,10 @@ const cell=(t,c)=>c=='cost'?(costOf(t)?costOf(t).toFixed(2):''):c=='tdate'?fmtD(
 let stEL=false,stEmp=false,stVis=[],stBk=null,stBf={stamp:'',supp:'',mt:'sp',mv:''};const stSel=new Set();
 window.stEm=()=>{stEmp=!stEmp;stR()};
 /* ---- Edit list: fill empty cells straight in the stock table ---- */
-const EDC=['gw','less','pcs','stamp','size','design','huid','tunch','pm','lab','rate','mrp'];
+const EDC=['gw','less','pcs','stamp','size','design','huid','tunch','pm','sm','lab','rate','mrp'];
 const stEE=(t,c)=>EDC.includes(c);
 const stEI=(t,c)=>{const no=hx(t.tagNo);
- if(c=='pm'){const m=mkv(t,'pm'),ty=m?m.f:MT.p;return`<div class="mgr" data-t="${no}"><select class="mgs" onchange="stPm(this)">${MG.p.f.map((x,i)=>`<option value="${x}" ${x==ty?'selected':''}>${MG.p.l[i]}</option>`).join('')}</select><input class="ei" data-t="${no}" data-c="pm" inputmode="decimal" value="${hx(m?m.v:'')}" onchange="stPm(this)"></div>`}
+ if(c=='pm'||c=='sm'){const g=c=='pm'?'p':'s',m=mkv(t,c),ty=m?m.f:MT[g];return`<div class="mgr" data-t="${no}" data-g="${g}"><select class="mgs" onchange="stPm(this)">${MG[g].f.map((x,i)=>`<option value="${x}" ${x==ty?'selected':''}>${MG[g].l[i]}</option>`).join('')}</select><input class="ei" data-t="${no}" data-c="${c}" inputmode="decimal" value="${hx(m?m.v:'')}" onchange="stPm(this)"></div>`}
  if(c=='stamp'||c=='design'){let o;if(c=='stamp')o=Object.values(S.stamps||{}).filter(x=>stC(x).includes(t.cat)).map(x=>x.name);else{const it=S.items[k(t.item||'')];o=it&&it.designs?it.designs:Object.values(S.designs||{}).filter(d=>(d.cats||[]).includes(t.cat)).map(d=>d.name)}
   const cv=String(t[c]??'').trim();if(cv&&!o.includes(cv))o=[...o,cv];
   return`<select class="ei" data-t="${no}" data-c="${c}" onchange="stCe(this.dataset.t,'${c}',this.value)"><option value=""></option>${o.map(y=>`<option value="${hx(y)}" ${y==cv?'selected':''}>${hx(y)}</option>`).join('')}</select>`}
@@ -823,8 +823,8 @@ window.stCe=async(no,c,v)=>{const t=S.tags[no];if(!t)return;v=String(v).trim();i
  if(c=='huid'){const h=huidDup(v,no);if(h&&!await tgCfm('HUID '+v+' is already on tag '+h+'.\n\nUse it again?')){render();return}}
  await stKeep(async()=>{await update(R('tags/'+no),d);logA('edit',no,dif(t,d))});toast('✓ Saved '+no)};
 
-window.stPm=async el=>{const w=el.closest('.mgr'),no=w.dataset.t,t=S.tags[no];if(!t)return;const ty=w.querySelector('select').value,v=w.querySelector('input').value.trim(),d={};MG.p.f.forEach(x=>d[x]='');d[ty]=v;
- if(MG.p.f.every(x=>String(t[x]??'').trim()==d[x]))return;
+window.stPm=async el=>{const w=el.closest('.mgr'),no=w.dataset.t,t=S.tags[no],g=w.dataset.g||'p';if(!t)return;const ty=w.querySelector('select').value,v=w.querySelector('input').value.trim(),d={};MG[g].f.forEach(x=>d[x]='');d[ty]=v;
+ if(MG[g].f.every(x=>String(t[x]??'').trim()==d[x]))return;
  await stKeep(async()=>{await update(R('tags/'+no),d);logA('edit',no,dif(t,d))});toast('✓ Saved '+no)};
 
 window.stSelT=(no,on)=>{on?stSel.add(no):stSel.delete(no);stR()};
@@ -867,7 +867,7 @@ function stock(a){const bx=`<div class="grow"><label>Search</label><input placeh
  a.innerHTML=stI!=null?`<div class="bar"><button onclick="stBack()">◀ All items</button><span style="flex:1"></span><button class="${stEL?'p':''}" onclick="stEL_()">${stEL?'✓ Done editing':'✏️ Edit list'}</button></div>${stEL?'<p class="sub">Edit mode: type in any cell to add or change data — it saves when you press Enter or leave the cell.</p>':''}<h3>Stock — ${hx(stI)}</h3>${sb}${cvBar()}${fb}<div id="stt">${stT()}</div>`:`<h3>Stock</h3>${sb}${cvBar()}${fb}<div id="stt">${stT()}</div>`}
 let stOpen=false; /* phones: search/filter box starts collapsed */
 window.stTog=()=>{stOpen=!stOpen;const f=$('#stf');if(f)f.classList.toggle('cl',!stOpen);const x=$('#stfa');if(x)x.textContent=stOpen?'▴':'▾'};
-window.stR=()=>{const t=$('#stt');if(t)t.innerHTML=stT();const f=$('#stf');if(f)f.classList.toggle('on',stFa());const g=$('#stfb');if(g)g.classList.toggle('on',!!(stFa()||stQ))};
+window.stR=()=>{const t=$('#stt'),y=scrollY,sp=t?[...t.querySelectorAll('.tw')].map(e=>[e.scrollTop,e.scrollLeft]):[];if(t){t.innerHTML=stT();t.querySelectorAll('.tw').forEach((e,i)=>{if(sp[i]){e.scrollTop=sp[i][0];e.scrollLeft=sp[i][1]}});scrollTo(0,y)}const f=$('#stf');if(f)f.classList.toggle('on',stFa());const g=$('#stfb');if(g)g.classList.toggle('on',!!(stFa()||stQ))};
 window.stS=v=>{stQ=v;stR()};
 window.stSo=(w,c)=>{const s=w=='L'?stSL:stSD;if(s.k==c)s.d=-s.d;else{s.k=c;s.d=1}stR()};
 window.stBack=()=>{stEL=false;const b=stBk;stSel.clear();stI=null;stQ=b?b.Q:'';stF=b?{...b.F}:stF0();stOpen=b?b.open:false;render();if(b)scrollTo(0,b.y)};
