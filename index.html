@@ -32,7 +32,7 @@ input[readonly]{background:#f6f0e0}input[type=checkbox]{width:auto;padding:0;acc
 table{width:100%;border-collapse:separate;border-spacing:0;background:#fff}
 td,th{padding:8px 10px;border-bottom:1px solid #efe6d0;text-align:left;font-size:13px}
 th{background:#f3ead3;color:#5a4a2c;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
-tr:nth-child(even) td{background:#fcf9f2}tr.r{cursor:pointer}
+tr:nth-child(even) td{background:#fcf9f2}tr.r{cursor:pointer}#stt tr.r.sel td{background:#f6e7bd}body.stdrag{-webkit-user-select:none;user-select:none}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 .tw{border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:calc(100vh - 330px);max-height:calc(100dvh - 330px);min-height:120px;background:#fff;box-shadow:var(--sh);margin:8px 0}
 .tw th{position:sticky;top:0;z-index:2;white-space:nowrap}.cu2{display:flex;gap:14px;flex-wrap:wrap}.cu2>div{flex:1 1 320px;min-width:0}.cu2 .cut{width:100%}.tw th[draggable]{cursor:grab}.tw th.dov{box-shadow:inset 3px 0 0 var(--gold2)}.tw th.pur{background:#efe3c2;color:#7a5a12}.tw th.sal{background:#e3ecd6;color:#3d5a1f}
@@ -866,6 +866,35 @@ window.stPm=async el=>{const w=el.closest('.mgr'),no=w.dataset.t,t=S.tags[no],g=
 window.stSelT=(no,on)=>{on?stSel.add(no):stSel.delete(no);stR()};
 window.stSelA=on=>{stVis.forEach(no=>on?stSel.add(no):stSel.delete(no));stR()};
 window.stSelC=()=>{stSel.clear();stR()};
+/* ===== mouse selection in the Stock table: drag over rows like selecting text; Shift+click = range, Ctrl+click = one more ===== */
+let stDrag=null,stAnchor=null,stNoClick=false;
+const stRows=()=>[...document.querySelectorAll('#stt .dtl tr.r')];
+/* select (or un-select) every row between two tags, on top of what was selected before */
+function stRange(a,b,on,base){const rows=stRows(),i=rows.findIndex(r=>r.dataset.t==a),j=rows.findIndex(r=>r.dataset.t==b);if(i<0||j<0)return false;
+ rows.forEach((r,x)=>{const no=r.dataset.t,v=x>=Math.min(i,j)&&x<=Math.max(i,j)?on:base.has(no);v?stSel.add(no):stSel.delete(no);r.classList.toggle('sel',v);const c=r.querySelector('.ck input');if(c)c.checked=v});return true}
+function stDragTo(){const d=stDrag,e=document.elementFromPoint(d.x,d.y),r=e&&e.closest('#stt .dtl tr.r');if(!r)return;
+ if(!d.moved){if(r.dataset.t==d.from)return;d.moved=true;document.body.classList.add('stdrag');getSelection().removeAllRanges()}
+ stRange(d.from,r.dataset.t,d.on,d.base)}
+/* scroll when the pointer is held near the top or bottom edge */
+function stAutoScroll(){const d=stDrag;if(!d||!d.moved)return;const w=document.querySelector('#stt .dtl');if(!w)return;
+ const b=w.getBoundingClientRect(),top=Math.max(b.top,0)+40,bot=Math.min(b.bottom,innerHeight)-30,v=d.y<top?-18:d.y>bot?18:0;if(!v)return;
+ const old=w.scrollTop;w.scrollTop+=v;if(w.scrollTop==old)scrollBy(0,v);stDragTo()}
+function stDragEnd(){const d=stDrag;if(!d)return;stDrag=null;clearInterval(d.timer);if(!d.moved)return;
+ document.body.classList.remove('stdrag');stAnchor=d.from;stNoClick=true;setTimeout(()=>{stNoClick=false},0);stR()}
+document.addEventListener('mousedown',e=>{if(view!='stock'||e.button||e.shiftKey||e.ctrlKey||e.metaKey)return;
+ const r=e.target.closest('#stt .dtl tr.r');if(!r||e.target.closest('input,select,textarea,button,a,label'))return;
+ e.preventDefault();if(document.activeElement&&document.activeElement!=document.body)document.activeElement.blur();
+ stDrag={from:r.dataset.t,on:!stSel.has(r.dataset.t),base:new Set(stSel),x:e.clientX,y:e.clientY,moved:false,timer:setInterval(stAutoScroll,60)}});
+document.addEventListener('mousemove',e=>{if(!stDrag)return;if(!(e.buttons&1))return stDragEnd();stDrag.x=e.clientX;stDrag.y=e.clientY;stDragTo()});
+document.addEventListener('mouseup',stDragEnd);
+/* runs before the row's own click, so a drag or Shift/Ctrl click does not open the Edit tag box */
+document.addEventListener('click',e=>{if(view!='stock')return;const r=e.target.closest('#stt .dtl tr.r');if(!r)return;
+ if(stNoClick){e.preventDefault();e.stopPropagation();return}
+ const no=r.dataset.t,box=e.target.closest('.ck input');
+ if(e.shiftKey&&stAnchor&&stRows().some(x=>x.dataset.t==stAnchor)){e.preventDefault();e.stopPropagation();getSelection().removeAllRanges();stRange(stAnchor,no,true,new Set(stSel));setTimeout(stR,0);return}
+ if(box){stAnchor=no;return}
+ if((e.ctrlKey||e.metaKey)&&!e.target.closest('input,select,textarea,button')){e.preventDefault();e.stopPropagation();stAnchor=no;stSelT(no,!stSel.has(no));return}
+ stAnchor=no},true);
 window.stSk=c=>{stSD.k=c;stSD.d=1;stR()};
 window.stBfS=(f,v)=>{stBf[f]=v};
 window.stBPrint=()=>{const l=[...stSel].map(no=>S.tags[no]).filter(Boolean);if(l.length)printTags(l)};
@@ -883,7 +912,7 @@ function stTable(l,si,cap){const all=(si?[['item','Item','t']]:[]).concat(stOrd(
  const ed=stEL&&!si,cols=(stEmp||ed)?all:all.filter(c=>!emp.includes(c)),allSel=l.length&&l.every(t=>stSel.has(t.tagNo));
  const sm=f=>l.reduce((x,t)=>x+n(t[f]),0),pcs=l.reduce((x,t)=>x+(n(t.pcs)||1),0),tot=c=>c=='tagNo'||c=='item'?'Total · '+l.length:c=='gw'||c=='nw'?sm(c).toFixed(3):c=='less'?(sm('less')?sm('less').toFixed(3):''):c=='pcs'?String(pcs):c=='fine'?l.reduce((x,t)=>x+fineOf(t),0).toFixed(3):c=='cost'?(l.reduce((x,t)=>x+costOf(t),0)||'')&&l.reduce((x,t)=>x+costOf(t),0).toFixed(2):'';
  const cards=`<div class="stcs"><label><input type="checkbox" ${allSel?'checked':''} onchange="stSelA(this.checked)"> All</label><select onchange="stSk(this.value)">${all.map(c=>`<option value="${c[0]}" ${s.k==c[0]?'selected':''}>Sort: ${c[1]}</option>`).join('')}</select><button onclick="stSo('D','${s.k}')">${s.d>0?'↑':'↓'}</button></div><div class="stc">${l.map(t=>{const pm=cell(t,'pm'),sm2=cell(t,'sm'),rt=n(t.rate)?'Rate '+hx(t.rate):'',cs=cell(t,'cost'),no=hx(t.tagNo),l2=[t.stamp,t.size&&'Size '+t.size,t.design,n(t.gw)!=n(t.nw)?'Gross '+n(t.gw).toFixed(3):'',t.supplier,fmtD(t.ts)].filter(Boolean).map(hx).join(' · ');return`<div class="stcd" data-t="${no}" onclick="stEd(this.dataset.t)"><label class="ckb" onclick="event.stopPropagation()"><input type="checkbox" ${stSel.has(t.tagNo)?'checked':''} data-t="${no}" onchange="stSelT(this.dataset.t,this.checked)"></label><div class="l1"><b>${no}</b>${si?`<span>${hx(t.item)}</span>`:''}<span class="nw">${n(t.nw).toFixed(3)} g</span></div>${l2?`<div class="l2">${l2}</div>`:''}${pm||sm2||rt||cs?`<div class="l3">${pm?`<span class="pur">${pm}</span>`:''}${rt?`<span class="pur">${rt}</span>`:''}${cs?`<span class="pur">Cost ${cs}</span>`:''}${sm2?`<span class="sal">${sm2}</span>`:''}</div>`:''}</div>`}).join('')}<div class="sttot">Total · ${l.length} tags · Gross ${sm('gw').toFixed(3)} · Net ${sm('nw').toFixed(3)} · Pcs ${pcs} · Fine ${l.reduce((x,t)=>x+fineOf(t),0).toFixed(3)}</div></div>`;
- return stSelBar()+(stCO.length&&si?`<div class="bar"><button onclick="stCR()">↺ Reset columns</button></div>`:'')+`<div class="tw dtl"><table><tr class="g2"><th class="ck"><input type="checkbox" ${allSel?'checked':''} onchange="stSelA(this.checked)"></th>${cols.map(([c,t,y,g])=>`<th class="s${y=='n'?' num':''}${g=='p'?' pur':g=='s'?' sal':''}${s.k==c?' act':''}" onclick="stSo('D','${c}')" ${c=='item'?'':`draggable="true" title="Drag to move this column" ondragstart="stDs(event,'${c}')" ondragover="event.preventDefault();this.classList.add('dov')" ondragleave="this.classList.remove('dov')" ondrop="stDd(event,'${c}')"`}>${t}${arw(s,c)}</th>`).join('')}</tr>${l.map(t=>`<tr class="r" ${isSold(t)?'style="opacity:.55;background:#fff8e1"':''} data-t="${hx(t.tagNo)}" onclick="stEd(this.dataset.t)"><td class="ck" onclick="event.stopPropagation()"><input type="checkbox" ${stSel.has(t.tagNo)?'checked':''} data-t="${hx(t.tagNo)}" onchange="stSelT(this.dataset.t,this.checked)"></td>${cols.map(([c,,y])=>ed&&stEE(t,c)?`<td class="ec" onclick="event.stopPropagation()">${stEI(t,c)}</td>`:`<td class="${y=='n'?'num':''}">${cell(t,c)}</td>`).join('')}</tr>`).join('')}<tr class="tot"><td></td>${cols.map(([c,,y])=>`<td class="${y=='n'?'num':''}">${tot(c)}</td>`).join('')}</tr></table></div>${emp.length&&!ed?`<button class="emb" onclick="stEm()">${stEmp?'▾ Hide':'▸ Show'} empty columns (${emp.length}): ${emp.map(c=>c[1]).join(', ')}</button>`:''}${cards}`}
+ return stSelBar()+(stCO.length&&si?`<div class="bar"><button onclick="stCR()">↺ Reset columns</button></div>`:'')+`<div class="tw dtl"><table><tr class="g2"><th class="ck"><input type="checkbox" ${allSel?'checked':''} onchange="stSelA(this.checked)"></th>${cols.map(([c,t,y,g])=>`<th class="s${y=='n'?' num':''}${g=='p'?' pur':g=='s'?' sal':''}${s.k==c?' act':''}" onclick="stSo('D','${c}')" ${c=='item'?'':`draggable="true" title="Drag to move this column" ondragstart="stDs(event,'${c}')" ondragover="event.preventDefault();this.classList.add('dov')" ondragleave="this.classList.remove('dov')" ondrop="stDd(event,'${c}')"`}>${t}${arw(s,c)}</th>`).join('')}</tr>${l.map(t=>`<tr class="r${stSel.has(t.tagNo)?' sel':''}" ${isSold(t)?'style="opacity:.55;background:#fff8e1"':''} data-t="${hx(t.tagNo)}" onclick="stEd(this.dataset.t)"><td class="ck" onclick="event.stopPropagation()"><input type="checkbox" ${stSel.has(t.tagNo)?'checked':''} data-t="${hx(t.tagNo)}" onchange="stSelT(this.dataset.t,this.checked)"></td>${cols.map(([c,,y])=>ed&&stEE(t,c)?`<td class="ec" onclick="event.stopPropagation()">${stEI(t,c)}</td>`:`<td class="${y=='n'?'num':''}">${cell(t,c)}</td>`).join('')}</tr>`).join('')}<tr class="tot"><td></td>${cols.map(([c,,y])=>`<td class="${y=='n'?'num':''}">${tot(c)}</td>`).join('')}</tr></table></div>${emp.length&&!ed?`<button class="emb" onclick="stEm()">${stEmp?'▾ Hide':'▸ Show'} empty columns (${emp.length}): ${emp.map(c=>c[1]).join(', ')}</button>`:''}${cards}`}
 const chips=(c,g,nn,lab)=>`<div class="chips">${lab?`<span class="chip cat">${hx(lab)}</span>`:''}<span class="chip"><b>${c}</b> tags</span><span class="chip">Gross <b>${g.toFixed(3)}</b></span><span class="chip">Net <b>${nn.toFixed(3)}</b></span></div>`;
 const catChips=rows=>{const g={};rows.forEach(r=>{const x=g[r.cat]=g[r.cat]||{c:0,g:0,n:0};x.c+=r.c;x.g+=r.g;x.n+=r.n});return[...CATS,...Object.keys(g).filter(c=>!CATS.includes(c))].filter(c=>g[c]).map(c=>chips(g[c].c,g[c].g,g[c].n,c)).join('')};
 function stT(){window._stch='';const q=stQ.trim().toLowerCase(),L=stockLive().filter(tagOK),sum=f=>l=>l.reduce((s,t)=>s+n(t[f]),0);
