@@ -876,7 +876,7 @@ function basePrice(t){if(!PR.rates)return 0;const w=nwOf(t),st=String(t.stamp||'
  if(n(t.srs)>0)mk=n(t.srs);else if(n(t.sw)>0){const p=pureRate(m);if(!p)return 0;mk=p*w*n(t.sw)/100}else if(n(t.swt)>0)mk=n(t.swt)*w;else if(n(t.sp)>0)mk=val*n(t.sp)/100;
  return val+mk}
 const priceOf=t=>basePrice(t)*(1+n(PR.tax)/100);
-const profitOf=t=>{const p=priceOf(t),c=curCost(t);return p&&c?{rs:p-c,pc:(p-c)/p*100,p}:null};
+const profitOf=t=>{const p=priceOf(t),c=costOf(t)?curCost(t):0;return p&&c?{rs:p-c,pc:(p-c)/p*100,p}:null};
 const secVal=(t,c)=>{if(c=='profit'){const p=profitOf(t);return p?(PFM=='%'?p.pc.toFixed(1)+'%':p.rs.toFixed(2)):''}const v=c=='ccost'?curCost(t):priceOf(t);return v?v.toFixed(2):''};
 const secTot=(l,c)=>{if(c=='profit'){const a=l.map(profitOf).filter(Boolean),rs=a.reduce((x,p)=>x+p.rs,0),cs=a.reduce((x,p)=>x+p.p,0);return a.length?(PFM=='%'?(rs/cs*100).toFixed(1)+'%':rs.toFixed(2)):''}const v=l.reduce((x,t)=>x+(c=='ccost'?curCost(t):priceOf(t)),0);return v?v.toFixed(2):''};
 const mkv=(t,g)=>{const f=MG[g=='pm'?'p':'s'].f.find(x=>n(t[x]));return f?{f,v:String(t[f]).trim()}:null};
