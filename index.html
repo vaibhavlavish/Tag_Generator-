@@ -709,24 +709,25 @@ window.cuType=t=>{CUTY=t;if(t)CU=cuLoadState();customView($('#app'))};
 /* items for the printer bitmap / preview. Text is shrunk to fit the width, aligned L/C/R inside it, block centred up-down unless Y is set */
 function customItems1(c,B){const P=S.cfg.prn||{},fam=c.fam||P.font||'Cambria',gp=+c.px>0?+c.px:B,g=customItems1.g||(customItems1.g=document.createElement('canvas').getContext('2d')),bold=c.b===0?0:1;
  const H=c.sz?Math.round(c.sz.h*8):0,X=c.x4&&String(c.x??'')===''?8:Math.max(0,Math.round(n(c.x)*8)),W=Math.round(n(c.w)*8)||(H?Math.max(40,Math.round(c.sz.w*8)-2*X):c.x4?Math.max(40,192-X):Math.max(40,440-X)),gap=Math.round(n(c.gap)*8);
- const L=(c.lines||[]).map(l=>({t:String(l.t||'').trim(),px:+l.px>0?+l.px:gp}));while(L.length&&!L[L.length-1].t)L.pop();const out=[];if(!L.length)return out;
+ const L=(c.lines||[]).map((l,k)=>({k,t:String(l.t||'').trim(),px:+l.px>0?+l.px:gp,dx:Math.round(n(l.dx)),dy:Math.round(n(l.dy))}));while(L.length&&!L[L.length-1].t)L.pop();const out=[];if(!L.length)return out;
  const meas=q=>{g.font=`${bold?'bold':'normal'} ${q.px}px ${fam},serif`;g.textBaseline='top';const m=g.measureText(q.t);q.w=m.width;q.it=-m.actualBoundingBoxAscent;q.ib=m.actualBoundingBoxDescent},pitch=q=>gap||(q.px+3);
  const ink=()=>{let y=0,t=1e9,b=-1e9;L.forEach(q=>{if(q.t){t=Math.min(t,y+q.it);b=Math.max(b,y+q.ib)}y+=pitch(q)});return[t,b]};
  /* Auto size: one common size, the biggest that fits the width and the 12 mm height. Otherwise each line keeps its size, shrinking only if wider than the width */
  if(c.af){for(let px=H||110;px>=9;px--){L.forEach(q=>{q.px=px;meas(q)});const[t,b]=ink();if(L.every(q=>!q.t||q.w<=W)&&b-t<=(H?H-4:c.x4?106:92))break}}
  else L.forEach(q=>{meas(q);while(q.t&&q.w>W&&q.px>9){q.px--;meas(q)}});
  const[it0,ib0]=ink(),y0=String(c.y??'')!==''?Math.round(n(c.y)*8):Math.round(((H||(c.x4?112:96))-(ib0-it0))/2-it0);
- let y=y0;L.forEach(q=>{if(q.t){const x=X+(c.al=='C'?(W-q.w)/2:c.al=='R'?W-q.w:0),it={x:Math.round(x),y:Math.round(y),px:q.px,maxw:0,fam,parts:[{t:q.t,dx:0}]};if(!bold)it.b=0;out.push(it)}y+=pitch(q)});
- const dx=Math.round(n(c.dx)),dy=Math.round(n(c.dy));out.forEach(q=>{q.x+=dx;q.y+=dy});out.bot=y0+ib0+dy;out.top=y0+it0+dy;
- g.textBaseline='top';const xs=out.map(q=>{g.font=`${bold?'bold':'normal'} ${q.px}px ${fam},serif`;return[q.x,q.x+g.measureText(q.parts[0].t).width]});out.box={l:Math.min(...xs.map(a=>a[0])),r:Math.max(...xs.map(a=>a[1])),t:out.top,b:out.bot};return out}
+ let y=y0;L.forEach(q=>{if(q.t){const x=X+(c.al=='C'?(W-q.w)/2:c.al=='R'?W-q.w:0),it={x:Math.round(x),y:Math.round(y),px:q.px,maxw:0,fam,parts:[{t:q.t,dx:0}],ln:q};if(!bold)it.b=0;out.push(it)}y+=pitch(q)});
+ const dx=Math.round(n(c.dx)),dy=Math.round(n(c.dy));out.forEach(q=>{q.x+=dx+q.ln.dx;q.y+=dy+q.ln.dy});
+ g.textBaseline='top';out.ln=out.map(q=>{g.font=`${bold?'bold':'normal'} ${q.px}px ${fam},serif`;return{k:q.ln.k,l:q.x,r:q.x+g.measureText(q.ln.t).width,t:q.y+q.ln.it,b:q.y+q.ln.ib}});
+ out.top=Math.min(...out.ln.map(b=>b.t));out.bot=Math.max(...out.ln.map(b=>b.b));out.box={l:Math.min(...out.ln.map(b=>b.l)),r:Math.max(...out.ln.map(b=>b.r)),t:out.top,b:out.bot};return out}
 /* 8-line format: left side = lines (4), right side = lines2 (4). Same look settings; each line can have its own size. */
 const cuX2=()=>String(CU.x2??'').trim()===''?30.7:n(CU.x2);
 function customItems(c,B){if(c.mode!=8)return customItems1(c,B);
  const e=v=>String(v??'').trim()==='',x1=e(c.x)?3:n(c.x),x2=e(c.x2)?30.7:n(c.x2),w1=e(c.w)?Math.max(10,x2-x1-1):n(c.w),w2=e(c.w2)?Math.max(10,55-x2):n(c.w2);
  const sub=(ls,x,w)=>({...c,mode:4,lines:ls||[],x:String(x),w:String(w)});
  let A=sub(c.lines,x1,w1),R={...sub(c.lines2,x2,w2),dx:c.dx2,dy:c.dy2},a=customItems1(A,B),b=customItems1(R,B);
- if(c.af!==0){const px=Math.min(...[...a,...b].map(q=>q.px).filter(Boolean));if(isFinite(px)){const f=o=>({...o,af:0,px:String(px),lines:o.lines.map(l=>({t:l.t}))});a=customItems1(f(A),B);b=customItems1(f(R),B)}}
- const out=[...a,...b];out.boxes=[a.length&&{...a.box,s:''},b.length&&{...b.box,s:'2'}].filter(Boolean);out.top=Math.min(a.top??1e9,b.top??1e9);out.bot=Math.max(a.bot??-1e9,b.bot??-1e9);if(!out.length){out.top=0;out.bot=0}return out}
+ if(c.af!==0){const px=Math.min(...[...a,...b].map(q=>q.px).filter(Boolean));if(isFinite(px)){const f=o=>({...o,af:0,px:String(px),lines:o.lines.map(l=>({t:l.t,dx:l.dx,dy:l.dy}))});a=customItems1(f(A),B);b=customItems1(f(R),B)}}
+ const out=[...a,...b];out.ln=[...(a.ln||[]).map(q=>({...q,s:''})),...(b.ln||[]).map(q=>({...q,s:'2'}))];out.top=Math.min(a.top??1e9,b.top??1e9);out.bot=Math.max(a.bot??-1e9,b.bot??-1e9);if(!out.length){out.top=0;out.bot=0}return out}
 /* 1*4: each of the four tags has its own 4 lines (tags) and drag position (off) */
 const cuCopy=o=>JSON.parse(JSON.stringify(o));
 function x4Fill(c){const base=c.lines||[];if(!Array.isArray(c.tags)||c.tags.length!=4)c.tags=[0,1,2,3].map(()=>cuCopy(base));if(!Array.isArray(c.off)||c.off.length!=4)c.off=[0,1,2,3].map(()=>[Math.round(n(c.dx)),Math.round(n(c.dy))]);return c}
@@ -737,12 +738,12 @@ const cuSig=c=>c.x4?JSON.stringify(cuAll(c).map(l=>l.t)):JSON.stringify([c.mode=
 function x4Pv(cv){const P=S.cfg.prn||{},B=n(P.px)||19,g=cv.getContext('2d'),cols=cv.width/200,warn=[];g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);cv.boxes=[];
  [0,1,2,3].forEach(i=>{const c=x4Tag(CU,i),it=customItems1(c,B),ox=i%cols*200,oy=Math.floor(i/cols)*112;g.drawImage(x4Canvas(it,P.font||'Cambria'),ox,oy);
   g.strokeStyle='#c00';g.lineWidth=1;g.strokeRect(ox+.5,oy+.5,199,111);g.fillStyle='#c00';g.font='11px sans-serif';g.textBaseline='top';g.fillText(i+1,ox+3,oy+3);
-  if(!it.length)return;const b=it.box;cv.boxes.push({...b,i,ox,oy});g.strokeStyle='#2f7fd1';g.setLineDash([4,3]);g.strokeRect(ox+b.l-2,oy+b.t-2,b.r-b.l+4,b.b-b.t+4);g.setLineDash([]);
+  if(!it.length)return;g.strokeStyle='#2f7fd1';g.setLineDash([4,3]);it.ln.forEach(b=>{cv.boxes.push({...b,i,ox,oy});g.strokeRect(ox+b.l-2,oy+b.t-2,b.r-b.l+4,b.b-b.t+4)});g.setLineDash([]);
   const gp=+CU.px>0?+CU.px:B;if(it.bot>112||it.top<0)warn.push('Tag '+(i+1)+': text goes past the top/bottom.');else if(!CU.af&&c.lines.some(l=>{const t=String(l.t||'').trim(),o=t&&it.find(q=>q.parts[0].t==t);return o&&o.px<(+l.px>0?+l.px:gp)}))warn.push('Tag '+(i+1)+': wide text is shown smaller to fit.')});
  const e=$('#cust');if(e){e.className=warn.length?'w':'mut';e.textContent=warn.length?'⚠ '+warn.join(' '):(cv.boxes.length?'Fits on the tags.':'Type text below to see the preview.')}}
 function cuPv(){const cv=$('#cup');if(!cv)return;if(CUTY=='x4')return x4Pv(cv);if(CU.sz)return tsPv(cv);const P=S.cfg.prn||{},B=n(P.px)||19,g=cv.getContext('2d'),m8=CU.mode==8,x4=CUTY=='x4';g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);if(!x4){g.fillStyle='#e4e4e4';g.fillRect(440,0,216,96);g.fillStyle='#c00';g.fillRect(440,0,1,96)}
  const it=customItems(CU,B);paintItems(g,it,P.font||'Cambria');
- g.strokeStyle='#2f7fd1';g.lineWidth=1;g.setLineDash([4,3]);cv.boxes=it.boxes||(it.length?[{...it.box,s:''}]:[]);cv.boxes.forEach(b=>g.strokeRect(b.l-2,b.t-2,b.r-b.l+4,b.b-b.t+4));g.setLineDash([]);
+ g.strokeStyle='#2f7fd1';g.lineWidth=1;g.setLineDash([4,3]);cv.boxes=it.ln||[];cv.boxes.forEach(b=>g.strokeRect(b.l-2,b.t-2,b.r-b.l+4,b.b-b.t+4));g.setLineDash([]);
  const gp=+CU.px>0?+CU.px:B,sets=m8?[CU.lines,CU.lines2]:[CU.lines],sh=!CU.af&&sets.some(ls=>(ls||[]).some(l=>{const t=String(l.t||'').trim(),o=t&&it.find(q=>q.parts[0].t==t);return o&&o.px<(+l.px>0?+l.px:gp)})),e=$('#cust');
  if(e){const w=[];if(it.bot>97||it.top<-1)w.push('Text goes past the top/bottom of the tag – reduce size / gap or change Y.');if(sh)w.push('Some text was too wide and is shown smaller to fit.');
   if(!x4&&!m8&&Math.round(n(CU.x)*8)+(Math.round(n(CU.w)*8)||0)>440&&n(CU.w)>0)w.push('X + Width goes past the 55 mm print area.');
@@ -750,15 +751,18 @@ function cuPv(){const cv=$('#cup');if(!cv)return;if(CUTY=='x4')return x4Pv(cv);i
   e.className=w.length?'w':'mut';e.textContent=w.length?'⚠ '+w.join(' '):(it.length?'Fits on the tag.':'Type text above to see the preview.')}}
 /* drag a text block inside the preview (mouse or finger) */
 function cuDrag(cv){const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left-cv.clientLeft)*cv.width/cv.clientWidth,(e.clientY-r.top-cv.clientTop)*cv.height/cv.clientHeight]},
- hit=([x,y])=>(cv.boxes||[]).find(b=>{const u=x-(b.ox||0),v=y-(b.oy||0);return u>=b.l-10&&u<=b.r+10&&v>=b.t-10&&v<=b.b+10&&(b.i===undefined||(u>=0&&u<200&&v>=0&&v<112))});let d=null;
+ hit=([x,y])=>{const far=b=>Math.abs(y-(b.oy||0)-(b.t+b.b)/2);return(cv.boxes||[]).filter(b=>{const u=x-(b.ox||0),v=y-(b.oy||0);return u>=b.l-10&&u<=b.r+10&&v>=b.t-10&&v<=b.b+10&&(b.i===undefined||(u>=0&&u<200&&v>=0&&v<112))}).sort((p,q)=>far(p)-far(q))[0]},
+ line=b=>(b.i!==undefined?CU.tags[b.i]:b.s=='2'?CU.lines2:CU.lines)[b.k];let d=null;
  cv.addEventListener('touchstart',e=>{if(hit(pt(e.touches[0])))e.preventDefault()},{passive:false});
- cv.onpointerdown=e=>{const p=pt(e),b=hit(p);if(!b)return;e.preventDefault();cv.setPointerCapture(e.pointerId);d={p,b,dx:b.i===undefined?n(CU['dx'+b.s]):CU.off[b.i][0],dy:b.i===undefined?n(CU['dy'+b.s]):CU.off[b.i][1]}};
+ cv.onpointerdown=e=>{const p=pt(e),b=hit(p);if(!b)return;e.preventDefault();cv.setPointerCapture(e.pointerId);const l=line(b);d={p,b,l,dx:n(l.dx),dy:n(l.dy)}};
  cv.onpointermove=e=>{if(!d){cv.style.cursor=hit(pt(e))?'move':'default';return}const[x,y]=pt(e),b=d.b,W=CU.sz?cv.width:b.i===undefined?440:200,H=CU.sz?cv.height:b.i===undefined?96:112,cl=(v,a,z)=>Math.max(Math.min(a,0),Math.min(Math.max(z,0),v));
-  const nx=Math.round(d.dx+cl(x-d.p[0],-b.l,W-b.r)),ny=Math.round(d.dy+cl(y-d.p[1],-b.t,H-b.b));if(b.i===undefined){CU['dx'+b.s]=nx;CU['dy'+b.s]=ny}else CU.off[b.i]=[nx,ny];cuPv()};
+  const nx=Math.round(d.dx+cl(x-d.p[0],-b.l,W-b.r)),ny=Math.round(d.dy+cl(y-d.p[1],-b.t,H-b.b));d.l.dx=nx;d.l.dy=ny;cuPv()};
  cv.onpointerup=cv.onpointercancel=()=>{if(d){d=null;cuSave()}}}
-window.cuCentre=()=>{CU.dx=CU.dy=CU.dx2=CU.dy2=0;CU.y='';if(CUTY=='x4')CU.off=[0,1,2,3].map(()=>[0,0]);cuSave();cuPv()};
+const cuUnmove=()=>[CU.lines,CU.lines2,...(CU.tags||[])].flat().forEach(l=>{if(l){delete l.dx;delete l.dy}});
+window.cuCentre=()=>{cuUnmove();CU.dx=CU.dy=CU.dx2=CU.dy2=0;CU.y='';if(CUTY=='x4')CU.off=[0,1,2,3].map(()=>[0,0]);cuSave();cuPv()};
 let CUZ=true;window.cuZoom=()=>{CUZ=!CUZ;customView($('#app'))};
 function customView(a){
+ cuUpload();CUL=cuH();
  if(CUTY&&CUTY!='main'&&CUTY!='x4'){if(!tsGet(CUTY))CUTY=null;else return tsView(a)}
  if(!CUTY){a.innerHTML=`<div style="position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px"><div class="card" style="width:100%;max-width:340px;max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:10px"><h3 style="margin:0">Select print type</h3><button class="p" style="min-height:56px" onclick="cuType('main')">Main Tag<br><small>82 × 12 mm</small></button>${tsAll().map(z=>`<button class="p" style="min-height:56px" onclick="cuType('${z.id}')">${hx(z.name)}<br><small>${z.w} × ${z.h} mm · ${z.lines} lines</small></button>`).join('')}<button class="p" style="min-height:56px" onclick="cuType('x4')">1*4 Tag<br><small>25 × 14 mm, four across</small></button><button onclick="goBack()">Cancel</button></div></div>`;return}
  const x4=CUTY=='x4',mob=innerWidth<=760;const P=S.cfg.prn||{},B=n(P.px)||19,gf=P.font||'Cambria',c=CU,lp=(+c.px>0?c.px:B),m8=!x4&&c.mode==8;
@@ -766,12 +770,12 @@ function customView(a){
  const row=(i,l)=>`<tr><td>${i+1}</td><td><input type="text" id="cul${i}" value="${lyEsc(l.t||'')}" placeholder="${i?'':'Type here…'}" oninput="cuLine(${i},'t',this.value)" onkeydown="if(event.key=='Enter'){event.preventDefault();const n=$('#cul${i+1}');if(n)n.focus();else this.blur()}" autocomplete="off"></td><td><input type="text" style="width:70px;text-align:center" value="${lyEsc(l.px||'')}" placeholder="${lp}" oninput="cuLine(${i},'px',this.value)" inputmode="numeric"></td></tr>`;
  const tbl=(ti,f,ls)=>`<table class="cut"><tr><th></th><th style="text-align:left;font-size:11px">${ti}</th><th style="font-size:11px;width:78px">Size (dots)</th></tr>${ls.map((l,i)=>row(i+f,l)).join('')}</table>`;
  const tables=m8?`<div class="cu2"><div>${tbl('Left side (lines 1–4)',0,c.lines)}</div><div>${tbl('Right side (lines 5–8)',4,c.lines2)}</div></div>`:x4?`<div class="bar"><button onclick="cuCopyAll()">⧉ Copy to all tags</button></div><div class="cu2">${x4Fill(c).tags.map((ls,i)=>`<div>${tbl('Tag '+(i+1)+(i?'':' (copied to all)'),i*4,ls)}</div>`).join('')}</div>`:tbl('Text (up to 4 lines)',0,c.lines);
- a.innerHTML=`<div class="bar"><button onclick="goBack()">◀ Back</button><button onclick="cuType(null)">Change print type</button></div><h3>Custom Print: ${x4?'1*4 Tag':'Main Tag'}</h3><p class="sub">Drag the dashed text box to move it.${x4?' Each of the four tags has its own text.':''}</p>
+ a.innerHTML=`<div class="bar"><button onclick="goBack()">◀ Back</button><button onclick="cuType(null)">Change print type</button></div><h3>Custom Print: ${x4?'1*4 Tag':'Main Tag'}</h3><p class="sub">Drag any line to move it on its own.${x4?' Each of the four tags has its own text.':''}</p>
  <div class="card cuw" id="cuw">${x4?'':`<div class="grid" style="margin-bottom:8px"><div><label>Format</label><select onchange="cuMode(+this.value)"><option value="4" ${m8?'':'selected'}>4 lines</option><option value="8" ${m8?'selected':''}>8 lines (4 left + 4 right)</option></select></div></div>`}<div style="overflow-x:auto"><canvas id="cup" width="${x4?(mob?400:800):656}" height="${x4?(mob?224:112):96}" style="display:block;margin:auto;width:${x4?'100%':mob&&CUZ?'240%':'100%'};max-width:${x4?'1200px':mob&&CUZ?'none':'1000px'};touch-action:pan-x pan-y;border:1px solid #999;background:#fff"></canvas></div><div class="bar"><button onclick="cuCentre()">Centre text</button>${mob&&!x4?`<button onclick="cuZoom()">${CUZ?'Show whole tag':'Enlarge preview'}</button>`:''}</div><div id="cust" class="mut"></div>
  ${tables}
  <h4>Edit look</h4><div class="grid"><div><label>Auto size (fill tag)</label><select id="cuaf" onchange="cuSet('af',+this.value)"><option value="1" ${c.af===0?'':'selected'}>Yes – biggest that fits</option><option value="0" ${c.af===0?'selected':''}>No – use sizes below</option></select></div><div><label>Font</label><select onchange="cuSet('fam',this.value)">${lyFo(c.fam,'Global ('+gf+')')}</select></div>${fl('px','Size (dots, all lines)','global '+B)}<div><label>Bold</label><select onchange="cuSet('b',+this.value)"><option value="1" ${c.b===0?'':'selected'}>Yes</option><option value="0" ${c.b===0?'selected':''}>No</option></select></div><div><label>Align</label><select onchange="cuSet('al',this.value)"><option value="L" ${c.al=='L'?'selected':''}>Left</option><option value="C" ${c.al=='C'?'selected':''}>Center</option><option value="R" ${c.al=='R'?'selected':''}>Right</option></select></div>${m8?fl('x','Left side X from left (mm)','3')+fl('w','Left side width (mm, blank = auto)')+fl('x2','Right side X from left (mm)','30.7')+fl('w2','Right side width (mm, blank = to 55)'):fl('x','X from left (mm)')+fl('w',x4?'Width (mm, blank = full tag)':'Width (mm, blank = to 55)')}${fl('y','Y from top (mm, blank = centred)')}${fl('gap','Line gap (mm, blank = auto)')}${fl('cp',x4?'Rows (4 tags each)':'Copies')}</div>
  <div class="bar"><button class="p" onclick="cuPrint()">🖨 Print tag</button><button onclick="cuClear()">Clear text</button><button onclick="cuReset()">Reset look</button>${x4?'<button onclick="x4Cal()">Calibrate 1*4 labels</button>':''}</div>
- ${CUH.some(h=>cuKind(h)==(x4?'x4':''))?`<h4>Recent</h4><div>${CUH.map((h,i)=>cuKind(h)!=(x4?'x4':'')?'':`<span class="cuc" onclick="cuLoad(${i})" title="Load this text and look">${h.mode==8?'8-line · ':''}${hx(cuAll(cuCopy(h)).map(l=>l.t).filter(Boolean).join('  /  '))}</span>`).join('')}</div>`:''}</div>`;cuPv();cuDrag($('#cup'))}
+ ${CUL.some(h=>cuKind(h)==(x4?'x4':''))?`<h4>Recent</h4><div>${CUL.map((h,i)=>cuKind(h)!=(x4?'x4':'')?'':`<span class="cuc" onclick="cuLoad(${i})" title="Load this text and look">${h.mode==8?'8-line · ':''}${hx(cuAll(cuCopy(h)).map(l=>l.t).filter(Boolean).join('  /  '))}</span>`).join('')}</div>`:''}</div>`;cuPv();cuDrag($('#cup'))}
 window.cuSet=(k,v)=>{CU[k]=v;if(k=='px'&&String(v).trim()!==''){CU.af=0;const e=$('#cuaf');if(e)e.value='0'}cuSave();cuPv()};
 window.cuMode=m=>{CU.mode=m==8?8:4;cuSave();customView($('#app'))};
 window.cuLine=(i,k,v)=>{const l=CUTY=='x4'?x4Fill(CU).tags[i>>2][i%4]:CU.sz||i<4?CU.lines[i]:CU.lines2[i-4];if(!l)return;l[k]=v;if(k=='px'&&String(v).trim()!==''){CU.af=0;const e=$('#cuaf');if(e)e.value='0'}cuSave();cuPv()};
@@ -779,11 +783,22 @@ window.cuCopyAll=async()=>{const c=x4Fill(CU),txt=a=>a.map(l=>String(l.t||'').tr
  if(c.tags.some(a=>txt(a).replace(/\|/g,'')&&txt(a)!=first)&&!await tgCfm('Replace the text on tags 2, 3 and 4 with the text of tag 1?'))return;
  c.tags=[0,1,2,3].map(()=>cuCopy(c.tags[0]));c.off=[0,1,2,3].map(()=>[...c.off[0]]);cuSave();customView($('#app'))};
 window.cuClear=()=>{delete CU.tags;CU.lines=CU.sz?tsLines([],CU.sz.lines):CU_DEF().lines;CU.lines2=CU_DEF().lines2;cuSave();customView($('#app'));const e=$('#cul0');if(e)e.focus()};
-window.cuReset=()=>{if(CU.sz){Object.assign(CU,CU_DEF(),tsLook(CU.sz),{lines:CU.lines,sz:CU.sz});cuSave();return customView($('#app'))}const{lines,lines2,mode}=CU;CU=Object.assign(CU_DEF(),CUTY=='x4'?{x:'',y:'',w:'',al:'C',af:0,px:'26',x4:1,tags:CU.tags}:{},{lines,lines2,mode});cuSave();customView($('#app'))};
-window.cuLoad=i=>{const h=CUH[i];if(!h)return;CU=Object.assign(CU_DEF(),JSON.parse(JSON.stringify(h)));if(!Array.isArray(CU.lines2)||CU.lines2.length!=4)CU.lines2=CU_DEF().lines2;const z=tsGet(CUTY);if(z){CU.sz={...z};CU.lines=tsLines(CU.lines,z.lines)}cuSave();customView($('#app'))};
+window.cuReset=()=>{cuUnmove();if(CU.sz){Object.assign(CU,CU_DEF(),tsLook(CU.sz),{lines:CU.lines,sz:CU.sz});cuSave();return customView($('#app'))}const{lines,lines2,mode}=CU;CU=Object.assign(CU_DEF(),CUTY=='x4'?{x:'',y:'',w:'',al:'C',af:0,px:'26',x4:1,tags:CU.tags}:{},{lines,lines2,mode});cuSave();customView($('#app'))};
+/* Recent is shared through cfg/customRecent, so prints from every device show; one entry per type + text */
+let CUL=[];
+const cuId=c=>{let h=0,g=5381;for(const ch of cuKind(c)+'|'+cuSig(c)){const x=ch.codePointAt(0);h=(h*31+x)>>>0;g=(g*33+x)>>>0}return'r'+h.toString(36)+g.toString(36)};
+function cuH(){const m=new Map(),add=(c,ts)=>{const id=cuId(c),o=m.get(id);if(!o||ts>o.ts)m.set(id,{c,ts})};
+ CUH.forEach((c,i)=>add(cuCopy(c),c.ts||1000-i));Object.values(S.cfg.cuRecent||{}).forEach(e=>{try{add(JSON.parse(e.j),e.ts)}catch(x){}});
+ const cnt={};return[...m.values()].sort((a,b)=>b.ts-a.ts).map(e=>e.c).filter(c=>(cnt[cuKind(c)]=(cnt[cuKind(c)]||0)+1)<=16)}
+function cuShare(c,ts){try{const id=cuId(c),o=(S.cfg.cuRecent||{})[id];if(o&&o.ts>=ts)return;set(R('cfg/customRecent/'+id),{ts,k:cuKind(c),j:JSON.stringify(c)}).catch(()=>{})}catch(e){}}
+/* keep the newest 16 of a type in the cloud */
+function cuTrim(k){try{Object.entries(S.cfg.cuRecent||{}).filter(([,e])=>e.k==k).sort((a,b)=>b[1].ts-a[1].ts).slice(16).forEach(([id])=>set(R('cfg/customRecent/'+id),null).catch(()=>{}))}catch(e){}}
+/* once per device: send the Recent list it already had */
+function cuUpload(){if(!RDY.cfg||lsg('tg_custom_h_up'))return;CUH.forEach((c,i)=>cuShare(c,c.ts||1000-i));lss('tg_custom_h_up','1')}
+window.cuLoad=i=>{const h=CUL[i];if(!h)return;CU=Object.assign(CU_DEF(),JSON.parse(JSON.stringify(h)));if(!Array.isArray(CU.lines2)||CU.lines2.length!=4)CU.lines2=CU_DEF().lines2;const z=tsGet(CUTY);if(z){CU.sz={...z};CU.lines=tsLines(CU.lines,z.lines)}cuSave();customView($('#app'))};
 window.cuPrint=async()=>{const m8=CU.mode==8;if(!cuAll(CU).some(l=>String(l.t||'').trim()))return toast('Type some text first',1);const cp=Math.max(1,Math.min(99,parseInt(CU.cp)||1)),c=JSON.parse(JSON.stringify(CU));delete c.cp;
  const t={tagNo:'CUSTOM',cat:CATS[0],custom:c};if(CUTY=='x4')t.x4=1;await printTags(Array.from({length:cp},()=>JSON.parse(JSON.stringify(t))));
- const sg=cuSig(c);CUH=[JSON.parse(JSON.stringify(c)),...CUH.filter(h=>cuSig(h)!=sg||cuKind(h)!=cuKind(c))].slice(0,16);lss('tg_custom_h',JSON.stringify(CUH))};
+ const sg=cuSig(c);const ts=SNOW();cuShare(c,ts);cuTrim(cuKind(c));CUH=[{...cuCopy(c),ts},...CUH.filter(h=>cuSig(h)!=sg||cuKind(h)!=cuKind(c))].slice(0,16);lss('tg_custom_h',JSON.stringify(CUH))};
 /* ---- Layout editor (Setting -> Layout) ---- */
 let LYC=0,LYW=null;
 const LY_FIELDS=[['','-'],['tagNo','Tag No'],['name','Print name'],['gw','Gross Wt'],['less','Less'],['nw','Net Wt'],['pcs','Pcs'],['stamp','Stamp'],['size','Size'],['design','Design'],['tunch','Tunch'],['huid','HUID'],['mrp','MRP'],['prate','PRATE'],['srate','SRATE'],['supplier','Supplier'],['pw','P/wstg'],['pp','P/%'],['pwt','P/wt'],['prs','P/Rs'],['sw','S/wstg'],['sp','S/%'],['swt','S/wt'],['srs','S/Rs'],['letter','Item letter'],['item','Item']];
@@ -1102,14 +1117,14 @@ window.tsSave=async()=>{const e=TSE,name=String(e.name).trim(),w=n(e.w),h=n(e.h)
  await set(R('cfg/tagSizes/'+id),z);TSE=null;toast('✓ Tag size saved');render()};
 window.tsDel=async id=>{if(!await tgCfm('Delete tag size "'+tsGet(id).name+'"?'))return;await set(R('cfg/tagSizes/'+id),null);TSE=null;render()};
 function tsView(a){const z=tsGet(CUTY);if(!CU.sz||CU.sz.id!=z.id||CU.sz.ts!=z.ts)CU=tsState(z);const c=CU;
- a.innerHTML=`<div class="bar"><button onclick="goBack()">◀ Back</button><button onclick="cuType(null)">Change print type</button></div><h3>Custom Print: ${hx(z.name)}</h3><p class="sub">${z.w} × ${z.h} mm. Drag the dashed text box to move it.</p>
+ a.innerHTML=`<div class="bar"><button onclick="goBack()">◀ Back</button><button onclick="cuType(null)">Change print type</button></div><h3>Custom Print: ${hx(z.name)}</h3><p class="sub">${z.w} × ${z.h} mm. Drag any line to move it on its own.</p>
  <div class="card cuw" id="cuw"><canvas id="cup" width="${Math.round(z.w*8)}" height="${Math.round(z.h*8)}" style="display:block;margin:auto;width:100%;max-width:${Math.round(z.w*8)}px;border:1px solid #999;background:#fff"></canvas><p id="cust" class="mut"></p>
  <table class="cut"><tr><th></th><th style="text-align:left;font-size:11px">Text</th><th style="font-size:11px;width:78px">Size (dots)</th></tr>${c.lines.map((l,i)=>`<tr><td>${i+1}</td><td><input type="text" value="${hx(l.t||'')}" oninput="cuLine(${i},'t',this.value)" autocomplete="off"></td><td><input type="text" style="width:70px;text-align:center" value="${hx(l.px||'')}" oninput="cuLine(${i},'px',this.value)" inputmode="numeric"></td></tr>`).join('')}</table>
  <div class="grid"><div><label>Copies</label><input value="${hx(c.cp||1)}" oninput="cuSet('cp',this.value)" inputmode="numeric"></div><div><label>Auto size</label><select id="cuaf" onchange="cuSet('af',+this.value)"><option value="1" ${c.af===0?'':'selected'}>Yes</option><option value="0" ${c.af===0?'selected':''}>No</option></select></div><div><label>Font</label><select onchange="cuSet('fam',this.value)">${lyFo(c.fam,'Global')}</select></div></div>
  <div class="bar"><button class="p" onclick="cuPrint()">🖨 Print tag</button><button onclick="cuClear()">Clear text</button><button onclick="cuReset()">Reset look</button></div>
- ${CUH.some(h=>cuKind(h)==z.id)?`<h4>Recent</h4><div>${CUH.map((h,i)=>cuKind(h)!=z.id?'':`<span class="cuc" onclick="cuLoad(${i})">${hx((h.lines||[]).map(l=>l.t).filter(Boolean).join('  /  '))}</span>`).join('')}</div>`:''}</div>`;cuPv();cuDrag($('#cup'))}
+ ${CUL.some(h=>cuKind(h)==z.id)?`<h4>Recent</h4><div>${CUL.map((h,i)=>cuKind(h)!=z.id?'':`<span class="cuc" onclick="cuLoad(${i})">${hx((h.lines||[]).map(l=>l.t).filter(Boolean).join('  /  '))}</span>`).join('')}</div>`:''}</div>`;cuPv();cuDrag($('#cup'))}
 function tsPv(cv){const P=S.cfg.prn||{},g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);const it=customItems1(CU,n(P.px)||19);paintItems(g,it,CU.fam||P.font||'Cambria');
- cv.boxes=it.length?[{...it.box,s:''}]:[];g.strokeStyle='#2f7fd1';g.setLineDash([4,3]);cv.boxes.forEach(b=>g.strokeRect(b.l-2,b.t-2,b.r-b.l+4,b.b-b.t+4));g.setLineDash([]);
+ cv.boxes=it.ln||[];g.strokeStyle='#2f7fd1';g.setLineDash([4,3]);cv.boxes.forEach(b=>g.strokeRect(b.l-2,b.t-2,b.r-b.l+4,b.b-b.t+4));g.setLineDash([]);
  const over=it.length&&(it.box.t<0||it.box.b>cv.height||it.box.l<0||it.box.r>cv.width),e=$('#cust');if(e){e.className=over?'w':'mut';e.textContent=over?'⚠ Text goes past the edge of the tag.':(it.length?'Fits on the tag.':'Type text below to see the preview.')}}
 function settings(a){if(sub!='log')LG.rows=null;if(sub=='log'&&a.querySelector('#lgroot')){const ae=document.activeElement;if(ae&&a.contains(ae)&&/^(INPUT|SELECT)$/.test(ae.tagName))return}if(sub=='scanedit'&&a.querySelector('#serroot'))return;if(sub=='items'&&IV=='sheet'&&!IE){const ae=document.activeElement;if(a.querySelector('#qsrows')&&ae&&a.contains(ae)&&/^(INPUT|SELECT)$/.test(ae.tagName))return}
 const tb=['stamps','designs','items','layout','print','sizes'].map(x=>`<button class="${x==sub?'on':''}" onclick="sub='${x}';render()">${x=='sizes'?'Tag sizes':x[0].toUpperCase()+x.slice(1)}</button>`).join('');let h='';
