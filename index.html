@@ -856,10 +856,10 @@ const COLS=[['tagNo','Tag','t'],['gw','Gross','n'],['less','Less','n'],['nw','Ne
 /* ===== Current Costing, Price, Profit: today's rates are read from the POS. Hidden (with Costing) until the title is tapped 5 times ===== */
 const SECRET=['cost','ccost','price','profit'],PR={rates:null,tax:3,base:{},on:false};
 let PFM=lsg('tg_pfm')=='%'?'%':'₹';
-window.pfMode=()=>{PFM=PFM=='%'?'₹':'%';lss('tg_pfm',PFM);stR()};
+window.pfMode=()=>{stSD.pm=stSD.pm||PFM;PFM=PFM=='%'?'₹':'%';lss('tg_pfm',PFM);stR()};
 /* Profit: single tap sorts, double tap switches ₹ / % */
 let pfT=0;
-window.pfTap=()=>{if(pfT){clearTimeout(pfT);pfT=0;pfMode()}else pfT=setTimeout(()=>{pfT=0;stSo('D','profit')},300)};
+window.pfTap=()=>{if(pfT){clearTimeout(pfT);pfT=0;pfMode()}else pfT=setTimeout(()=>{pfT=0;stSD.pm=PFM;stSo('D','profit')},300)};
 function prWatch(){if(PR.on||!window.FB||!FB.auth.currentUser)return;PR.on=true;
  const w=(key,set)=>FB.onValue(FB.ref(FB.db,'jewelryData/config/'+key),sn=>{set(sn.val());if(view=='stock')stR()},e=>{PR.on=false;toast('Cannot read rates from the POS: '+e.message,1)});
  w('rates',v=>PR.rates=v);w('taxRate',v=>PR.tax=v??3);w('baseCalcDefaults',v=>PR.base=v||{})}
@@ -884,7 +884,7 @@ const TY=Object.fromEntries([['item','t'],['cat','t'],['c','n'],['g','n'],['n','
 const hasMk=t=>['sw','sp','swt','srs','srate'].some(f=>n(t[f]));
 const stFa=()=>Object.values(stF).some(v=>v!=='');
 const tagOK=t=>(!stF.stamp||t.stamp==stF.stamp)&&(!stF.size||String(t.size??'').trim()==stF.size)&&(!stF.design||t.design==stF.design)&&(!stF.supplier||String(t.supplier??'').trim()==stF.supplier)&&(!stF.mk||(stF.mk=='y')==hasMk(t))&&(stF.wmin===''||n(t.nw)>=n(stF.wmin))&&(stF.wmax===''||n(t.nw)<=n(stF.wmax))&&inDates(t,stF.dfrom,stF.dto);
-const srt=(l,s)=>l.slice().sort((x,y)=>{const g=(t,k)=>k=='fine'?fineOf(t):k=='cost'?costOf(t):k=='ccost'?curCost(t):k=='price'?priceOf(t):k=='profit'?((p=>p?(PFM=='%'?p.pc:p.rs):-1e15)(profitOf(t))):k=='tdate'?(+t.ts||0):k=='pm'||k=='sm'?(mkv(t,k)||{v:0}).v:t[k],a=g(x,s.k),b=g(y,s.k);const r=TY[s.k]=='n'?n(a)-n(b):String(a??'').localeCompare(String(b??''),undefined,{numeric:true,sensitivity:'base'});return(r||tagCmp(x,y))*s.d});
+const srt=(l,s)=>l.slice().sort((x,y)=>{const g=(t,k)=>k=='fine'?fineOf(t):k=='cost'?costOf(t):k=='ccost'?curCost(t):k=='price'?priceOf(t):k=='profit'?((p=>p?((s.pm||PFM)=='%'?p.pc:p.rs):-1e15)(profitOf(t))):k=='tdate'?(+t.ts||0):k=='pm'||k=='sm'?(mkv(t,k)||{v:0}).v:t[k],a=g(x,s.k),b=g(y,s.k);const r=TY[s.k]=='n'?n(a)-n(b):String(a??'').localeCompare(String(b??''),undefined,{numeric:true,sensitivity:'base'});return(r||tagCmp(x,y))*s.d});
 const arw=(s,c)=>`<span class="ar">${s.k==c?(s.d>0?'▲':'▼'):'⇅'}</span>`;
 /* F+W = net weight x (tunch + purchase wastage) / 100 — same formula the costing uses */
 const fwOf=t=>n(t.nw)*(n(t.tunch)+n(t.pw))/100;
@@ -966,7 +966,7 @@ document.addEventListener('click',e=>{if(view!='stock')return;const r=e.target.c
  if(box){stAnchor=no;return}
  if((e.ctrlKey||e.metaKey)&&!e.target.closest('input,select,textarea,button')){e.preventDefault();e.stopPropagation();stAnchor=no;stSelT(no,!stSel.has(no));return}
  stAnchor=no},true);
-window.stSk=c=>{stSD.k=c;stSD.d=1;stR()};
+window.stSk=c=>{stSD.pm=PFM;stSD.k=c;stSD.d=1;stR()};
 window.stBfS=(f,v)=>{stBf[f]=v};
 window.stBPrint=()=>{const l=[...stSel].map(no=>S.tags[no]).filter(Boolean);if(l.length)printTags(l)};
 window.stBPrint4=()=>{const l=[...stSel].map(no=>S.tags[no]).filter(Boolean).map(t=>({...t,x4:1}));if(l.length)printTags(l)};
