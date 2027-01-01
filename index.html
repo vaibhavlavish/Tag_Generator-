@@ -1230,7 +1230,7 @@ function sePlan(){const plan=[],skip={};let same=0;
   if(Object.keys(d).length)plan.push([no,d]);else same++});
  return{plan,skip,same}}
 function seSet(){return SE.cols.filter(f=>{const b=SE.bv[f]||{};return String(b.v??'').trim()!==''}).length}
-function seStat(){const e=$('#sest');if(!e)return;const nf=seSet();e.innerHTML=SE.rows.length?`<b>${SE.rows.length}</b> tag${SE.rows.length>1?'s':''} scanned · <b>${nf}</b> field${nf==1?'':'s'} filled`:'';const dis=!SE.rows.length||!nf||SE.busy;const a=$('#sesv');if(a)a.disabled=dis;const p=$('#sesp');if(p)p.disabled=dis}
+function seStat(){const e=$('#sest');if(!e)return;const nf=seSet();e.innerHTML=SE.rows.length?`<b>${SE.rows.length}</b> tag${SE.rows.length>1?'s':''} scanned · <b>${nf}</b> field${nf==1?'':'s'} filled`:'';const dis=!SE.rows.length||!nf||SE.busy;const a=$('#sesv');if(a)a.disabled=dis;const p=$('#sesp');if(p)p.disabled=dis;const x=$('#sedl');if(x){x.disabled=!SE.rows.length||SE.busy;x.textContent=SE.rows.length?'🗑 Delete '+SE.rows.length+' tag'+(SE.rows.length>1?'s':''):'🗑 Delete tags'}}
 const seLine=no=>{const t=S.tags[no];if(!t)return'';const m=mkv(t,'sm'),mk=m?MG.s.l[MG.s.f.indexOf(m.f)]+' '+m.v:'';
  return`<div class="secard" data-t="${hx(no)}" style="display:flex;gap:8px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--line)"><b style="min-width:62px">${hx(no)}</b><span class="mut" style="flex:1;font-size:12.5px">${hx(t.item)} · ${n(t.nw).toFixed(3)} g${t.stamp?' · '+hx(t.stamp):''}${t.design?' · '+hx(t.design):' · no design'}${mk?' · '+hx(mk):''}${isSold(t)?' · <b style="color:#b00">SOLD</b>':''}</span><button onclick="seRm(this)" title="Remove from list">✕</button></div>`};
 window.seRm=el=>{const no=el.closest('.secard').dataset.t;SE.rows=SE.rows.filter(x=>x!=no);seDraw()};
@@ -1252,12 +1252,25 @@ function seUI(){const itO=Object.values(S.items||{}).map(i=>i.name).sort().map(x
 <div class="bar" style="margin-top:6px"><select id="seit" style="min-width:130px"><option value="">Item…</option>${itO}</select><select id="sest2" style="min-width:110px"><option value="">Any stamp</option>${stO}</select><label style="display:flex;gap:4px;align-items:center;white-space:nowrap"><input type="checkbox" id="senr" style="width:auto"> No rate only</label><button onclick="seByStock()">Add from stock</button></div>
 <div id="semsg" class="mut" style="margin:6px 0"></div><div id="sest" style="margin:6px 0"></div><div id="serows" style="max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff"></div>
 <div class="mut" style="margin:12px 0 2px;font-size:12px">Fields to change:</div><div class="bar" id="secols"></div><div class="grid" id="sef"></div>
-<div class="bar" style="position:sticky;bottom:0;background:var(--bg,#faf7f2);padding:8px 0"><button class="p" id="sesv" onclick="seSave(0)">✅ Apply to all scanned tags</button><button id="sesp" onclick="seSave(1)">Apply &amp; print</button></div></div>`}
+<div class="bar" style="position:sticky;bottom:0;background:var(--bg,#faf7f2);padding:8px 0"><button class="p" id="sesv" onclick="seSave(0)">✅ Apply to all scanned tags</button><button id="sesp" onclick="seSave(1)">Apply &amp; print</button><button class="d" id="sedl" onclick="seDel()" style="margin-left:auto">🗑 Delete tags</button></div></div>`}
 function seDraw(){const o=$('#serows');if(!o)return;
  $('#secols').innerHTML=SEC.map(c=>`<button class="${SE.cols.includes(c[0])?'p':''}" onclick="seCol('${c[0]}')">${SE.cols.includes(c[0])?'✓ ':''}${c[1]}</button>`).join('');
  $('#semsg').innerHTML=hx(SE.msg);
  o.innerHTML=SE.rows.length?SE.rows.map(seLine).join(''):'<p class="empty" style="padding:8px">No tags scanned yet — scan the first barcode above.</p>';
  $('#sef').innerHTML=SEC.filter(c=>SE.cols.includes(c[0])).map(seCtl).join('')||'<span class="mut">Choose the fields to change above.</span>';seStat()}
+/* delete every tag in the Scan & Edit list: same as single delete (status 'archived', the number stays blocked) */
+window.seDel=async()=>{if(SE.busy)return;const live=no=>S.tags[no]&&S.tags[no].status!='archived',ask=SE.rows.filter(live);if(!ask.length)return alert('There is no tag to delete.');
+ SE.busy=true;seStat();let done=0;
+ try{const c=ask.length,w=ask.reduce((a,no)=>a+n(S.tags[no].nw),0).toFixed(3),so=ask.filter(no=>isSold(S.tags[no])).length;
+  if(!await tgCfm('Delete '+c+' tag'+(c>1?'s':'')+' ('+w+' g net)?\n\n'+ask.slice(0,30).join(', ')+(c>30?' … and '+(c-30)+' more':'')+(so?'\n\n'+so+' of these are marked SOLD.':'')+'\n\nTheir numbers stay blocked.'))return;
+  if(c>10&&(await tgPrm('Type DELETE to delete '+c+' tags')||'').trim().toUpperCase()!='DELETE')return alert('Cancelled. Nothing was deleted.');
+  const nos=ask.filter(live); /* another device may have deleted some while the box was open */
+  for(let i=0;i<nos.length;i+=100){const part=nos.slice(i,i+100);await update(R(''),Object.fromEntries(part.map(no=>['tags/'+no+'/status','archived'])));done+=part.length}
+  for(let i=0;i<nos.length;i+=60)logA('delete',null,'Scan & Edit: '+nos.slice(i,i+60).join(', '));
+  if(nos.includes(editing)){editing=null;F={cat:CATS[0]}}
+  SE.rows=[];SE.bv={};SE.msg='✓ Deleted '+done+' tag'+(done>1?'s':'');toast(SE.msg)
+ }catch(e){alert('Stopped after '+done+' of '+ask.length+' tags: '+(e.message||e)+'\nPress Delete again to finish the rest.')}
+ finally{SE.busy=false;SE.rows=SE.rows.filter(live);seDraw()}};
 window.seSave=async pr=>{if(SE.busy)return;const {plan,skip,same}=sePlan();const sk=Object.entries(skip).map(([l,c])=>l+': '+c).join(', ');
  if(!plan.length)return alert('Nothing to change.'+(same?'\n'+same+' tag(s) already have these values.':'')+(sk?'\nSkipped (value not valid for the tag): '+sk:''));
  const what=SE.cols.filter(f=>{const b=SE.bv[f]||{};return String(b.v??'').trim()!==''}).map(f=>{const c=seC(f),b=SE.bv[f],tp=c[2]=='mg'?MG[c[3]].l[MG[c[3]].f.indexOf(b.ty||MT[c[3]])]+' ':'';return c[1]+' → '+tp+String(b.v).trim()}).join('\n');
